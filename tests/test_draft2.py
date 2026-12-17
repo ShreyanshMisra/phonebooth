@@ -179,7 +179,7 @@ def test_publication_and_layout():
     assert not re.search(
         r"\b(nan|None|verification|undefined)\b|artifacts/|\.json|\$", text, re.I
     )
-    assert "https://phonebooth.vercel.app/" in page
+    assert "https://phoneboothnfl.vercel.app/" in page
     assert 1750 < len(text.split()) <= 1850
     report = json.loads((A / "layout_checks.json").read_text())
     assert set(report) == set("123456")

@@ -90,6 +90,6 @@ Use PB to filter tape, not override a board. When an interior tackle skips the t
 
 The Kaggle notebook verifies attached summaries and renders precomputed figures and tables; full feature and model regeneration uses the inputs described in the source package.
 
-[Project repository](https://github.com/ShreyanshMisra/phonebooth) (planned) · [Source package](source.zip) · [Offline companion](companion.html) · [Planned companion site](https://phonebooth.vercel.app/)
+[Project repository](https://github.com/ShreyanshMisra/phonebooth) (planned) · [Source package](source.zip) · [Offline companion](companion.html) · [Planned companion site](https://phoneboothnfl.vercel.app/)
 
 NFL Combine and game tracking. Adapted participation and charting by [FTN Data](https://ftnfantasy.com/data) via [nflverse](https://github.com/nflverse/nflverse-data), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Additional statistics from [Pro Football Reference](https://www.pro-football-reference.com/).

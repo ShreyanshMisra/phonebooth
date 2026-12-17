@@ -12,7 +12,7 @@
 - Python passed 54 tests with zero skips. Four upstream lifelines deprecation warnings remain. Ruff passed. Both npm test and the direct tsx command passed the same six tests with zero skips. TypeScript and Vite passed.
 - Verified all 19 archived files and 37 input hashes, including the uploader and historical metrics. The staged files match their sources byte for byte. See [SHA-256 manifest](draft2_checksums.sha256).
 - Tested the preview and offline companion at 320, 390, 768 and 1,360 px. Checked board search, loading Sweat into replay and playback. No page overflow or JavaScript exceptions. Checked the executed notebook via nbconvert at 360 and 1,360 px. Six figures and two tables rendered with no visible verification output.
-- The [planned site](https://phonebooth.vercel.app/) is a placeholder. The linked GitHub repository was empty at review. No remote publishing or live Kaggle test was performed. Hosted notebook sanitization may affect download links. The staged files also contain the source and offline companion directly.
+- The [planned site](https://phoneboothnfl.vercel.app/) is a placeholder. The linked GitHub repository was empty at review. No remote publishing or live Kaggle test was performed. Hosted notebook sanitization may affect download links. The staged files also contain the source and offline companion directly.
 
 ## Interior outcomes
 
