@@ -1,0 +1,25 @@
+years: [2023, 2024, 2025]
+phone: [FOUR_BAG_AGILITY_DRILL, BODY_CONTROL_DRILL]
+base: [pick, forty, weight, arm_length, ngs_ath, ngs_final]
+mega: [pick, forty, weight, arm_length, ngs_ath, ngs_final, height, hand_size, bench_press, broad_jump, vertical_jump, three_cone, short_shuttle, ngs_prod]
+signals: [pb_p95_an_dtz, pb_force_an_dtz, fc_area_dtz, pb_force_raw_a_dtz]
+prior_snaps: 100
+l2: 1.0
+permutations: 1000
+seed: 2027
+# Optional canonical column -> raw column overrides per table.
+columns: {}
+drills:
+  - BODY_CONTROL_DRILL
+  - FOUR_BAG_AGILITY_DRILL
+  - RUN_AND_CLUB_DRILL
+  - PASS_RUSH_DRILL
+  - FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION
+  - RUN_THE_HOOP_DRILL
+
+phase2b:
+  require_pass_result: true
+  role: INTERIOR_LINE
+  min_snaps: 100
+  rookie_min: 40
+  horizon: 4.0

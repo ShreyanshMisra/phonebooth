@@ -1,0 +1,21 @@
+data/
+.venv/
+.env*
+*.parquet
+*.tar
+*.zip
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+dist/
+*.egg-info/
+build/
+
+# Ship only the companion's generated data bundle.
+!web/public/data/
+web/public/data/*
+!web/public/data/web_bundle.json
+/submission_v*_archive/
+/artifacts/metrics/.lock
+.vercel/

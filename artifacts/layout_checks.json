@@ -1,0 +1,61 @@
+{
+  "2": {
+    "labels_checked": 30,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig2_opt_out_cliff.png": "68e5bf9cb4395356628141ff9a740732b153f4562b686992767de1d964f47e92",
+      "fig2_opt_out_cliff.svg": "3173fe38bd2491de4b82bf14c5523e3aa8480b82e795f5e8a31c58d1cc7fe136"
+    }
+  },
+  "3": {
+    "labels_checked": 59,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig3_drills_and_benchmark.svg": "fefe60dd7b5cde3e7f06a37f0dcd16992f3ea8b5d0d9f85db3132d4a1e05db7d",
+      "fig3_drills_and_benchmark.png": "426c15092b72d143a345831e2a9e8b6a177c0b1678f6a73a93e4fb5d574eefb7"
+    }
+  },
+  "4": {
+    "labels_checked": 64,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig4_survival_race.svg": "6c3788c66cad3df8d3af0c22de83dee9448a64789240c561f588802209aa1759",
+      "fig4_survival_race.png": "700749cb2a1b7d34c128f1c96c271b8ec1f281f60fef6bfeae0c7a8383516897"
+    }
+  },
+  "5": {
+    "labels_checked": 51,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig5_scouting_quadrant.svg": "38b3e9ed1993116626e8a686de7893aaeee1112b4f6ea4c467ea4399b70f87ef",
+      "fig5_scouting_quadrant.png": "7dc5bfb818990c9f8a6d8a875b742334554027c0121217ac56056f357fa3f230"
+    }
+  },
+  "6": {
+    "labels_checked": 80,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig6_gm_backtest.png": "d00774498e12a04f47da3fa6b4428d1a4c251d7febedecc7bd234f12579a2351",
+      "fig6_gm_backtest.svg": "13e4f81374aaf0322060c6cc0f87d573a7386284e72a48332745a4423cf3e7ee"
+    }
+  },
+  "1": {
+    "labels_checked": 65,
+    "overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig1_hero_phonebooth.gif": "c524863ec1bdf78d750f8152fd78659ff08cfc8daed6d22eeb68cae82fce71be"
+    }
+  }
+}

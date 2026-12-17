@@ -1,0 +1,9 @@
+# Draft 3 analysis lock
+
+Draft 2 informed these checks. All additions are exploratory. Preserve the original denominator, QC and within-year standardization. Report nulls, attrition and unfavorable results. Do not optimize thresholds, pairs or ranks on held-out performance.
+
+* Use integer milliseconds for pressure, snap-relative release (forward or shovel), dropback duration, terminal event and last frame. Require a unique snap. First positive stop competes with pressure through 4 s inclusive. Pressure wins equal stops. Reverse ties as a sensitivity. Retain uncapped recorded pressure as historical sensitivity only. Standardize tackle PB once over anchored snaps. Show pointwise 95% player bands, Cox player sandwich, game clustering, time variation and throw adjustment sensitivity.
+* Inspect both drills across the full event clock, retained segments, half, peak turn and final second. Compare speed, angular rate, curvature, noise and smoothing. Retain the original p95. Evaluate NFL motion over a fixed early window before interpreting the case.
+* Primary retrospective model remains six controls and tackle-year PB, beta-binomial random year intercept, ≥100 with ≥20 sensitivity. Distinguish future-informed NFL position and draft pick from all-DL movement and pre-draft inputs. Compare paired forecasts on common IDs. Report equal-player and exposure weights, fixed-prediction within-year player bootstrap (10,000, seed 2027), separate refits, individual drill selection and exhaustive pair testing. Report 95% intervals except 90% predictive counts.
+* Only prior-season fits are chronological. Report all rookie thresholds 1, 20, 40 and 100. Compare frozen lists with availability, overlap, changes, production and exposure, including unobserved picks. No causal draft, injury, force threshold, reliability or scheme claims.
+* Local distribution only. Historical evidence is frozen separately. Require verified scientific output before publication rendering.

@@ -1,0 +1,64 @@
+# Draft 4 decisions and methods
+
+## Population and opportunity
+
+The 2023–25 competition files match 118 Combine DL to 52 NFL DT/NT (47 DT, 5 NT, 38 drafted, 14 undrafted). NFL position is retrospective. All 52 have at least one positional drill and 51 have both. Payton Page lacks Body Control. Of 42 with opportunities, 37 reached 20 and 24 reached 100. The latter supplied 506 pressures in 6,665 opportunities. Opportunity is a post-draft selection criterion, influenced by playing time, injuries and role. Zero opportunity gives an undefined rate.
+
+Use regular season, no nullification by penalty, numeric get-off, recorded pass result (including sacks and scrambles) and INTERIOR_LINE. A numeric time to pressure counts unless explicitly unblocked. This measures individual credit, without verifying engagement or stunts. Ten flagged rows stay in the denominator. Excluding them leaves 540/7,419 and PB-only R² +0.611. The main 540/7,429 player observations cover 7,007 distinct plays with complete participation and FTN keys. Two missing anchors leave 7,427 timed observations. Independently, removing 524 screen rows from 7,429 leaves 6,905, collapsed to 6,514 unique plays including 519 with at least one study pressure.
+
+| Year | N | Three-cone missing | Shuttle | Either | Both |
+|---|---:|---:|---:|---:|---:|
+| 2023 | 11 | 36.4% | 45.5% | 45.5% | 36.4% |
+| 2024 | 18 | 66.7% | 55.6% | 72.2% | 50.0% |
+| 2025 | 23 | 73.9% (17/23) | 69.6% (16/23) | 73.9% | 69.6% |
+| Pooled | 52 | 63.5% | 59.6% | 67.3% | 55.8% |
+
+Missingness does not establish choice. The 10-yard split is in seconds, available for 41/52. Weight and arm length cover 52, broad jump 44 and vertical 46. Only nine primary players recorded both agility tests. On their 2,426 opportunities, timed tests alone score −0.631, PB +0.006 and both −0.292. These exploratory fits cannot resolve equivalence.
+
+## Measurement
+
+Use consecutive finite 10 Hz positions in yards, minimum ten frames, a second-order Butterworth low-pass at 2.5 Hz applied forward and backward, centered differences twice and signed cross product of unit velocity with acceleration. Keep at least two frames with speed strictly between 1.5 and 12.5 yd/s and both acceleration magnitudes under 25 yd/s². Multiply by 0.9144 before taking the 95th percentile of absolute normal acceleration. Average repetitions within drill. Multiply the available-drill physical mean by weight in lb × 0.453592 for N. Murphy's full precision mean is 5.5224717 (5.52 at two decimals, 5.522 at three). Averaging rounded drill values can give 5.523. Synthetic six-yard circles at −1, 0.6 and 1.6 rad/s show worst mean and p95 errors 0.836% and 0.855%, larger at boundaries. These are numerical tests only. Physical-mean rank correlations versus 2.5 Hz exceed 0.99 at both 2 and 3 Hz.
+
+Preserve within-year drill sample z-scores and average available standardized drills. The retrospective comparison uses NFL DT/NT. The movement board uses all measured Combine DL in the year. Grade = 100 × (average rank − 1)/(measured DL count − 1). Order the 52 by unrounded grade then DL composite. No outcomes enter the ordering. Replays use the longest eligible active recording, earliest event ID on ties. Counts of repeats refer to distinct event IDs and do not establish repeatability.
+
+## Model choice
+
+Retain the pre-existing Phase 2B benchmark (+0.475). Its beta-binomial logit uses pick, forty, weight, arm, NGS athleticism and final grade plus PB. Independent Normal priors use mean −2.6 and SD 1 for the intercept, zero and 0.35 for slopes. Random year intercepts have a half-normal SD prior (scale 0.25), concentration is lognormal with log mean log(150) and log SD 1.25. Integrate unseen year effects. Posterior diagnostics describe fits. Scores use held-out predictions.
+
+Reproduced PB alone (+0.610) was discovered after extensive exploration.  It avoids unstable control coefficients in tiny folds, but changing the standardization population to Combine DL lowers R² to +0.346. Traditional measurables improve from −0.646 to +0.261 with PB. Excluding Benton, Dexter and Murphy from scoring with forecasts fixed gives PB +0.522, Bayes +0.310, GM +0.020. Equal-player scores are +0.460, +0.219 and −0.081. The 2025 fold is negative for all three. These diagnostics suggest sensitivity to reference group, weighting and calibration. They cannot isolate a causal explanation.
+
+Use training-only median imputation (including absent picks), centering, scaling and player-deletion ridge selection within each outer class. The GM comparison scores the fresh forecasts trained at ≥ 20 with a latent pair standardized on Combine DL and five non-pick controls. Compare against the same five controls without drills. The evaluation pool uses actual position for eligibility. Grade availability at the historical decision date is assumed. Only chronological columns exclude future seasons. No 2023 chronological estimate exists. Ridge comparisons and descriptive partial rank correlations use different estimands. Empirical Bayes adds 100 exposures at each analysis cohort's pooled rate only for descriptive correlations. Drill selection ranks individual training losses and chooses two. Weighted R² uses pooled observed rate variance, within-year R² uses that year's rate variance. ΔR² subtracts the corresponding training-mean forecast score.
+
+## Timing and valuation
+
+Round source seconds to milliseconds, preserving fine dropback clocks. Fifteen apparent post-forward credits all tie the forward pass. The first positive forward/shovel release, dropback duration, terminal event or tracking end competes with pressure. This leaves 19 post-stop and 82 post-4 s credits with overlap. Of 17 ties, 15 are within four seconds. Credit wins ties for 444 events versus 429 if stop wins. Use the strict endpoint throughout. Aalen–Johansen equals direct counts through four seconds because earlier exits all compete. Historical fits preserve pressure beyond candidate stops only as sensitivity. The 28 zero-rusher rows have four recorded and three strict credits. See experiment 11 for the unrounded audit, alternate cluster variances and landmark split at 2.5 s.
+
+Harmonized Cox fits use one full-sample snap-weighted SD, six controls, down, distance, formation, rusher count, play action, RPO, median-filled throw time and missingness. Throw time can respond to pressure. Use Breslow ties, ridge penalty 1 and player sandwich intervals. Shared-play dependence remains. Interaction adds the five-plus indicator and its product with PB on four-or-more rushes. The earlier rookie specification uses six controls, down, distance, formation and within-subset scaling (2025 HR 1.01). Strict 2025 rookie HR is 0.98. Neither supports a clear replication.
+
+EPA and possession-team WPA regressions use down indicators, distance and yards to goal with game-clustered intervals. Remove every shared play involving the test class for the held-out conversion. Chronological valuations use prior seasons only. Applying a non-screen association to all opportunities is an extrapolation.
+
+## Uncertainty and validation
+
+Seed 2027. Use 2,000 draws for ranks and incidence, 100,000 for all paired board decisions and 10,000 for paired models. Pointwise incidence bands resample whole players in fixed groups. Strategy rate intervals resample players within class with shared multiplicities across frozen top/bottom selections. Exclude undefined replicates, report valid counts. Rank intervals resample observed player pairs, excluding constant draws. No interval includes retraining, strategy discovery or new-class variation. Select ceil(N/4) within class and population before observing opportunities. Historical latent-model bootstrap and refit results remain separate from Phase 2B. PFR numerator uses matched all-role season credits with corresponding competition exposures. The permutation p tests prediction gain, not rank correlation. Edge slope probabilities describe the joint hierarchical model. Historical reports in this directory predate these decisions.
+
+## Draft 3 interpretation
+
+An event's halves split at the raw midpoint. Peak time in replays starts on the first retained frame. Peak turn means contiguous same-sign samples at or above rep p95. The last-second deletion retains frames strictly before the terminal second. Draft 4 replaces the single noise test with 500 repetitions. Motion checks use physical summaries, partial ranks controlling for p95 speed, weight and class. Within-year drill standardization remains unchanged.
+
+The model grid varies draft encoding (median, 260 sentinel, log sentinel, sentinel with undrafted indicator), reference population and actual pick inclusion. Complete-case fits use common IDs per comparison. Exhaustive pair search minimizes inner deletion loss of an available-drill average on training data. Model intervals and class bias decomposition use frozen predictions. Bias is the exposure-weighted sum of squared mean forecast errors by class. A separate full deletion refit removes the three largest exposures before training. High Pareto diagnostics on some auxiliary full fits warrant caution. Class scores use direct refits, never importance sampling.
+
+Board comparisons hold membership fixed within class. Jaccard is the ratio of intersection to union. Zero exposure contributes zero production but no rate. Resample jointly and omit zero denominators per estimand. Binomial calibration simulations condition on forecast means and observed exposure, ignoring overdispersion. Forecast controls are forty, weight, arm length, NGS athleticism and final grade. The five-feature comparison removes pick. No historical availability timestamp is guaranteed.
+
+Game windows require continuous tracking from snap through endpoint without earlier pressure or stop. Apply the filter separately inside each window, require two retained frames and take each player's median window p95. Compare with tackle PB at 1, 1.5 and 2 seconds. Longer windows select longer opportunities. The partial check controls for median window mean speed, weight and class. Defender coordinates cannot identify blockers or foot plants.
+
+## Draft 4 analysis and distribution
+
+Experiment 11 starts a new run and calls the forecast generator in 14 before scoring in 13. It fits all five training sets and stores 52 forecasts and diagnostics. Experiment 14 compares them with the historical CSV as a drift alarm. The previous cold run differed by up to 0.495 pressures per 500 and three at interval endpoints. Use twice these magnitudes rounded up (one and six) as operational tolerances, not statistical confidence limits. The CSV supplies historical checks and a verified training-fold EPA factor. Only the new board supplies active forecasts. Model source covers priors, parameterization, retries and sampler settings. Its hash, locked environment, library versions, training arrays, model kind and resolved seed key each cache entry.
+
+Run 11 through 17 sequentially. Each result carries a UTC timestamp, run ID, input hashes, preceding output hashes and a payload hash. The separate run manifest records whole-file hashes and status. Restart from 11 after failure. A fresh run changes provenance and therefore the bundle bytes. Presentation reconstruction uses the supplied scientific snapshot so these bytes stay fixed.
+
+The positional population is retrospective even when the score uses Combine peers. The heavy-DL sensitivity uses a pre-draft weight rule and still requires later NFL exposure. Top and bottom groups select ceil(N/4) separately in each class and eligibility group. This gives 2 + 4 + 5 = 11/35 (31.4%) for missing agility. Count zero exposure as zero production and undefined efficiency. Rookie outcomes keep lists fixed. Forecast intervals condition on 500 interior opportunities. Display endpoints round to the nearest pressure. Expected rookie totals condition on realized opportunities and the binomial check excludes parameter uncertainty.
+
+The original p95 and drill pair stay fixed. For each of 500 seeded simulations add independent Gaussian noise (SD 0.02 yards per coordinate per frame), refilter, reapply QC, rebuild peer scores and reselect ridge penalty inside training folds. The central 90% describes this perturbation design only. Upper-tail counts include ties. Speed, angular rate and curvature describe the peak frame.
+
+Additional Cox models keep the anchored PB scale. Draft class, season and experience use indicators. The ancillary scaled Schoenfeld test uses rank time and an Efron Cox fit with player clustering. The transfer check retains at least 20 windows per player, compares the intersection on game/play/player keys across all windows and separately requires at least five retained frames. For each partial rank bootstrap, resample players, rerank columns and refit both residual models. Categorical year uses 2023 as reference.

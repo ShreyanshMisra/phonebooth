@@ -1,0 +1,203 @@
+import type { Trajectory } from "../types/phonebooth";
+import {
+  YARD_M,
+  computeCovarianceEllipse,
+  findFrameAtTime,
+  liveFrame,
+} from "../utils/physics";
+import { cobalt, grid, rust, slate } from "./shared";
+
+export const runnerColors = [cobalt, rust];
+type Point = [number, number];
+type Project = (x: number, y: number) => Point;
+
+export function prepareRep(rep: Trajectory | undefined) {
+  if (!rep) return undefined;
+  const tangential = rep.a_t.map((a) => a * YARD_M);
+  const normal = rep.a_n.map((a) => a * YARD_M);
+  return {
+    rep,
+    tangential,
+    normal,
+    ellipse: computeCovarianceEllipse(tangential, normal),
+  };
+}
+type Replay = ReturnType<typeof prepareRep>;
+
+function line(ctx: CanvasRenderingContext2D, a: Point, b: Point) {
+  ctx.beginPath();
+  ctx.moveTo(...a);
+  ctx.lineTo(...b);
+  ctx.stroke();
+}
+function arrow(ctx: CanvasRenderingContext2D, start: Point, end: Point) {
+  const angle = Math.atan2(end[1] - start[1], end[0] - start[0]);
+  if (Math.hypot(end[0] - start[0], end[1] - start[1]) < 3) return;
+  line(ctx, start, end);
+  for (const offset of [-0.5, 0.5])
+    line(ctx, end, [
+      end[0] - 7 * Math.cos(angle + offset),
+      end[1] - 7 * Math.sin(angle + offset),
+    ]);
+}
+function dot(ctx: CanvasRenderingContext2D, point: Point, radius: number) {
+  ctx.beginPath();
+  ctx.arc(...point, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+export function drawReplay(
+  canvas: HTMLCanvasElement,
+  replays: Replay[],
+  time: number,
+  friction: boolean,
+) {
+  const { width, height } = canvas.getBoundingClientRect();
+  if (width < 100 || height < 100) return;
+  const ratio = window.devicePixelRatio || 1;
+  const pixelsX = Math.round(width * ratio),
+    pixelsY = Math.round(height * ratio);
+  if (canvas.width !== pixelsX || canvas.height !== pixelsY) {
+    canvas.width = pixelsX;
+    canvas.height = pixelsY;
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  ctx.font = '11px "IBM Plex Mono", monospace';
+  const xs = replays.flatMap((r) => r?.rep.x ?? []),
+    ys = replays.flatMap((r) => r?.rep.y ?? []);
+  const minX = Math.min(-2, ...xs),
+    maxX = Math.max(2, ...xs);
+  const minY = Math.min(-2, ...ys),
+    maxY = Math.max(2, ...ys);
+  const maxAccel = Math.max(
+    10,
+    ...replays.flatMap((r) =>
+      r ? [...r.tangential, ...r.normal].map(Math.abs) : [],
+    ),
+  );
+  const scale = friction
+    ? Math.min(width - 64, height - 52) / (2 * maxAccel)
+    : Math.min(
+        (width - 68) / (maxX - minX + 2),
+        (height - 60) / (maxY - minY + 2),
+      );
+  const centerX = friction ? 0 : (minX + maxX) / 2;
+  const centerY = friction ? 0 : (minY + maxY) / 2;
+  const project: Project = (x, y) => [
+    width / 2 + (x - centerX) * scale,
+    height / 2 - (y - centerY) * scale,
+  ];
+  const step = friction ? 5 : 2;
+  ctx.strokeStyle = grid;
+  ctx.fillStyle = slate;
+  ctx.textAlign = "center";
+  for (
+    let x = Math.ceil((centerX - (width / 2 - 30) / scale) / step) * step;
+    project(x, 0)[0] <= width - 23;
+    x += step
+  ) {
+    const [px] = project(x, 0);
+    line(ctx, [px, 12], [px, height - 26]);
+    ctx.fillText(String(x), px, height - 10);
+  }
+  ctx.textAlign = "right";
+  for (
+    let y = Math.ceil((centerY - (height / 2 - 32) / scale) / step) * step;
+    project(0, y)[1] >= 12;
+    y += step
+  ) {
+    const [, py] = project(0, y);
+    line(ctx, [30, py], [width - 14, py]);
+    ctx.fillText(String(y), 25, py + 4);
+  }
+  if (friction) {
+    const origin = project(0, 0);
+    ctx.strokeStyle = "#A4ADB8";
+    ctx.setLineDash([4, 4]);
+    for (const [r, label] of [
+      [4.9, "0.5g"],
+      [9.81, "1.0g"],
+    ] as const) {
+      ctx.beginPath();
+      ctx.arc(...origin, r * scale, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillText(label, origin[0], origin[1] - r * scale - 4);
+    }
+    ctx.setLineDash([]);
+  }
+
+  replays.forEach((replay, index) => {
+    if (!replay) return;
+    const { rep, ellipse, tangential, normal } = replay;
+    const frame = findFrameAtTime(rep.t, time);
+    const live = liveFrame(rep.t, time) >= 0;
+    if (frame < 0) return;
+    const color = runnerColors[index];
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    if (friction) {
+      if (ellipse && ellipse.ry > 0) {
+        ctx.globalAlpha = 0.45;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(
+          ...project(ellipse.cx, ellipse.cy),
+          ellipse.rx * scale,
+          ellipse.ry * scale,
+          -ellipse.angleRad,
+          0,
+          Math.PI * 2,
+        );
+        ctx.stroke();
+      }
+      for (let i = 0; i <= frame; i++) {
+        ctx.globalAlpha = 0.3 + (0.45 * i) / Math.max(1, frame);
+        dot(ctx, project(tangential[i], normal[i]), 2.5);
+      }
+      ctx.globalAlpha = 1;
+      if (!live) return;
+      const current = project(tangential[frame], normal[frame]);
+      ctx.lineWidth = 2;
+      arrow(ctx, project(0, 0), current);
+      dot(ctx, current, 4);
+    } else {
+      for (let i = 1; i < rep.t.length; i++) {
+        ctx.globalAlpha = i <= frame ? 0.95 : 0.23;
+        ctx.lineWidth = i <= frame ? 3 : 1.5;
+        if (rep.segment[i] !== rep.segment[i - 1]) continue;
+        line(
+          ctx,
+          project(rep.x[i - 1], rep.y[i - 1]),
+          project(rep.x[i], rep.y[i]),
+        );
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      if (!live) return;
+      const current = project(rep.x[frame], rep.y[frame]);
+      dot(ctx, current, 5);
+      const before = Math.max(0, frame - 1),
+        after = Math.min(rep.t.length - 1, frame + 1);
+      const dx = rep.x[after] - rep.x[before],
+        dy = rep.y[after] - rep.y[before];
+      const length = Math.hypot(dx, dy);
+      if (length > 0 && rep.segment[before] === rep.segment[after]) {
+        const factor =
+          (Math.sign(normal[frame]) *
+            Math.min(30 / scale, Math.abs(normal[frame]))) /
+          length;
+        ctx.strokeStyle = index === 0 ? "#2563EB" : rust;
+        ctx.lineWidth = 2;
+        arrow(ctx, current, [
+          current[0] - dy * factor,
+          current[1] - dx * factor,
+        ]);
+      }
+    }
+    ctx.globalAlpha = 1;
+  });
+}
