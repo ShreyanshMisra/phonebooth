@@ -1,6 +1,6 @@
 {
   "framework": "vite",
   "installCommand": "npm --prefix web ci",
-  "buildCommand": "npm --prefix web run build",
+  "buildCommand": "npm --prefix web run build && mkdir -p web/dist/submission && cp submission/preview.html submission/source.zip submission/companion.html web/dist/submission/",
   "outputDirectory": "web/dist"
 }
