@@ -1,7 +1,7 @@
 import { countInterval } from "../utils/physics";
 import { useState, type ReactNode } from "react";
 import type { Player, WebBundle } from "../types/phonebooth";
-import { fmt, pct, SectionHeading } from "./shared";
+import { Tabs, fmt, pct, SectionHeading } from "./shared";
 
 function Grid({ heads, children }: { heads: string; children: ReactNode }) {
   return (
@@ -43,33 +43,102 @@ export function ModelsAndBoard({
         p.display_name.toLowerCase().includes(q.toLowerCase()),
     )
     .sort((a, b) => scores(b) - scores(a));
-  const a = d.benchmarks["100"],
-    g = d.gm,
-    v = g.valuation;
-  const labels: Record<string, string> = {
-    mean: "Training mean",
-    pick: "Draft pick",
-    traditional: "Traditional",
-    ngs: "NGS",
-    controls: "Six controls",
-    pb: "PB alone · exploratory",
-    dl_pb: "PB · all DL",
-    force: "Force alone",
-    traditional_pb: "Traditional + PB",
-    ngs_pb: "NGS + PB",
-    pick_pb: "Pick + PB",
-    expanded: "Expanded",
-    expanded_pb: "Expanded + PB",
-    glm: "Controls + PB ridge",
-    glm_force: "Controls + force",
-    joint: "Controls + both",
-    bayes: "Primary Bayesian + PB",
-    gm: "GM forecast",
-    combine: "GM Combine only",
-  };
+  const [cut, setCut] = useState<"20" | "100">("100");
+  const [category, setCategory] = useState("all");
+  const benchmark = d.benchmarks[cut];
+  const models = Object.entries(benchmark.models);
+  const scale = Math.max(...models.map(([, v]) => Math.abs(v.r2)));
+  const categoryOf = (k: string) =>
+    [
+      "bayes",
+      "pb",
+      "traditional_pb",
+      "pick_pb",
+      "ngs_pb",
+      "glm",
+      "joint",
+      "gm",
+      "expanded_pb",
+    ].includes(k)
+      ? "pb"
+      : [
+            "mean",
+            "controls",
+            "traditional",
+            "pick",
+            "ngs",
+            "combine",
+            "expanded",
+            "control_bayes",
+          ].includes(k)
+        ? "base"
+        : "sensitivity";
   return (
-    <section id="models" className="scroll-mt-14 report">
-      <SectionHeading label="Table 1 · Full cohort" title="Movement board">
+    <section id="models" className="scroll-mt-14 matrices">
+      <SectionHeading
+        label="Figure 3 · Class-held-out predictions"
+        title="Model Leaderboard"
+      >
+        Weighted R² against the held-out class average. Bars left of zero
+        indicate larger errors than that reference.
+      </SectionHeading>
+      <div className="panel mb-10">
+        <div className="flex flex-wrap justify-between gap-3">
+          <Tabs
+            label="Model category"
+            options={[
+              ["all", "All Models"],
+              ["pb", "Physics (+PB)"],
+              ["base", "Controls & Baselines"],
+              ["sensitivity", "Sensitivity"],
+            ]}
+            value={category}
+            onChange={setCategory}
+          />
+          <Tabs
+            label="Model sample"
+            options={[
+              ["100", "≥100"],
+              ["20", "≥20"],
+            ]}
+            value={cut}
+            onChange={setCut}
+          />
+        </div>
+        <p className="caption">
+          {benchmark.players} tackles · {benchmark.snaps.toLocaleString()} snaps
+          · DT and DL suffixes identify the peer group.
+        </p>
+        <div className="ranking">
+          {models
+            .filter(([k]) => category === "all" || categoryOf(k) === category)
+            .sort((a, b) => b[1].r2 - a[1].r2)
+            .map(([k, v]) => (
+              <div key={k}>
+                <span>
+                  {labels[k] ?? k.replaceAll("_", " ").replace("DRILL", "")}
+                </span>
+                <span className="track">
+                  <i
+                    style={{
+                      width: (Math.abs(v.r2) * 50) / scale + "%",
+                      [v.r2 < 0 ? "right" : "left"]: "50%",
+                      background: v.r2 < 0 ? "var(--rust)" : "var(--cobalt)",
+                    }}
+                  />
+                </span>
+                <b className="mono">
+                  {v.r2 > 0 ? "+" : ""}
+                  {fmt(v.r2, 3)}
+                </b>
+              </div>
+            ))}
+        </div>
+      </div>
+      <SectionHeading
+        label="Table 1 · Full cohort"
+        title="52-DT Movement & Scouting Board"
+      >
         Percentiles compare measured Combine linemen within class. Global
         movement ranks stay fixed when sorted or filtered. Ties use the DL
         composite. Page has Four-Bag only. GM projections are conditional on 500
@@ -143,16 +212,45 @@ export function ModelsAndBoard({
             <td>
               {([0, 1] as const).map((i) => (
                 <button key={i} onClick={() => load(p.nfl_id, i)}>
-                  {i ? "B" : "A"}
+                  Load {i ? "B" : "A"}
                 </button>
               ))}
             </td>
           </tr>
         ))}
       </Grid>
-      <h3>
-        Core Benchmark Matrix <small className="version">Draft 4</small>
-      </h3>
+    </section>
+  );
+}
+const labels: Record<string, string> = {
+  mean: "Training mean",
+  pick: "Draft pick",
+  traditional: "Traditional",
+  ngs: "NGS",
+  controls: "Six controls",
+  pb: "PB alone · exploratory",
+  dl_pb: "PB · all DL",
+  force: "Force alone",
+  traditional_pb: "Traditional + PB",
+  ngs_pb: "NGS + PB",
+  pick_pb: "Pick + PB",
+  expanded: "Expanded",
+  expanded_pb: "Expanded + PB",
+  glm: "Controls + PB ridge",
+  glm_force: "Controls + force",
+  joint: "Controls + both",
+  bayes: "Primary Bayesian + PB",
+  gm: "GM forecast",
+  combine: "GM Combine only",
+};
+export function ModelAudit({ data: d }: { data: WebBundle }) {
+  const a = d.benchmarks["100"],
+    g = d.gm,
+    v = g.valuation;
+  return (
+    <>
+      {" "}
+      <h3>Core Benchmark Matrix</h3>
       <p>
         {a.players} players with at least 100 opportunities · {a.snaps} snaps.
         PB uses within-year DT/NT acceleration unless marked all DL. GM uses
@@ -309,6 +407,6 @@ export function ModelsAndBoard({
         randomize order and estimate test–retest reliability before changing the
         Combine.
       </p>
-    </section>
+    </>
   );
 }

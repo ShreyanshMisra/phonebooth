@@ -259,10 +259,10 @@ def hero(b, people):
             label(
                 f,
                 0.54,
-                y + 0.234,
+                y + 0.238,
                 f"{window.min():.1f}–{window.max():.1f} s",
                 10,
-                "#805218",
+                "#9A6315",
                 True,
             )
         s.plot(*split_line(t, abs(an), t), color=c, lw=1.5, alpha=0.7)
@@ -291,7 +291,8 @@ def hero(b, people):
         )
         r.scatter(at, an, c=c, s=6, alpha=0.4)
         (md,) = r.plot([], [], "o", ms=9, c=c, mec="white")
-        readout = label(f, 0.76, y + 0.234, "", 10, c, mono=True, ha="right")
+        readout = label(f, 0.76, y + 0.238, "", 10, c, mono=True, ha="right")
+        readout.set_bbox({"fc": "white", "ec": GRID, "pad": 2})
         states.append((t, x, z, at, an, line, dot, pointer, tip, md, readout))
 
     label(f, 0.965, 0.693, "Horizontal = tangential", 9, GRAY, ha="right")
@@ -303,7 +304,7 @@ def hero(b, people):
         for t, x, z, at, an, line, dot, pointer, tip, md, readout in states:
             k = t.searchsorted(tm, side="right") - 1
             readout.set_text(
-                f"{abs(an[k]):.2f} m/s²"
+                f"Live: {abs(an[k]):.2f} m/s²"
                 if abs(t[k] - tm) < 0.01
                 else "End"
                 if tm > t[-1]
@@ -422,8 +423,10 @@ def availability(b, people):
         q.set_xlim(min(min(x) - 1, origin[0] - 4), max(max(x) + 1, origin[0] + 4))
         q.set_ylim(min(min(y) - 1.5, origin[1] - 4), max(max(y) + 1.5, origin[1] + 4))
         label(f, 0.777, bot + 0.166, title, 13, INK, True)
+        if key == "BODY":
+            continue
         label(f, 0.777, bot + 0.112, "v    Direction of travel", 11, BLUE, True)
-        label(f, 0.777, bot + 0.067, "aₜ   Brake against travel", 11, "#805218", True)
+        label(f, 0.777, bot + 0.067, "aₜ   Brake against travel", 11, "#9A6315", True)
         label(f, 0.777, bot + 0.022, "aₙ   Redirect  (v · ω)", 11, RUST, True)
     label(
         f,
@@ -525,34 +528,46 @@ def models(b):
     complete = high["complete"]["traditional"]
     m = high["models"]
     rows = [
-        ("Traditional · 24", m["traditional"]["r2"], None),
-        ("Traditional · 19", complete["r2"]["base"], None),
-        ("Traditional + PB · 24", m["traditional_dt"]["r2"], m["traditional_dl"]["r2"]),
-        ("Traditional + PB · 19", complete["r2"]["dt"], complete["r2"]["dl"]),
-        ("NGS grades", m["ngs"]["r2"], None),
-        ("NGS + PB", m["ngs_dt"]["r2"], m["ngs_dl"]["r2"]),
-        ("Draft pick + PB", m["pick_dt"]["r2"], m["pick_dl"]["r2"]),
-        ("Bayesian + PB", m["bayes"]["r2"], m["bayes_dl"]["r2"]),
-        ("PB alone¹", m["pb"]["r2"], m["dl_pb"]["r2"]),
+        (
+            "Traditional + PB · 24",
+            m["traditional"]["r2"],
+            m["traditional_dt"]["r2"],
+            m["traditional_dl"]["r2"],
+        ),
+        (
+            "Traditional + PB · 19",
+            complete["r2"]["base"],
+            complete["r2"]["dt"],
+            complete["r2"]["dl"],
+        ),
+        ("NGS + PB", m["ngs"]["r2"], m["ngs_dt"]["r2"], m["ngs_dl"]["r2"]),
+        ("Draft pick + PB", m["pick"]["r2"], m["pick_dt"]["r2"], m["pick_dl"]["r2"]),
+        ("Bayesian + PB", None, m["bayes"]["r2"], m["bayes_dl"]["r2"]),
+        ("PB alone¹", None, m["pb"]["r2"], m["dl_pb"]["r2"]),
     ]
-    q = axes(f, [0.70, 0.215, 0.15, 0.42], [-0.72, 0.70], [-0.55, 8.55])
+    q = axes(f, [0.675, 0.215, 0.127, 0.42], [-0.72, 0.70], [-0.5, 5.5])
     q.set_xticks([-0.6, -0.3, 0, 0.3, 0.6])
     q.axvline(0, c=GRAY, lw=1)
     q.axvline(m["mean"]["r2"], c=GOLD, lw=1.5, ls="--")
+    cols = [(0.857, "Base", GRAY), (0.912, "Tackle", BLUE), (0.969, "All DL", RUST)]
     label(f, 0.535, 0.664, "24 full   /   19 complete", 10, GRAY)
-    for x, title, c in [(0.907, "Tackle", BLUE), (0.967, "All DL", RUST)]:
+    for x, title, c in cols:
         label(f, x, 0.664, title, 10, c, True, ha="right")
-    for i, (title, t, dl) in enumerate(rows):
-        y = 8 - i
-        h = 0.215 + 0.42 * (y + 0.55) / 9.1
-        label(f, 0.535, h, title, 10.6, INK)
-        c = GRAY if dl is None else BLUE
-        if dl is not None:
-            q.plot([t, dl], [y, y], lw=2, color=GRID)
-            q.plot(dl, y, "D", ms=6, c=RUST)
-            label(f, 0.967, h, f"{dl:+.3f}", 10, RUST, mono=True, ha="right")
-        q.plot(t, y, "o", ms=7, c=c)
-        label(f, 0.907, h, f"{t:+.3f}", 10, c, mono=True, ha="right")
+    for i, (title, base, t, dl) in enumerate(rows):
+        y = 5 - i
+        h = 0.215 + 0.42 * (y + 0.5) / 6
+        label(f, 0.535, h, title, 10, INK)
+        values = [v for v in (base, t, dl) if v is not None]
+        q.plot([min(values), max(values)], [y, y], lw=1, color=GRAY)
+        q.vlines([t, dl], [y, y - 0.12], [y + 0.12, y], lw=1, color=GRAY)
+        for (x, _, c), v, marker in zip(
+            cols, [base, t, dl], ["o", "o", "D"], strict=True
+        ):
+            if v is not None:
+                # Keep close estimates distinct without shifting their R² coordinates.
+                offset = {GRAY: 0, BLUE: 0.12, RUST: -0.12}[c]
+                q.plot(v, y + offset, marker, ms=6, c=c)
+                label(f, x, h, f"{v:+.3f}", 10, c, mono=True, ha="right")
     label(
         f,
         0.535,
@@ -875,92 +890,56 @@ def backtest(b):
         ),
     ]:
         panel(f, x, title)
+        q = axes(f, [x + 0.235, 0.145, 0.205, 0.475], [0, 0.20], [0.145, 0.62])
+        q.set_xticks([0, 0.05, 0.1, 0.15, 0.2], ["0%", "5%", "10%", "15%", "20%"])
+        q.spines["bottom"].set_visible(True)
+        q.tick_params(axis="x", length=4)
         label(f, x, 0.66, "Class", 10, GRAY)
-        label(f, x + 0.22, 0.66, "Pressures / opps", 10, GRAY, ha="right")
-        label(f, x + 0.288, 0.66, "Rate", 10, GRAY, ha="right")
-        label(f, x + 0.428, 0.66, "Observed", 10, GRAY, ha="right")
-        for j, (year, rec) in enumerate(records):
-            y = 0.586 - j * 0.127
-            label(f, x, y, year, 12, INK, True)
-            diff = rec["gm"]["top"]["k"] - rec["base"]["top"]["k"]
+        label(f, x + 0.146, 0.66, "Pressures / opps", 10, GRAY, ha="right")
+        label(f, x + 0.22, 0.66, "Rate", 10, GRAY, ha="right")
+        label(f, x + 0.336, 0.66, "Pressure rate · 95% interval", 10, GRAY, ha="center")
+        if title.startswith("B"):
+            records.append(("Rookie", pop["rookie"]))
             label(
-                f, x, y - 0.042, f"{diff:+d} total" if diff else "Same four", 10, GRAY
+                f, x, 0.35, "Same held-out lists, rookie outcomes only", 11, BLUE, True
+            )
+        for j, (year, rec) in enumerate(records):
+            y = 0.59 - j * 0.12 - (0.065 if year == "Rookie" else 0)
+            diff = rec["gm"]["top"]["k"] - rec["base"]["top"]["k"]
+            label(f, x, y + 0.009, year, 11, INK, True)
+            label(
+                f, x, y - 0.028, f"{diff:+.0f} total" if diff else "Same four", 9, GRAY
             )
             for k, key in enumerate(["base", "gm"]):
                 r = rec[key]["top"]
                 c = GRAY if k == 0 else BLUE
-                h = y - 0.042 * k
-                label(f, x + 0.079, h, "Base" if k == 0 else "+ PB", 10.5, c, True)
+                h = y - 0.038 * k
+                label(f, x + 0.059, h, "Base" if not k else "+ PB", 9, c, True)
                 label(
                     f,
-                    x + 0.22,
+                    x + 0.15,
                     h,
-                    f"{r['k']}/{r['snaps']:,}",
-                    11,
+                    f"{r['k']:.0f}/{r['snaps']:,.0f}",
+                    9,
                     c,
                     mono=True,
                     ha="right",
                 )
-                label(
-                    f, x + 0.288, h, f"{r['rate']:.2%}", 10.6, c, mono=True, ha="right"
-                )
-                label(
-                    f,
-                    x + 0.428,
-                    h,
-                    f"{r['observed']}/{r['selected']}",
-                    10.6,
-                    c,
-                    mono=True,
-                    ha="right",
-                )
-
-                def point(v):
-                    return x + 0.30 + 0.076 * v / 0.20
-
+                label(f, x + 0.218, h, f"{r['rate']:.2%}", 10, c, mono=True, ha="right")
+                if k:
+                    label(
+                        f,
+                        x + 0.059,
+                        y - 0.073,
+                        f"Observed: {rec['base']['top']['observed']}/{r['selected']} base  ·  {r['observed']}/{r['selected']} + PB",
+                        8,
+                        GRAY,
+                    )
                 lo, hi = r["intervals"]["rate"]["ci95"]
-                assert hi < 0.25
-                f.add_artist(
-                    Line2D(
-                        [point(lo), point(hi)],
-                        [h, h],
-                        transform=f.transFigure,
-                        lw=1.6,
-                        c=c,
-                    )
-                )
-                f.add_artist(
-                    Line2D(
-                        [point(r["rate"])],
-                        [h],
-                        transform=f.transFigure,
-                        marker="o",
-                        ms=6,
-                        c=c,
-                    )
-                )
-    label(f, 0.528, 0.342, "Same held-out lists, rookie outcomes only", 12, BLUE, True)
-    for i, key in enumerate(["base", "gm"]):
-        r = pop["rookie"][key]["top"]
-        label(
-            f,
-            0.528,
-            0.278 - 0.05 * i,
-            "Base" if i == 0 else "+ PB",
-            11,
-            GRAY if i == 0 else BLUE,
-            True,
-        )
-        label(
-            f,
-            0.607,
-            0.278 - 0.05 * i,
-            f"{r['k']:.0f}/{r['snaps']:,.0f}   ·   {r['rate']:.2%}   ·   {r['observed']}/{r['selected']} observed inside",
-            11,
-            INK,
-            mono=True,
-        )
-    label(f, 0.528, 0.14, "Dots show rate on a common 0–20% scale.", 10, GRAY)
+                assert 0 <= lo <= hi <= 0.2
+                q.hlines(h, lo, hi, color=c, lw=1.7)
+                q.vlines([lo, hi], h - 0.006, h + 0.006, color=c, lw=1)
+                q.plot(r["rate"], h, "o", ms=6, c=c)
     save(f, 6)
 
 
@@ -1034,51 +1013,60 @@ def tables(b):
     table(
         "table2_validation_audit",
         "Table 2 — Validation and limits",
-        ["Football check", "Measure", "Scope"],
+        ["Check", "Metric", "Result", "Scope"],
         [
             [
                 "Held-out Bayesian, ≥ 100",
-                f"R² {z['omit_three']['r2']:+.3f} frozen, {b['benchmarks']['100']['refit']['bayes']:+.3f} refit",
+                "Held-out weighted R²",
+                f"{z['omit_three']['r2']:+.3f} frozen, {b['benchmarks']['100']['refit']['bayes']:+.3f} refit",
                 "Benton, Dexter and Murphy removed",
             ],
             [
                 "Interior DL ≥ 280 lb",
-                f"R² {heavy['pb']['r2']:+.3f}",
+                "Held-out weighted R²",
+                f"{heavy['pb']['r2']:+.3f}",
                 f"Ridge plus PB, {heavy['players']} players, {heavy['exposure']:,} snaps",
             ],
             [
                 "Omit 2024 class",
-                f"Cox HR {b['survival']['sensitivity']['omit2024']['hr']:.2f}",
+                "Cox HR",
+                f"{b['survival']['sensitivity']['omit2024']['hr']:.2f}",
                 "Strict four-second clock",
             ],
             [
                 "PFR pressure",
-                f"Partial ρ {p['rho']:+.3f}, R² {p['r2']:+.3f}",
+                "Partial ρ / R²",
+                f"{p['rho']:+.3f} / {p['r2']:+.3f}",
                 f"{p['players']} players, {p['snaps']:,} all-role opportunities. Prediction-gain permutation p = {p['gain_p']:.3f}",
             ],
             [
                 "DT slope exceeds edge",
-                f"Posterior {edge['20']:.1%} / {edge['100']:.1%}",
+                "Posterior P(DT > edge)",
+                f"{edge['20']:.1%} / {edge['100']:.1%}",
                 "Position specificity uncertain",
             ],
             [
                 "Positive latent slope",
-                f"Posterior {stress('20')['beta']['positive']:.2%} / {stress('100')['beta']['positive']:.2%}",
+                "Posterior P(slope > 0)",
+                f"{stress('20')['beta']['positive']:.2%} / {stress('100')['beta']['positive']:.2%}",
                 "Dropped Robinson with Collins / Phillips",
             ],
             [
                 "Latent vs training mean",
-                f"{boot('20', 'mean')} / {boot('100', 'mean')}",
                 "Bootstrap win %",
+                f"{boot('20', 'mean')} / {boot('100', 'mean')}",
+                "Fixed forecasts",
             ],
             [
                 "Latent vs PB ridge",
-                f"{boot('20', 'nested_pb')} / {boot('100', 'nested_pb')}",
                 "Bootstrap win %",
+                f"{boot('20', 'nested_pb')} / {boot('100', 'nested_pb')}",
+                "Fixed forecasts",
             ],
             [
                 "Prior-season GM rank",
-                f"Spearman ρ {replay('2024'):+.2f} / {replay('2025'):+.2f}",
+                "Spearman ρ",
+                f"{replay('2024'):+.2f} / {replay('2025'):+.2f}",
                 "2024 / 2025",
             ],
         ],

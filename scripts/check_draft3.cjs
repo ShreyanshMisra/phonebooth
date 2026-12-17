@@ -50,7 +50,7 @@ const path = require("node:path");
           );
           const tables = await page.evaluate(() =>
             Array.from(
-              document.querySelectorAll(".report .table-scroll"),
+              document.querySelectorAll(".matrices .table-scroll"),
               (t) => [t.clientWidth, t.scrollWidth],
             ),
           );
@@ -114,7 +114,7 @@ const path = require("node:path");
           await page
             .locator("#models table")
             .first()
-            .getByRole("button", { name: "A", exact: true })
+            .getByRole("button", { name: "Load A", exact: true })
             .click();
           await page.getByRole("button", { name: "Play", exact: true }).click();
           await page.waitForTimeout(380);

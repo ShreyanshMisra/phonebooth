@@ -4,7 +4,7 @@ import type { Player } from "../types/phonebooth";
 
 const links = [
   ["overview", "Overview"],
-  ["drill-lab", "Drill Lab"],
+  ["drill-lab", "Drill Replay"],
   ["scouting", "Scouting"],
   ["survival", "Survival"],
   ["models", "Models & Board"],
@@ -39,7 +39,7 @@ export function TopNav({ players }: { players: Player[] }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <header className="topbar h-14">
+    <header className="topbar">
       <div className="nav-layout">
         <a
           href="#overview"
@@ -65,7 +65,7 @@ export function TopNav({ players }: { players: Player[] }) {
         >
           <span aria-hidden="true">↓</span>{" "}
           <span className="sm:hidden">Export CSV</span>
-          <span className="hidden sm:inline">Export GM Board</span>
+          <span className="hidden sm:inline">Export GM Board (CSV)</span>
         </button>
       </div>
     </header>

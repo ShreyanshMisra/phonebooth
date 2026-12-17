@@ -48,7 +48,7 @@ function App() {
     if (!data) return;
     function cards() {
       for (const table of document.querySelectorAll<HTMLTableElement>(
-        ".report table",
+        "main table",
       )) {
         const heads = table.tHead?.rows[0].cells;
         if (heads)
@@ -82,9 +82,6 @@ function App() {
       <main id="main" className="page">
         {data ? (
           <>
-            <a href="#evidence" className="jump">
-              Technical appendix ↓
-            </a>
             <HeroAndOptOut data={data} />
             <DrillReplayLab
               data={data}

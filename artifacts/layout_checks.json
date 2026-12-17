@@ -1,22 +1,22 @@
 {
   "2": {
-    "labels_checked": 30,
+    "labels_checked": 27,
     "overlaps": 0,
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig2_opt_out_cliff.png": "68e5bf9cb4395356628141ff9a740732b153f4562b686992767de1d964f47e92",
-      "fig2_opt_out_cliff.svg": "3173fe38bd2491de4b82bf14c5523e3aa8480b82e795f5e8a31c58d1cc7fe136"
+      "fig2_opt_out_cliff.png": "5472801386af22f3c228cfd9a0980596f0c537f09f85a0dbb2e97bb052e44032",
+      "fig2_opt_out_cliff.svg": "ec385d7c4b9b0045101207c5fe781f8ff49dec437ae150695c089c44040fbd41"
     }
   },
   "3": {
-    "labels_checked": 59,
+    "labels_checked": 58,
     "overlaps": 0,
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig3_drills_and_benchmark.svg": "fefe60dd7b5cde3e7f06a37f0dcd16992f3ea8b5d0d9f85db3132d4a1e05db7d",
-      "fig3_drills_and_benchmark.png": "426c15092b72d143a345831e2a9e8b6a177c0b1678f6a73a93e4fb5d574eefb7"
+      "fig3_drills_and_benchmark.svg": "d1732a57d71c0ad9944f94084d34bef27464320ca8fabb6c2dbd3611bf59a5b4",
+      "fig3_drills_and_benchmark.png": "c4f39a9347de6c3a2ed11cc85d14fb7553023a02df4e05eca820c18712edc858"
     }
   },
   "4": {
@@ -40,13 +40,13 @@
     }
   },
   "6": {
-    "labels_checked": 80,
+    "labels_checked": 88,
     "overlaps": 0,
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig6_gm_backtest.png": "d00774498e12a04f47da3fa6b4428d1a4c251d7febedecc7bd234f12579a2351",
-      "fig6_gm_backtest.svg": "13e4f81374aaf0322060c6cc0f87d573a7386284e72a48332745a4423cf3e7ee"
+      "fig6_gm_backtest.png": "bc502bb71d47272c8038ed43376e2e2902724a692424a2b20624462c33674025",
+      "fig6_gm_backtest.svg": "7d4d7947844617c3b5dcc3c971a118ed22ae3a8a4cd9fd0be393140e16022db2"
     }
   },
   "1": {
@@ -55,7 +55,7 @@
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig1_hero_phonebooth.gif": "c524863ec1bdf78d750f8152fd78659ff08cfc8daed6d22eeb68cae82fce71be"
+      "fig1_hero_phonebooth.gif": "1df7afc7c4c4d70404e6283255cbd03afca99254f504106042224e05fec583c0"
     }
   }
 }

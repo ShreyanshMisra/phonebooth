@@ -27,7 +27,7 @@ export function DrillReplayLab({
   loadCount: number;
 }) {
   const [drill, setDrill] = useState<Drill>("FOUR_BAG_AGILITY_DRILL");
-  const [time, setTime] = useState(0);
+  const [time, setTime] = useState(7.6);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const field = useRef<HTMLCanvasElement>(null);
@@ -52,8 +52,24 @@ export function DrillReplayLab({
   );
   const duration = Math.max(0, ...reps.map((r) => r?.rep.t.at(-1) ?? 0));
 
-  useEffect(() => {
-    setTime(0);
+  useLayoutEffect(() => {
+    const peak =
+      pair[0] === 57137 &&
+      pair[1] === 57148 &&
+      drill === "FOUR_BAG_AGILITY_DRILL";
+    const times = reps.flatMap((r) => r?.rep.t ?? []);
+    const both = times.filter((t) =>
+      reps.every((r) => !r || liveFrame(r.rep.t, t) >= 0),
+    );
+    const target = duration * 0.55;
+    setTime(
+      peak
+        ? 7.6
+        : (both.length ? both : times).reduce(
+            (a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a),
+            both[0] ?? times[0] ?? 0,
+          ),
+    );
     setPlaying(false);
   }, [reps, loadCount]);
   useEffect(() => {
@@ -107,7 +123,7 @@ export function DrillReplayLab({
             value={drill}
             onChange={setDrill}
           />
-          <div className="matchups" aria-label="Curated matchups">
+          <div className="matchups tabs" aria-label="Curated matchups">
             {matchups.map(([a, b]) => {
               const first = data.players.find((p) => p.display_name === a),
                 second = data.players.find((p) => p.display_name === b);
@@ -176,19 +192,16 @@ export function DrillReplayLab({
           >
             Reset
           </button>
-          <label className="speed-label">
-            Speed{" "}
-            <select
-              value={speed}
-              onChange={(event) => setSpeed(+event.target.value)}
-            >
-              {[0.5, 1, 1.5].map((s) => (
-                <option key={s} value={s}>
-                  {s}×
-                </option>
-              ))}
-            </select>
-          </label>
+          <Tabs
+            label="Playback speed"
+            options={[
+              ["0.5", "0.5×"],
+              ["1", "1×"],
+              ["2", "2×"],
+            ]}
+            value={String(speed)}
+            onChange={(v) => setSpeed(+v)}
+          />
           <input
             aria-label="Replay time"
             type="range"
@@ -209,7 +222,9 @@ export function DrillReplayLab({
         <div className="viewports">
           <div>
             <h3>Overhead drill path</h3>
-            <p className="caption mono">x / y · yards</p>
+            <p className="caption mono">
+              Yards · view expands with the runners
+            </p>
             <canvas
               ref={field}
               role="img"
@@ -268,16 +283,13 @@ export function DrillReplayLab({
                           : player?.bc_p95_an_mps2,
                       ),
                     ],
-                    [
-                      "AVAILABLE DRILLS · MEAN",
-                      fmt(player?.pb_phys_an_mps2) + " m/s²",
-                    ],
+                    ["DRILL MEAN", fmt(player?.pb_phys_an_mps2) + " m/s²"],
                     ["REP FORCE Fₙ", rep ? fmt(rep.force_an_N, 0) + " N" : "—"],
                     [
                       "SPEED / κ",
                       rep && frame >= 0
                         ? fmt(rep.s[frame] * YARD_M) +
-                          " m/s / " +
+                          " m/s · " +
                           fmt(rep.kappa[frame] / YARD_M, 3) +
                           " m⁻¹"
                         : "—",

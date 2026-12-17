@@ -1,3 +1,5 @@
+import { ModelAudit } from "./ModelsAndBoard";
+import { HazardAudit } from "./SurvivalAndScheme";
 import { useState } from "react";
 import type { WebBundle } from "../types/phonebooth";
 import { fmt, pct, SectionHeading, cobalt, rust } from "./shared";
@@ -17,7 +19,10 @@ export function Evidence({ data: d }: { data: WebBundle }) {
   const z = d.benchmarks[cut];
   const delta = pop.loco.gm[side].differences;
   return (
-    <section className="report" id="evidence">
+    <details className="matrices" id="evidence">
+      <summary>Technical &amp; Reproducibility Appendix</summary>
+      <ModelAudit data={d} />
+      <HazardAudit data={d} />
       <SectionHeading
         label="Technical appendix"
         title="What changes a selection?"
@@ -342,6 +347,6 @@ export function Evidence({ data: d }: { data: WebBundle }) {
         </a>{" "}
         for the complete sensitivity results and forecast diagnostics.
       </p>
-    </section>
+    </details>
   );
 }

@@ -5000,7 +5000,7 @@ z
   </g>
   <g id="text_23">
    <!-- aₜ   Brake against travel -->
-   <g style="fill: #805218" transform="translate(755.136 247.649) scale(0.11 -0.11)">
+   <g style="fill: #9a6315" transform="translate(755.136 247.649) scale(0.11 -0.11)">
     <defs>
      <path id="DejaVuSans-Bold-b76" d="M 1397 2515 
 L 1397 1959 
@@ -5233,92 +5233,6 @@ z
    </g>
   </g>
   <g id="text_26">
-   <!-- v    Direction of travel -->
-   <g style="fill: #1b4f72" transform="translate(755.136 357.089) scale(0.11 -0.11)">
-    <use xlink:href="#IBMPlexSans-SemiBold-18"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(52.40625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(76 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(99.59375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(123.1875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-20" transform="translate(146.78125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-b" transform="translate(215.6875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-14" transform="translate(243.1875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(281.984375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-4" transform="translate(337.78125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-16" transform="translate(389.078125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-b" transform="translate(426.484375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-11" transform="translate(453.984375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-10" transform="translate(510.28125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(569.078125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-11" transform="translate(592.671875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-7" transform="translate(648.375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(683.375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-16" transform="translate(706.96875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-14" transform="translate(744.375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1" transform="translate(782.578125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-18" transform="translate(837.578125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(889.1875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-e" transform="translate(944.984375 0)"/>
-   </g>
-  </g>
-  <g id="text_27">
-   <!-- aₜ   Brake against travel -->
-   <g style="fill: #805218" transform="translate(755.136 381.713) scale(0.11 -0.11)">
-    <use xlink:href="#IBMPlexSans-SemiBold-1"/>
-    <use xlink:href="#DejaVuSans-Bold-b76" transform="translate(55.90625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(94.671875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(118.265625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(141.859375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1e" transform="translate(165.453125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-14" transform="translate(231.75 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1" transform="translate(269.953125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-d" transform="translate(325.859375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(379.65625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(435.453125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1" transform="translate(459.046875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-8" transform="translate(514.953125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1" transform="translate(569.25 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-b" transform="translate(625.15625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-10" transform="translate(652.65625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-15" transform="translate(711.453125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-16" transform="translate(760.5625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(797.96875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-16" transform="translate(821.5625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-14" transform="translate(858.96875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-1" transform="translate(897.171875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-18" transform="translate(952.171875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(1003.78125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-e" transform="translate(1059.578125 0)"/>
-   </g>
-  </g>
-  <g id="text_28">
-   <!-- aₙ   Redirect  (v · ω) -->
-   <g style="fill: #b93829" transform="translate(755.136 406.337) scale(0.11 -0.11)">
-    <use xlink:href="#IBMPlexSans-SemiBold-1"/>
-    <use xlink:href="#DejaVuSans-Bold-b73" transform="translate(55.90625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(101.46875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(125.0625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(148.65625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-2e" transform="translate(172.25 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(237.15625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-5" transform="translate(292.953125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-b" transform="translate(352.953125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-14" transform="translate(380.453125 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-6" transform="translate(419.25 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-4" transform="translate(475.046875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-16" transform="translate(526.34375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(563.75 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(587.34375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-5c" transform="translate(610.9375 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-18" transform="translate(644.640625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(697.046875 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-7f" transform="translate(720.640625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-106" transform="translate(755.546875 0)"/>
-    <use xlink:href="#DejaVuSans-Bold-35d" transform="translate(779.140625 0)"/>
-    <use xlink:href="#IBMPlexSans-SemiBold-5d" transform="translate(866.0625 0)"/>
-   </g>
-  </g>
-  <g id="text_29">
    <!-- Speed tells us how fast. Normal acceleration tells us how sharply -->
    <g style="fill: #555e6b" transform="translate(512.208 464.5124) scale(0.1 -0.1)">
     <defs>
@@ -5427,7 +5341,7 @@ z
     <use xlink:href="#IBMPlexSans-Regular-1b" transform="translate(2853.09375 0)"/>
    </g>
   </g>
-  <g id="text_30">
+  <g id="text_27">
    <!-- the path bends at that speed. Circle = start, square = finish. -->
    <g style="fill: #555e6b" transform="translate(512.208 482.0228) scale(0.1 -0.1)">
     <defs>

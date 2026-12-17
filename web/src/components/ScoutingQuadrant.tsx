@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Player } from "../types/phonebooth";
 import { computeAccelMps2, computeIsoForceCurve } from "../utils/physics";
 import {
+  Tabs,
   cobalt,
   Figure,
   fmt,
@@ -36,7 +37,16 @@ export function ScoutingQuadrant({
   const [selected, setSelected] = useState(
     players.find((p) => p.display_name === "T'Vondre Sweat") ?? players[0],
   );
-  const visible = players.filter(
+  const [metric, change] = useState("mean");
+  const value = (p: Player) =>
+    metric === "mean"
+      ? playerAccel(p)
+      : metric === "fb"
+        ? p.fb_p95_an_mps2
+        : p.bc_p95_an_mps2;
+  const measured = players.filter((p) => value(p) != null);
+  const accel = (p: Player) => value(p)!;
+  const visible = measured.filter(
     (p) =>
       (year === "all" || p.draft_year === +year) &&
       p.clean_interior_snaps >= cutoff &&
@@ -47,10 +57,10 @@ export function ScoutingQuadrant({
   const maxW =
     Math.ceil(Math.max(...players.map((p) => p.weight)) / 10) * 10 + 5;
   const aMax = Math.ceil(
-    Math.max(...players.map(playerAccel), computeAccelMps2(825, minW)) + 0.7,
+    Math.max(...measured.map(accel), computeAccelMps2(825, minW)) + 0.7,
   );
   const aMin = Math.floor(
-    Math.min(...players.map(playerAccel), computeAccelMps2(550, maxW)) - 0.15,
+    Math.min(...measured.map(accel), computeAccelMps2(550, maxW)) - 0.15,
   );
   const x = (w: number) => 53 + ((w - minW) / (maxW - minW)) * 623;
   const y = (a: number) => 327 - ((a - aMin) / (aMax - aMin)) * 299;
@@ -63,7 +73,7 @@ export function ScoutingQuadrant({
     const r = pointRadius(p) + (p.missing_either ? 4 : 1);
     for (let i = 0; ; i++) {
       const px = x(p.weight) + Math.sqrt(i) * 2 * Math.cos(i * 2.4),
-        py = y(playerAccel(p)) + Math.sqrt(i) * 2 * Math.sin(i * 2.4);
+        py = y(accel(p)) + Math.sqrt(i) * 2 * Math.sin(i * 2.4);
       if (
         [...packed.values()].every(
           (v) => Math.hypot(v.x - px, v.y - py) > r + v.r,
@@ -81,37 +91,72 @@ export function ScoutingQuadrant({
     if (!p) return [];
     const px = pos(p).x,
       py = pos(p).y,
-      width = name.length * 6.8;
-    const spots = [-14, 21, -29, 36, -44, 51, -59, 66].flatMap((dy) =>
-      [px - width / 2, px + 11, px - width - 11].map((left) => ({
-        x: Math.max(55, Math.min(685 - width, left)),
+      width = name.length * 7.4;
+    const spots = [
+      -20, 30, -36, 46, -52, 62, -68, 78, -84, 94, -100, 110, -116, 126, -132,
+      142,
+    ].flatMap((dy) =>
+      [
+        px - width / 2,
+        px - width * 0.25,
+        px - width * 0.75,
+        px + 11,
+        px - width - 11,
+        px + 32,
+        px - width - 32,
+        px + 62,
+        px - width - 62,
+      ].map((left) => ({
+        x: Math.max(55, Math.min(622 - width, left)),
         y: py + dy,
         width,
       })),
     );
-    const spot =
+    spots.sort(
+      (a, b) =>
+        Math.hypot(a.x + width / 2 - px, a.y - py) -
+        Math.hypot(b.x + width / 2 - px, b.y - py),
+    );
+    const findSpot = (avoidLeaders: boolean) =>
       spots.find(
         (s) =>
           s.y > 18 &&
-          s.y < 335 &&
+          s.y < 322 &&
           occupied.every(
             (o) =>
-              Math.abs(s.y - o.y) > 15 ||
+              Math.abs(s.y - o.y) > 19 ||
               s.x > o.x + o.width + 4 ||
               o.x > s.x + s.width + 4,
           ) &&
           visible.every((other) => {
+            const dx = s.x + width / 2 - px,
+              dy = s.y - 5 - py;
+            const dot = pos(other);
+            const u = Math.min(
+              1,
+              Math.max(
+                0,
+                ((dot.x - px) * dx + (dot.y - py) * dy) / (dx * dx + dy * dy),
+              ),
+            );
+            if (
+              avoidLeaders &&
+              other !== p &&
+              Math.hypot(dot.x - px - u * dx, dot.y - py - u * dy) < dot.r + 1
+            )
+              return false;
             const ox = pos(other).x,
               oy = pos(other).y,
               r = pointRadius(other) + 4;
             return (
               ox + r < s.x ||
               ox - r > s.x + s.width ||
-              oy + r < s.y - 11 ||
-              oy - r > s.y + 3
+              oy + r < s.y - 15 ||
+              oy - r > s.y + 6
             );
           }),
-      ) ?? spots[0];
+      );
+    const spot = findSpot(true) ?? findSpot(false) ?? spots[0];
     occupied.push(spot);
     return [{ p, px, py, ...spot }];
   });
@@ -129,27 +174,35 @@ export function ScoutingQuadrant({
       <div className="figure-dossier">
         <Figure number={5} title="Weight vs. Phone-Booth aₙ (m/s²)">
           <div className="filters">
-            <label>
-              Draft year{" "}
-              <select value={year} onChange={(e) => setYear(e.target.value)}>
-                {["all", "2023", "2024", "2025"].map((v) => (
-                  <option key={v} value={v}>
-                    {v === "all" ? "All" : v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Snap cutoff{" "}
-              <select
-                value={cutoff}
-                onChange={(e) => setCutoff(+e.target.value)}
-              >
-                <option value={0}>All 52</option>
-                <option value={20}>≥20</option>
-                <option value={100}>≥100</option>
-              </select>
-            </label>
+            <Tabs
+              label="Draft year"
+              options={["all", "2023", "2024", "2025"].map((v) => [
+                v,
+                v === "all" ? "All years" : v,
+              ])}
+              value={year}
+              onChange={setYear}
+            />
+            <Tabs
+              label="Snap cutoff"
+              options={[
+                ["0", "All 52"],
+                ["20", "≥20"],
+                ["100", "≥100"],
+              ]}
+              value={String(cutoff)}
+              onChange={(v) => setCutoff(+v)}
+            />
+            <Tabs
+              label="Acceleration drill"
+              options={[
+                ["mean", "Two-drill mean"],
+                ["fb", "Four-Bag"],
+                ["bc", "Body Control"],
+              ]}
+              value={metric}
+              onChange={change}
+            />
             <label>
               <input
                 type="checkbox"
@@ -230,7 +283,7 @@ export function ScoutingQuadrant({
               >
                 <line
                   x1={x(p.weight)}
-                  y1={y(playerAccel(p))}
+                  y1={y(accel(p))}
                   x2={pos(p).x}
                   y2={pos(p).y}
                   stroke="#555E6B"
@@ -253,7 +306,7 @@ export function ScoutingQuadrant({
                   strokeWidth={p.nfl_id === selected.nfl_id ? 2 : 1}
                 />
                 <title>
-                  {p.display_name} · {fmt(playerAccel(p))} m/s² ·{" "}
+                  {p.display_name} · {fmt(accel(p))} m/s² ·{" "}
                   {p.clean_interior_snaps} snaps
                 </title>
               </g>
@@ -281,8 +334,8 @@ export function ScoutingQuadrant({
           </svg>
           <p className="caption">
             {visible.length} prospects · Larger dots indicate more clean
-            interior snaps. Ochre rings mark a missing timed test. Hollow dots
-            have zero opportunities.
+            interior snaps. Ochre rings mark a missing timed test. The mean uses
+            available drills. Hollow dots have zero opportunities.
           </p>
         </Figure>
         <aside className="panel dossier">

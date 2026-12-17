@@ -66,12 +66,17 @@ export function drawReplay(
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
   ctx.font = '11px "IBM Plex Mono", monospace';
-  const xs = replays.flatMap((r) => r?.rep.x ?? []),
-    ys = replays.flatMap((r) => r?.rep.y ?? []);
-  const minX = Math.min(-2, ...xs),
-    maxX = Math.max(2, ...xs);
-  const minY = Math.min(-2, ...ys),
-    maxY = Math.max(2, ...ys);
+  // Keep the turn in view before the long finishing sprint. Expand with
+  // the runners, preserving the same scale in both directions.
+  const bounds = (axis: "x" | "y") => {
+    const points = replays.flatMap((r) =>
+      r ? r.rep[axis].filter((_, i) => r.rep.t[i] <= time + 0.35) : [],
+    );
+    return [Math.min(-3, ...points), Math.max(3, ...points)];
+  };
+  const [minX, maxX] = bounds("x"),
+    [minY, maxY] = bounds("y");
+  ctx.lineWidth = 1;
   const maxAccel = Math.max(
     10,
     ...replays.flatMap((r) =>
@@ -80,15 +85,12 @@ export function drawReplay(
   );
   const scale = friction
     ? Math.min(width - 64, height - 52) / (2 * maxAccel)
-    : Math.min(
-        (width - 68) / (maxX - minX + 2),
-        (height - 60) / (maxY - minY + 2),
-      );
+    : Math.min((width - 78) / (maxX - minX), (height - 74) / (maxY - minY));
   const centerX = friction ? 0 : (minX + maxX) / 2;
   const centerY = friction ? 0 : (minY + maxY) / 2;
   const project: Project = (x, y) => [
-    width / 2 + (x - centerX) * scale,
-    height / 2 - (y - centerY) * scale,
+    width / 2 + 14 + (x - centerX) * scale,
+    height / 2 - 10 - (y - centerY) * scale,
   ];
   const step = friction ? 5 : 2;
   ctx.strokeStyle = grid;
@@ -100,19 +102,40 @@ export function drawReplay(
     x += step
   ) {
     const [px] = project(x, 0);
-    line(ctx, [px, 12], [px, height - 26]);
-    ctx.fillText(String(x), px, height - 10);
+    line(ctx, [px, 12], [px, height - 39]);
+    ctx.fillText(String(x), px, height - 25);
   }
   ctx.textAlign = "right";
   for (
-    let y = Math.ceil((centerY - (height / 2 - 32) / scale) / step) * step;
+    let y = Math.ceil((centerY - (height / 2 - 37) / scale) / step) * step;
     project(0, y)[1] >= 12;
     y += step
   ) {
     const [, py] = project(0, y);
-    line(ctx, [30, py], [width - 14, py]);
-    ctx.fillText(String(y), 25, py + 4);
+    line(ctx, [44, py], [width - 14, py]);
+    ctx.fillText(String(y), 40, py + 4);
   }
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.font = '12px "IBM Plex Sans",sans-serif';
+  ctx.fillText(
+    friction ? "Tangential aₜ (m/s²)" : "Relative X (yd)",
+    width / 2,
+    height - 6,
+  );
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText(
+    friction ? "Centripetal aₙ (m/s²)" : "Relative Y (yd)",
+    -height / 2,
+    13,
+  );
+  ctx.restore();
+  const ring = (point: Point) => {
+    ctx.fillStyle = "white";
+    dot(ctx, point, 6);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  };
   if (friction) {
     const origin = project(0, 0);
     ctx.strokeStyle = "#A4ADB8";
@@ -130,6 +153,10 @@ export function drawReplay(
     ctx.setLineDash([]);
   }
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(42, 4, width - 46, height - 42);
+  ctx.clip();
   replays.forEach((replay, index) => {
     if (!replay) return;
     const { rep, ellipse, tangential, normal } = replay;
@@ -163,10 +190,10 @@ export function drawReplay(
       const current = project(tangential[frame], normal[frame]);
       ctx.lineWidth = 2;
       arrow(ctx, project(0, 0), current);
-      dot(ctx, current, 4);
+      ring(current);
     } else {
       for (let i = 1; i < rep.t.length; i++) {
-        ctx.globalAlpha = i <= frame ? 0.95 : 0.23;
+        ctx.globalAlpha = i <= frame ? 0.95 : 0.38;
         ctx.lineWidth = i <= frame ? 3 : 1.5;
         if (rep.segment[i] !== rep.segment[i - 1]) continue;
         line(
@@ -179,16 +206,21 @@ export function drawReplay(
       ctx.globalAlpha = 1;
       if (!live) return;
       const current = project(rep.x[frame], rep.y[frame]);
-      dot(ctx, current, 5);
+      ctx.lineWidth = 2;
       const before = Math.max(0, frame - 1),
         after = Math.min(rep.t.length - 1, frame + 1);
       const dx = rep.x[after] - rep.x[before],
         dy = rep.y[after] - rep.y[before];
       const length = Math.hypot(dx, dy);
       if (length > 0 && rep.segment[before] === rep.segment[after]) {
+        const reach = Math.min(30, width * 0.08);
+        arrow(ctx, current, [
+          current[0] + (reach * dx) / length,
+          current[1] - (reach * dy) / length,
+        ]);
         const factor =
           (Math.sign(normal[frame]) *
-            Math.min(30 / scale, Math.abs(normal[frame]))) /
+            Math.min(reach, Math.abs(normal[frame]) * scale)) /
           length;
         ctx.strokeStyle = index === 0 ? "#2563EB" : rust;
         ctx.lineWidth = 2;
@@ -197,7 +229,10 @@ export function drawReplay(
           current[1] - dx * factor,
         ]);
       }
+      ctx.strokeStyle = color;
+      ring(current);
     }
     ctx.globalAlpha = 1;
   });
+  ctx.restore();
 }
