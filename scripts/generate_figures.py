@@ -31,7 +31,7 @@ NAMES = [
 BLUE, RUST, GOLD, GRAY, INK, GRID = [
     PALETTE[k] for k in ["cobalt", "rust", "ochre", "muted", "ink", "grid"]
 ]
-W = 14
+W = 10.5
 REPORT = {}
 
 
@@ -42,7 +42,7 @@ def label(fig, x, y, s, size=12, c=INK, bold=False, mono=False, ha="left", serif
         s,
         ha=ha,
         va="center",
-        fontsize=size,
+        fontsize=size * 0.8,
         color=c,
         fontweight="bold" if bold else "normal",
         **(
@@ -53,31 +53,19 @@ def label(fig, x, y, s, size=12, c=INK, bold=False, mono=False, ha="left", serif
     )
 
 
-def page(i, title, subtitle, source, h=7.6):
-    fig = plt.figure(figsize=(W, h))
-    label(
-        fig,
-        0.035,
-        0.957,
-        f"FIGURE  {i:02d}     /     PASS RUSH IN A PHONE BOOTH",
-        10,
-        BLUE,
-        True,
-        True,
-    )
-    label(fig, 0.035, 0.888, title, 21, INK, True, serif=True)
-    label(fig, 0.035, 0.827, subtitle, 12, GRAY)
-    for y in [0.782, 0.082]:
-        fig.add_artist(
-            Line2D(
-                [0.035, 0.965],
-                [y, y],
-                transform=fig.transFigure,
-                color="#CDCBC3",
-                lw=0.8,
-            )
+def page(title, subtitle, h=7.6):
+    fig = plt.figure(figsize=(W, h * 0.86))
+    label(fig, 0.035, 0.923, title, 22, INK, True, serif=True)
+    label(fig, 0.035, 0.847, subtitle, 12, GRAY)
+    fig.add_artist(
+        Line2D(
+            [0.035, 0.965],
+            [0.79, 0.79],
+            transform=fig.transFigure,
+            color="#CDCBC3",
+            lw=0.8,
         )
-    label(fig, 0.035, 0.043, source, 10, GRAY)
+    )
     return fig
 
 
@@ -92,7 +80,7 @@ def axes(f, box, lim, ylim, grid="x"):
     a.grid(False)
     if grid:
         a.grid(axis=grid, color=GRID)
-    a.tick_params(labelsize=10, length=0, pad=6)
+    a.tick_params(labelsize=8, length=0, pad=6)
     return a
 
 
@@ -185,17 +173,15 @@ def hero(b, people):
         + 0.6
     )
     f = page(
-        1,
-        "Two first-round picks take different paths through Four-Bag Agility",
-        f"At peak acceleration Murphy carried {peaks[0]['peak_speed']:.2f} m/s. Robinson cut tighter ({peaks[1]['curvature']:.2f} m⁻¹) at {peaks[1]['peak_speed']:.2f} m/s. Dashed line = drill p95.",
-        "NFL Combine and regular season  •  t = 0 at first retained moving sample   /   Gold = late turn   /   Ellipse = recorded one-SD spread",
+        "Two first-round picks in Four-Bag Agility",
+        f"At peak acceleration Murphy carried {peaks[0]['peak_speed']:.2f} m/s. Robinson cut tighter ({peaks[1]['curvature']:.2f} m⁻¹) at {peaks[1]['peak_speed']:.2f} m/s. Dashed lines mark p95.",
         8,
     )
     for x, title in [
         (0.035, "Player   /   NFL pressure"),
-        (0.267, "Four-Bag path  ·  yd  →"),
-        (0.54, "Turning magnitude  ·  m/s²"),
-        (0.813, "Acceleration  ·  m/s²"),
+        (0.267, "Four-Bag path (yd)"),
+        (0.54, "Turning magnitude (m/s²)"),
+        (0.801, "Acceleration (m/s²)"),
     ]:
         label(f, x, 0.737, title, 12, BLUE, True)
     states = []
@@ -229,17 +215,35 @@ def hero(b, people):
         x, z = coords(tr)
         t = np.array(tr["t"])
         at, an = np.array(tr["a_t"]) * 0.9144, np.array(tr["a_n"]) * 0.9144
-        a = axes(f, [0.255, y, 0.244, 0.215], [-4, 16], [-6, 5])
+        # Show the bag work through the apex, plus two samples of the exit.
+        stop = int(np.argmax(z)) + 3
+        a = axes(f, [0.255, y, 0.244, 0.215], [-4, 5.5], [-2.5, 4.5])
         a.set_aspect("equal")
-        a.set_xticks([0, 5, 10, 15])
+        a.set_xticks([-2, 0, 2, 4])
         a.axhline(0, color=GRID, ls="--")
-        for edge in (-4, 4):
-            a.axhline(edge, color=GRID, ls=":", lw=1)
-        a.plot(*split_line(x, z, t), color=c, alpha=0.35, lw=2)
-        for j, m in [(0, "o"), (-1, "s")]:
-            a.plot(x[j], z[j], marker=m, mec=c, mfc="white", ms=7)
-        (line,) = a.plot([], [], lw=2.5, c=c)
-        (dot,) = a.plot([], [], "o", ms=9, c=c, mec="white")
+        a.plot(
+            x[:stop],
+            z[:stop],
+            color="#8999a5",
+            ls=(0, (0.6, 1.5)),
+            lw=1.8,
+            dash_capstyle="round",
+        )
+        (line,) = a.plot([], [], lw=2.5, c=c, solid_capstyle="round")
+        (dot,) = a.plot([], [], "o", ms=7, mec=c, mew=2, mfc="white", zorder=6)
+        vector = a.annotate(
+            "",
+            xy=(0, 0),
+            xytext=(0, 0),
+            arrowprops={
+                "arrowstyle": "-|>",
+                "color": c,
+                "lw": 2,
+                "shrinkA": 0,
+                "shrinkB": 0,
+            },
+            zorder=5,
+        )
         s = axes(f, [0.545, y, 0.214, 0.212], [0, 10.3], [0, 6.5])
         s.set(
             xticks=[0, 2, 4, 6, 8, 10],
@@ -275,7 +279,7 @@ def hero(b, people):
         r.set(xticks=[-limit, 0, limit], yticks=[-limit, 0, limit])
         r.axvline(0, c=GRID)
         r.axhline(0, c=GRID)
-        r.set_ylabel("Normal", fontsize=10)
+        r.set_ylabel("Normal", fontsize=8)
         r.add_patch(
             plt.Circle((0, 0), limit * 0.95, fill=False, ls="--", color="#C4C8CB")
         )
@@ -293,26 +297,56 @@ def hero(b, people):
         (md,) = r.plot([], [], "o", ms=9, c=c, mec="white")
         readout = label(f, 0.76, y + 0.238, "", 10, c, mono=True, ha="right")
         readout.set_bbox({"fc": "white", "ec": GRID, "pad": 2})
-        states.append((t, x, z, at, an, line, dot, pointer, tip, md, readout))
+        states.append(
+            (t, x, z, at, an, line, dot, pointer, tip, md, readout, stop, vector)
+        )
 
+    label(f, 0.267, 0.693, "Arrow shows aₙ", 9, GRAY)
     label(f, 0.965, 0.693, "Horizontal = tangential", 9, GRAY, ha="right")
-    clock = label(f, 0.957, 0.957, "00.0 s", 11, BLUE, True, True, ha="right")
+    clock = label(f, 0.76, 0.066, "t = 00.0 s", 11, BLUE, True, True, ha="right")
     frames = []
     for j in range(round(max(t["t"][-1] for t in tracks) * 10) + 1):
         tm = j / 10
-        clock.set_text(f"{tm:04.1f} s")
-        for t, x, z, at, an, line, dot, pointer, tip, md, readout in states:
+        clock.set_text(f"t = {tm:04.1f} s")
+        for (
+            t,
+            x,
+            z,
+            at,
+            an,
+            line,
+            dot,
+            pointer,
+            tip,
+            md,
+            readout,
+            stop,
+            vector,
+        ) in states:
             k = t.searchsorted(tm, side="right") - 1
             readout.set_text(
-                f"Live: {abs(an[k]):.2f} m/s²"
+                f"Live {abs(an[k]):.2f} m/s²"
                 if abs(t[k] - tm) < 0.01
                 else "End"
                 if tm > t[-1]
                 else "Gap"
             )
-            line.set_data(*split_line(x[: k + 1], z[: k + 1], t[: k + 1]))
+            end = min(k + 1, stop)
+            line.set_data(*split_line(x[:end], z[:end], t[:end]))
+            live = k < stop and abs(t[k] - tm) < 0.01
+            left = k - 1 if k and t[k] - t[k - 1] < 0.11 else k
+            right = k + 1 if k + 1 < len(t) and t[k + 1] - t[k] < 0.11 else k
+            dx, dz = x[right] - x[left], z[right] - z[left]
+            length = np.hypot(dx, dz)
+            vector.set_visible(live and length > 0)
+            if live and length:
+                scale = np.sign(an[k]) * 1.32 / length
+                vector.set_position((x[k], z[k]))
+                vector.xy = (x[k] - dz * scale, z[k] + dx * scale)
+            dot.set_data([x[k]], [z[k]])
+            dot.set_visible(live)
             pointer.set_xdata([tm, tm])
-            for obj, u, v in [(dot, x, z), (tip, t, abs(an)), (md, at, an)]:
+            for obj, u, v in [(tip, t, abs(an)), (md, at, an)]:
                 obj.set_data([u[k]], [v[k]])
                 obj.set_visible(abs(t[k] - tm) < 0.01)
         verify(f, 1)
@@ -338,13 +372,11 @@ def availability(b, people):
     yrs = sorted(set(rates) - {"pooled"})
     last = rates[yrs[-1]]["rates"]
     f = page(
-        2,
         "Most 2025 tackles lacked a timed agility result",
-        f"Lacking at least one timed test: {last['either']:.1%} in 2025. Lacking both: {last['both']:.1%}. Every player had a tracked positional drill.",
-        f"NFL Combine  •  {rates['pooled']['n']} matched DT/NT prospects  /  Paths show Murphy’s retained frames, rotated for display. Arrows are schematic.",
+        f"In 2025, {last['either']:.1%} missed at least one timed test and {last['both']:.1%} missed both. Every player had a tracked positional drill.",
     )
     panel(f, 0.035, "A    Missing results by Combine class")
-    panel(f, 0.535, "B    How the direction of acceleration matters")
+    panel(f, 0.535, "B    Acceleration and direction")
     a = axes(f, [0.08, 0.20, 0.405, 0.465], [-0.12, 2.89], [0, 1], "y")
     a.tick_params(axis="x", pad=11)
     a.set(
@@ -356,7 +388,7 @@ def availability(b, people):
     for key, title, c, m, dy in [
         ("three", "Three-cone", RUST, "o", 0.05),
         ("shuttle", "Shuttle", "#855316", "s", -0.04),
-        ("bc", "Body Control", "#2758B8", "o", 0.058),
+        ("bc", "Body Control Drill", "#2758B8", "o", 0.058),
         ("fb", "Four-Bag", BLUE, "^", 0.029),
     ]:
         values = [rates[y]["rates"][key] for y in yrs]
@@ -378,7 +410,7 @@ def availability(b, people):
             f"{title} {values[-1]:.1%}",
             c=c,
             va="center",
-            fontsize=10,
+            fontsize=8,
             fontweight="bold",
         )
     label(
@@ -391,7 +423,7 @@ def availability(b, people):
     )
     for key, title, bot in [
         ("FOUR", "Four-Bag Agility", 0.47),
-        ("BODY", "Body Control", 0.225),
+        ("BODY", "Body Control Drill", 0.225),
     ]:
         t = track(b, people["Byron Murphy II"], key)
         x, y = coords(t)
@@ -427,7 +459,7 @@ def availability(b, people):
             continue
         label(f, 0.777, bot + 0.112, "v    Direction of travel", 11, BLUE, True)
         label(f, 0.777, bot + 0.067, "aₜ   Brake against travel", 11, "#9A6315", True)
-        label(f, 0.777, bot + 0.022, "aₙ   Redirect  (v · ω)", 11, RUST, True)
+        label(f, 0.777, bot + 0.022, "aₙ   Redirect  (v × ω)", 11, RUST, True)
     label(
         f,
         0.536,
@@ -451,15 +483,13 @@ def models(b):
     high = b["benchmarks"]["100"]
     low = b["benchmarks"]["20"]
     f = page(
-        3,
         "The scouting comparison changes with missing measurements",
         "Ranks adjust for six controls. Held-out R² weights interior opportunities. The complete group has all five traditional measurements.",
-        f"NFL Combine and regular season  •  {high['players']} players, {high['snaps']:,} interior opportunities  /  PB = phone-booth turning acceleration",
     )
     panel(f, 0.035, "A    Six drills and interior pressure rate")
     panel(f, 0.535, "B    Held-out weighted R²")
     lookup = {
-        "BODY_CONTROL_DRILL": "Body Control",
+        "BODY_CONTROL_DRILL": "Body Control Drill",
         "FOUR_BAG_AGILITY_DRILL": "Four-Bag Agility",
         "RUN_AND_CLUB_DRILL": "Run & Club",
         "PASS_RUSH_DRILL": "Pass Rush",
@@ -487,7 +517,7 @@ def models(b):
             ha="right",
             va="center",
             color=c,
-            fontsize=11,
+            fontsize=9,
             fontweight="bold" if c == BLUE else "normal",
         )
         a.text(
@@ -496,7 +526,7 @@ def models(b):
             f"{v:+.2f}  {w:+.2f}",
             va="center",
             fontfamily=MONO,
-            fontsize=10,
+            fontsize=8,
             color=c,
         )
     a.plot(
@@ -529,13 +559,13 @@ def models(b):
     m = high["models"]
     rows = [
         (
-            "Traditional + PB · 24",
+            "Traditional (24)",
             m["traditional"]["r2"],
             m["traditional_dt"]["r2"],
             m["traditional_dl"]["r2"],
         ),
         (
-            "Traditional + PB · 19",
+            "Traditional (19)",
             complete["r2"]["base"],
             complete["r2"]["dt"],
             complete["r2"]["dl"],
@@ -546,7 +576,7 @@ def models(b):
         ("PB alone¹", None, m["pb"]["r2"], m["dl_pb"]["r2"]),
     ]
     q = axes(f, [0.675, 0.215, 0.127, 0.42], [-0.72, 0.70], [-0.5, 5.5])
-    q.set_xticks([-0.6, -0.3, 0, 0.3, 0.6])
+    q.set_xticks([-0.6, 0, 0.6])
     q.axvline(0, c=GRAY, lw=1)
     q.axvline(m["mean"]["r2"], c=GOLD, lw=1.5, ls="--")
     cols = [(0.857, "Base", GRAY), (0.912, "Tackle", BLUE), (0.969, "All DL", RUST)]
@@ -582,13 +612,11 @@ def models(b):
 def timing(b):
     s = b["survival"]
     f = page(
-        4,
         "Higher tackle PB scores go with earlier individual pressure",
         "Quartiles use 42 observed DT/NTs. Pressure wins tied stops. The rookie association was strongest in 2024.",
-        "NFL tracking, nflverse participation and FTN charting  •  95% player-clustered intervals  /  PB = phone-booth acceleration",
     )
-    panel(f, 0.035, "A    Cumulative incidence through four seconds")
-    panel(f, 0.518, "B    Hazard ratio per SD of PB acceleration")
+    panel(f, 0.035, "A    Pressure through four seconds")
+    panel(f, 0.518, "B    Hazard ratio per SD of PB")
     groups = [
         ("top", "Upper quarter", BLUE),
         ("middle", "Middle half", GRAY),
@@ -627,7 +655,7 @@ def timing(b):
         GRAY,
     )
     rows = [
-        ("Strict · 4 s", s["strict"]["all"]),
+        ("Strict (4 s)", s["strict"]["all"]),
         ("Stop wins ties", s["sensitivity"]["reverse"]),
         ("Four rushers", s["strict"]["four"]),
         ("Five or more", s["strict"]["blitz"]),
@@ -680,10 +708,8 @@ def quadrant(b, people):
     rows = [p for p in b["players"] if p["clean_interior_snaps"]]
     lo, hi = np.quantile([p["realized_blk_pr"] for p in rows], [1 / 3, 2 / 3])
     f = page(
-        5,
         "A heavier tackle can generate more force at a lower acceleration",
-        f"{len(rows)} observed · {len(people) - len(rows)} unobserved including No. 3 Junior Tafuna. Dashed curves show equal force. Black rings mark missing agility.",
-        "NFL Combine and regular season  •  Physical mean of drill p95 values  /  Leaders separate overlapping points. Colors mark thirds of observed rates.",
+        f"{len(rows)} observed, {len(people) - len(rows)} unobserved including No. 3 Junior Tafuna. Dashed curves show equal force. Black rings mark missing agility.",
         8.3,
     )
     label(f, 0.039, 0.731, f"Lower ≤ {lo:.2%}", 11, RUST, True)
@@ -869,10 +895,8 @@ def backtest(b):
     pop = b["decisions"]["missing"]
     delta = pop["loco"]["gm"]["top"]["differences"]
     f = page(
-        6,
         "Higher pressure rates can come with fewer pressures",
-        f"Missing timed agility · 11 of 35 selected. Pooled gain {delta['rate']['delta'] * 100:+.2f} percentage points and {delta['production']['delta']:+.2f} pressures per selection.",
-        "NFL Combine and regular season  •  Top quarter rounded up within class  /  95% intervals from 100,000 paired player draws with lists fixed",
+        f"Among players missing timed agility, 11 of 35 selected. Pooled gain {delta['rate']['delta'] * 100:+.2f} percentage points and {delta['production']['delta']:+.2f} pressures per selection.",
     )
     for x, title, records in [
         (
@@ -897,7 +921,7 @@ def backtest(b):
         label(f, x, 0.66, "Class", 10, GRAY)
         label(f, x + 0.146, 0.66, "Pressures / opps", 10, GRAY, ha="right")
         label(f, x + 0.22, 0.66, "Rate", 10, GRAY, ha="right")
-        label(f, x + 0.336, 0.66, "Pressure rate · 95% interval", 10, GRAY, ha="center")
+        label(f, x + 0.336, 0.66, "Pressure rate (95% CI)", 10, GRAY, ha="center")
         if title.startswith("B"):
             records.append(("Rookie", pop["rookie"]))
             label(
@@ -931,7 +955,7 @@ def backtest(b):
                         f,
                         x + 0.059,
                         y - 0.073,
-                        f"Observed: {rec['base']['top']['observed']}/{r['selected']} base  ·  {r['observed']}/{r['selected']} + PB",
+                        f"Observed {rec['base']['top']['observed']}/{r['selected']} base, {r['observed']}/{r['selected']} + PB",
                         8,
                         GRAY,
                     )
@@ -953,7 +977,14 @@ def table(stem, title, cols, rows, note):
         "|" + "---|" * len(cols),
     ]
     lines += ["| " + " | ".join(map(str, row)) + " |" for row in rows]
-    (TAB / (stem + ".md")).write_text("\n".join([*lines, "", "*" + note + "*", ""]))
+    markdown = "\n".join([*lines, "", "*" + note + "*", ""])
+    path = TAB / (stem + ".md")
+    if stem == "table1_scouting_board" and path.exists():
+        if path.read_text() != markdown:
+            raise ValueError("Scouting board differs from the verified table")
+        return
+    if not path.exists() or path.read_text() != markdown:
+        path.write_text(markdown)
 
 
 def tables(b):
@@ -1012,7 +1043,7 @@ def tables(b):
     heavy = b["sensitivity"]["heavy"]
     table(
         "table2_validation_audit",
-        "Table 2 — Validation and limits",
+        "Table 2. Validation and limits",
         ["Check", "Metric", "Result", "Scope"],
         [
             [

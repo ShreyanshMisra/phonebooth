@@ -75,10 +75,7 @@ export function ModelsAndBoard({
         : "sensitivity";
   return (
     <section id="models" className="scroll-mt-14 matrices">
-      <SectionHeading
-        label="Figure 3 · Class-held-out predictions"
-        title="Model Leaderboard"
-      >
+      <SectionHeading title="Model Leaderboard">
         Weighted R² against the held-out class average. Bars left of zero
         indicate larger errors than that reference.
       </SectionHeading>
@@ -105,10 +102,6 @@ export function ModelsAndBoard({
             onChange={setCut}
           />
         </div>
-        <p className="caption">
-          {benchmark.players} tackles · {benchmark.snaps.toLocaleString()} snaps
-          · DT and DL suffixes identify the peer group.
-        </p>
         <div className="ranking">
           {models
             .filter(([k]) => category === "all" || categoryOf(k) === category)
@@ -134,11 +127,13 @@ export function ModelsAndBoard({
               </div>
             ))}
         </div>
+        <p className="caption">
+          Figure 5. Held-out R² for {benchmark.players} tackles across{" "}
+          {benchmark.snaps.toLocaleString()} snaps. DT and DL suffixes identify
+          the peer group.
+        </p>
       </div>
-      <SectionHeading
-        label="Table 1 · Full cohort"
-        title="52-DT Movement & Scouting Board"
-      >
+      <SectionHeading title="52-DT Movement & Scouting Board">
         Percentiles compare measured Combine linemen within class. Global
         movement ranks stay fixed when sorted or filtered. Ties use the DL
         composite. Page has Four-Bag only. GM projections are conditional on 500
@@ -207,7 +202,7 @@ export function ModelsAndBoard({
                   " (" +
                   pct(p.realized_blk_pr, 2) +
                   ")"
-                : "— (0 opps)"}
+                : "No opportunities"}
             </td>
             <td>
               {([0, 1] as const).map((i) => (
@@ -228,8 +223,8 @@ const labels: Record<string, string> = {
   traditional: "Traditional",
   ngs: "NGS",
   controls: "Six controls",
-  pb: "PB alone · exploratory",
-  dl_pb: "PB · all DL",
+  pb: "PB alone (exploratory)",
+  dl_pb: "PB (all DL)",
   force: "Force alone",
   traditional_pb: "Traditional + PB",
   ngs_pb: "NGS + PB",
@@ -252,14 +247,13 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
       {" "}
       <h3>Core Benchmark Matrix</h3>
       <p>
-        {a.players} players with at least 100 opportunities · {a.snaps} snaps.
-        PB uses within-year DT/NT acceleration unless marked all DL. GM uses
-        all-DL drills and five non-pick controls. The primary beta-binomial
-        model uses six controls and random year intercepts. DT and DL denote
-        annual tackle and Combine line references. Pre excludes pick. Slot
-        assigns undrafted players pick 260. Logslot takes its logarithm.
-        Indicator adds undrafted status. The original pick model fills blanks
-        with training medians.
+        {a.players} players with at least 100 opportunities, {a.snaps} snaps. PB
+        uses within-year DT/NT acceleration unless marked all DL. GM uses all-DL
+        drills and five non-pick controls. The primary beta-binomial model uses
+        six controls and random year intercepts. DT and DL denote annual tackle
+        and Combine line references. Pre excludes pick. Slot assigns undrafted
+        players pick 260. Logslot takes its logarithm. Indicator adds undrafted
+        status. The original pick model fills blanks with training medians.
       </p>
       <Grid heads="Model|Baseline R²|Tackle PB|All-DL PB">
         {(
@@ -274,13 +268,13 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
         ).map(([label, base, k]) => (
           <tr key={k}>
             <th>{label}</th>
-            <td>{k === "standalone" ? "—" : fmt(a.models[base].r2, 3)}</td>
+            <td>{k === "standalone" ? "N/A" : fmt(a.models[base].r2, 3)}</td>
             <td>{fmt(a.peers[k].tackle, 3)}</td>
             <td>{fmt(a.peers[k].all_dl, 3)}</td>
           </tr>
         ))}
         <tr>
-          <th>Traditional · 19 complete</th>
+          <th>Traditional (19 complete)</th>
           {(["base", "dt", "dl"] as const).map((k) => (
             <td key={k}>{fmt(a.complete.traditional.r2[k], 3)}</td>
           ))}
@@ -294,7 +288,7 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
       </p>
       <details>
         <summary>Full Historical &amp; Sensitivity Archive</summary>
-        <h4 className="version">Draft 4 · matched sensitivity fits</h4>
+        <h4 className="version">matched sensitivity fits</h4>
         <Grid heads="Model|Weighted R²|Log loss|Brier|2023 R²|2024 R²|2025 R²|Predictors">
           {Object.entries(a.models)
             .filter(
@@ -318,7 +312,7 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
               </tr>
             ))}
         </Grid>
-        <h4 className="version">Draft 1 · frozen historical suite</h4>
+        <h4 className="version">frozen historical suite</h4>
         <Grid heads="Specification|Weighted R²|Log loss|Brier">
           {Object.entries(d.validation.suite).map(([k, m]) => (
             <tr key={k}>
@@ -330,7 +324,7 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
           ))}
         </Grid>
       </details>
-      <h3>Figure 6 · Selecting a quarter of each class</h3>
+      <h3>Selecting a quarter of each class</h3>
       <Grid heads="Group|Model|Quarter|Selected / observed inside / snaps|Rate [95%]|Paired change (pp) [95%]|EPA / 500">
         {[g.all, g.missing].flatMap((pop, i) =>
           [pop.combine_only_500, pop.pb_500].flatMap((m, j) =>
@@ -351,7 +345,7 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
                     {j
                       ? fmt(100 * pop.pb_500[k].delta) +
                         interval(pop.pb_500[k].delta_ci95.map((n) => 100 * n))
-                      : "—"}
+                      : "N/A"}
                   </td>
                   <td>{fmt(r.epa500, 1)}</td>
                 </tr>
@@ -404,7 +398,7 @@ export function ModelAudit({ data: d }: { data: WebBundle }) {
         Repeat events cover {d.repeats.fb.repeated}/{d.repeats.fb.players}{" "}
         Four-Bag and {d.repeats.bc.repeated}/{d.repeats.bc.players} Body Control
         participants. A pilot should standardize timing, rest and layout,
-        randomize order and estimate test–retest reliability before changing the
+        randomize order and estimate test-retest reliability before changing the
         Combine.
       </p>
     </>

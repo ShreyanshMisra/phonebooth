@@ -15,8 +15,23 @@ export function prepareRep(rep: Trajectory | undefined) {
   if (!rep) return undefined;
   const tangential = rep.a_t.map((a) => a * YARD_M);
   const normal = rep.a_n.map((a) => a * YARD_M);
+  // Use only adjacent samples in the same retained segment for direction.
+  const vectors = rep.t.map((_, i) => {
+    const start = rep.segment[i - 1] === rep.segment[i] ? i - 1 : i;
+    const end = rep.segment[i + 1] === rep.segment[i] ? i + 1 : i;
+    const dx = rep.x[end] - rep.x[start],
+      dy = rep.y[end] - rep.y[start];
+    const length = Math.hypot(dx, dy) || 1;
+    const turn =
+      Math.sign(normal[i]) * Math.min(2.2, Math.abs(normal[i]) * 0.6);
+    return [
+      [rep.x[i] + (1.5 * dx) / length, rep.y[i] + (1.5 * dy) / length],
+      [rep.x[i] - (dy * turn) / length, rep.y[i] + (dx * turn) / length],
+    ] as [Point, Point];
+  });
   return {
     rep,
+    vectors,
     tangential,
     normal,
     ellipse: computeCovarianceEllipse(tangential, normal),
@@ -66,13 +81,17 @@ export function drawReplay(
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
   ctx.font = '11px "IBM Plex Mono", monospace';
-  // Keep the turn in view before the long finishing sprint. Expand with
-  // the runners, preserving the same scale in both directions.
+  ctx.fillStyle = "white";
+  ctx.fillRect(0, 0, width, height);
+  ctx.lineCap = "round";
   const bounds = (axis: "x" | "y") => {
+    const dim = axis === "x" ? 0 : 1;
     const points = replays.flatMap((r) =>
-      r ? r.rep[axis].filter((_, i) => r.rep.t[i] <= time + 0.35) : [],
+      r
+        ? [...r.rep[axis], ...r.vectors.flatMap(([v, n]) => [v[dim], n[dim]])]
+        : [],
     );
-    return [Math.min(-3, ...points), Math.max(3, ...points)];
+    return [Math.min(0, ...points) - 1.5, Math.max(0, ...points) + 1.5];
   };
   const [minX, maxX] = bounds("x"),
     [minY, maxY] = bounds("y");
@@ -92,7 +111,7 @@ export function drawReplay(
     width / 2 + 14 + (x - centerX) * scale,
     height / 2 - 10 - (y - centerY) * scale,
   ];
-  const step = friction ? 5 : 2;
+  const step = friction ? 5 : scale < 7 ? 5 : scale < 14 ? 4 : 2;
   ctx.strokeStyle = grid;
   ctx.fillStyle = slate;
   ctx.textAlign = "center";
@@ -119,13 +138,15 @@ export function drawReplay(
   ctx.textAlign = "center";
   ctx.font = '12px "IBM Plex Sans",sans-serif';
   ctx.fillText(
-    friction ? "Tangential aₜ (m/s²)" : "Relative X (yd)",
+    friction
+      ? "Tangential acceleration aₜ (m/s²)"
+      : "Relative X (yards from start)",
     width / 2,
     height - 6,
   );
   ctx.rotate(-Math.PI / 2);
   ctx.fillText(
-    friction ? "Centripetal aₙ (m/s²)" : "Relative Y (yd)",
+    friction ? "Centripetal acceleration aₙ (m/s²)" : "Relative Y (yards)",
     -height / 2,
     13,
   );
@@ -193,9 +214,15 @@ export function drawReplay(
       ring(current);
     } else {
       for (let i = 1; i < rep.t.length; i++) {
-        ctx.globalAlpha = i <= frame ? 0.95 : 0.38;
+        ctx.globalAlpha = i <= frame ? 1 : 0.25;
         ctx.lineWidth = i <= frame ? 3 : 1.5;
-        if (rep.segment[i] !== rep.segment[i - 1]) continue;
+        const gap = rep.segment[i] !== rep.segment[i - 1];
+        if (gap && rep.drill_name !== "FOUR_BAG_AGILITY_DRILL") continue;
+        ctx.setLineDash(gap ? [3, 4] : []);
+        if (gap) {
+          ctx.globalAlpha = 0.28;
+          ctx.lineWidth = 1.4;
+        }
         line(
           ctx,
           project(rep.x[i - 1], rep.y[i - 1]),
@@ -207,28 +234,11 @@ export function drawReplay(
       if (!live) return;
       const current = project(rep.x[frame], rep.y[frame]);
       ctx.lineWidth = 2;
-      const before = Math.max(0, frame - 1),
-        after = Math.min(rep.t.length - 1, frame + 1);
-      const dx = rep.x[after] - rep.x[before],
-        dy = rep.y[after] - rep.y[before];
-      const length = Math.hypot(dx, dy);
-      if (length > 0 && rep.segment[before] === rep.segment[after]) {
-        const reach = Math.min(30, width * 0.08);
-        arrow(ctx, current, [
-          current[0] + (reach * dx) / length,
-          current[1] - (reach * dy) / length,
-        ]);
-        const factor =
-          (Math.sign(normal[frame]) *
-            Math.min(reach, Math.abs(normal[frame]) * scale)) /
-          length;
-        ctx.strokeStyle = index === 0 ? "#2563EB" : rust;
-        ctx.lineWidth = 2;
-        arrow(ctx, current, [
-          current[0] - dy * factor,
-          current[1] - dx * factor,
-        ]);
-      }
+      const [travel, turn] = replay.vectors[frame];
+      arrow(ctx, current, project(...travel));
+      ctx.strokeStyle = index === 0 ? "#2563EB" : rust;
+      ctx.lineWidth = 2.5;
+      arrow(ctx, current, project(...turn));
       ctx.strokeStyle = color;
       ring(current);
     }

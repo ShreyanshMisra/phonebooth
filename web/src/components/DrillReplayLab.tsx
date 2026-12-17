@@ -26,8 +26,8 @@ export function DrillReplayLab({
   setPair: (pair: [number, number]) => void;
   loadCount: number;
 }) {
-  const [drill, setDrill] = useState<Drill>("FOUR_BAG_AGILITY_DRILL");
-  const [time, setTime] = useState(7.6);
+  const [drill, setDrill] = useState<Drill>("BODY_CONTROL_DRILL");
+  const [time, setTime] = useState(3.6);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const field = useRef<HTMLCanvasElement>(null);
@@ -61,7 +61,7 @@ export function DrillReplayLab({
     const both = times.filter((t) =>
       reps.every((r) => !r || liveFrame(r.rep.t, t) >= 0),
     );
-    const target = duration * 0.55;
+    const target = drill === "BODY_CONTROL_DRILL" ? 3.6 : duration * 0.55;
     setTime(
       peak
         ? 7.6
@@ -107,13 +107,13 @@ export function DrillReplayLab({
 
   return (
     <section id="drill-lab" className="scroll-mt-14">
-      <SectionHeading label="10 Hz Combine Tracking" title="Drill Replay Lab">
+      <SectionHeading title="Drill Replay Lab">
         Compare two reps at the same instant. The overhead view shows where each
         player turns, and the acceleration plot separates acceleration along the
         path from acceleration across it. Each clock starts at the first
-        retained frame. Gaps hide the live reading. Murphy’s Four-Bag turn
-        stands out at 7.5–7.8 s. Replays use the rep with most retained frames.
-        Drill averages include all reps.
+        retained frame. Dashes bridge Four-Bag gaps where live readings are
+        unavailable. Murphy’s Four-Bag turn stands out at 7.5–7.8 s. Replays use
+        the rep with most retained frames. Drill averages include all reps.
       </SectionHeading>
       <div className="panel lab">
         <div className="lab-top">
@@ -222,9 +222,7 @@ export function DrillReplayLab({
         <div className="viewports">
           <div>
             <h3>Overhead drill path</h3>
-            <p className="caption mono">
-              Yards · view expands with the runners
-            </p>
+            <p className="caption mono">Travel and turning acceleration (aₙ)</p>
             <canvas
               ref={field}
               role="img"
@@ -232,9 +230,9 @@ export function DrillReplayLab({
             />
           </div>
           <div>
-            <h3>Recorded acceleration spread</h3>
+            <h3>2D Friction Circle (aₜ vs. aₙ)</h3>
             <p className="caption mono">
-              aₜ horizontal · aₙ vertical · m/s² · 1 SD ellipses
+              Ellipses show one standard deviation.
             </p>
             <canvas
               ref={circle}
@@ -263,36 +261,39 @@ export function DrillReplayLab({
                         ? "Complete"
                         : "Excluded frame"
                       : "Sample at " + fmt(rep.t[frame], 1) + " s"}{" "}
-                    · {rep.t.length} retained frames
+                    ({rep.t.length} retained frames)
                   </p>
                 )}
                 <dl className="readouts">
                   {[
                     [
-                      "LIVE |aₙ|",
+                      "Live |aₙ|",
                       rep && frame >= 0
                         ? fmt(Math.abs(rep.a_n[frame]) * YARD_M) + " m/s²"
-                        : "—",
+                        : "N/A",
                     ],
-                    ["REP p95 |aₙ|", rep ? fmt(rep.p95_an) + " m/s²" : "—"],
+                    ["Rep p95 |aₙ|", rep ? fmt(rep.p95_an) + " m/s²" : "N/A"],
                     [
-                      "DRILL p95 · m/s²",
+                      "Drill p95 (m/s²)",
                       fmt(
                         drill === "FOUR_BAG_AGILITY_DRILL"
                           ? player?.fb_p95_an_mps2
                           : player?.bc_p95_an_mps2,
                       ),
                     ],
-                    ["DRILL MEAN", fmt(player?.pb_phys_an_mps2) + " m/s²"],
-                    ["REP FORCE Fₙ", rep ? fmt(rep.force_an_N, 0) + " N" : "—"],
+                    ["Two-drill mean", fmt(player?.pb_phys_an_mps2) + " m/s²"],
                     [
-                      "SPEED / κ",
+                      "Rep force Fₙ",
+                      rep ? fmt(rep.force_an_N, 0) + " N" : "N/A",
+                    ],
+                    [
+                      "Speed / κ",
                       rep && frame >= 0
                         ? fmt(rep.s[frame] * YARD_M) +
-                          " m/s · " +
+                          " m/s / " +
                           fmt(rep.kappa[frame] / YARD_M, 3) +
                           " m⁻¹"
-                        : "—",
+                        : "N/A",
                     ],
                   ].map(([label, value]) => (
                     <div key={label}>
@@ -306,7 +307,7 @@ export function DrillReplayLab({
                   {player?.three_cone == null
                     ? "missing"
                     : fmt(player.three_cone) + " s"}{" "}
-                  · Shuttle{" "}
+                  / Shuttle{" "}
                   {player?.short_shuttle == null
                     ? "missing"
                     : fmt(player.short_shuttle) + " s"}

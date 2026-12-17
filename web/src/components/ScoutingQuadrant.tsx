@@ -162,17 +162,14 @@ export function ScoutingQuadrant({
   });
   return (
     <section id="scouting" className="scroll-mt-14">
-      <SectionHeading
-        label="Prospect Scouting"
-        title="Acceleration at Combine weight"
-      >
+      <SectionHeading title="Acceleration at Combine weight">
         Players on the same dashed contour generate the same estimated normal
         force. Select a prospect to compare the pre-draft forecast with their
         NFL results. Short leaders separate nearby points. The dossier keeps
         your last selection across filter changes.
       </SectionHeading>
       <div className="figure-dossier">
-        <Figure number={5} title="Weight vs. Phone-Booth aₙ (m/s²)">
+        <Figure title="Weight vs. Phone-Booth aₙ (m/s²)">
           <div className="filters">
             <Tabs
               label="Draft year"
@@ -198,7 +195,7 @@ export function ScoutingQuadrant({
               options={[
                 ["mean", "Two-drill mean"],
                 ["fb", "Four-Bag"],
-                ["bc", "Body Control"],
+                ["bc", "Body Control Drill"],
               ]}
               value={metric}
               onChange={change}
@@ -306,7 +303,7 @@ export function ScoutingQuadrant({
                   strokeWidth={p.nfl_id === selected.nfl_id ? 2 : 1}
                 />
                 <title>
-                  {p.display_name} · {fmt(accel(p))} m/s² ·{" "}
+                  {p.display_name}, {fmt(accel(p))} m/s²,{" "}
                   {p.clean_interior_snaps} snaps
                 </title>
               </g>
@@ -332,18 +329,19 @@ export function ScoutingQuadrant({
               </g>
             ))}
           </svg>
-          <p className="caption">
-            {visible.length} prospects · Larger dots indicate more clean
-            interior snaps. Ochre rings mark a missing timed test. The mean uses
-            available drills. Hollow dots have zero opportunities.
-          </p>
+          <figcaption className="caption">
+            Figure 2. Point radius scales with clean interior NFL pass-rush
+            snaps. Ochre rings mark players who skipped the 3-cone or short
+            shuttle. Hollow dots have zero opportunities. Showing{" "}
+            {visible.length} prospects.
+          </figcaption>
         </Figure>
         <aside className="panel dossier">
-          <span className="eyebrow">Prospect Dossier · {selected.nfl_id}</span>
+          <span className="eyebrow">Prospect Dossier, {selected.nfl_id}</span>
           <h3>{selected.display_name}</h3>
           <p className="caption">
-            {selected.college_name} ·{" "}
-            <span className="mono">{selected.draft_year}</span> ·{" "}
+            {selected.college_name},{" "}
+            <span className="mono">{selected.draft_year}</span>,{" "}
             {selected.nfl_position}
           </p>
           <label className="dossier-picker">

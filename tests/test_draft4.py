@@ -210,7 +210,7 @@ def test_rendered_claim_context():
     c = z["complete"]["traditional"]
     r = c["r2"]
     assert (
-        f"Refitting on the {c['players']} complete-measurement tackles ({c['snaps']:,} snaps) put traditional drills alone at {r['base']:+.3f}—versus {r['dt']:+.3f} with tackle PB"
+        f"Refitting on the {c['players']} complete-measurement tackles ({c['snaps']:,} snaps) put traditional drills alone at {r['base']:+.3f}, versus {r['dt']:+.3f} with tackle PB"
         in page
     )
     assert f"{r['dl']:+.3f} using pre-draft all-DL peers" in page

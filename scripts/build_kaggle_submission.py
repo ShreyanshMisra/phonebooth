@@ -92,12 +92,12 @@ assert round(bundle["gm"]["valuation"]["epa"]["adjusted_prevented"], 3) == 0.520
 """
 
 CAPTIONS = [
-    "Four-Bag clocks start 1.8 and 0.6 seconds into Murphy’s and Robinson’s clips. Gaps hide excluded frames.",
-    "Missing results and measured paths. Arrows illustrate turning and braking.",
-    "Raw rates. Rings lower eligibility from 100 to 20 opportunities.",
+    "Four-Bag clocks start 1.8 and 0.6 seconds into Murphy’s and Robinson’s clips. Dotted paths bridge excluded frames. Arrows show normal acceleration (aₙ). Ellipses show one standard deviation. Only the spatial view omits the exit run.",
+    "Share missing each drill by draft class. Arrows illustrate travel, braking and turning on Murphy’s paths.",
+    "Rings lower eligibility from 100 to 20 opportunities. Gray dots show held-out performance without PB.",
     "Shading gives pointwise 95% player bootstrap intervals. The dotted line marks mean throw time.",
-    "Color divides the 42 observed rates into thirds. Short leaders separate nearby players.",
-    "Missing agility. Paired draws hold selections fixed.",
+    "Larger points indicate more clean interior NFL pass-rush snaps. Rings mark missing timed agility tests. Colors divide 42 observed rates into thirds.",
+    "Among prospects missing timed agility, 100,000 paired draws hold selections fixed. Bars show 95% intervals.",
 ]
 
 
@@ -209,9 +209,7 @@ def hidden_code(source, cell_id, **metadata):
 
 def build_notebook():
     article = (SUBMISSION / "article.md").read_text(encoding="utf-8")
-    links = "[Project repository]"
-    first, footer = article.split(links)
-    links, footer = (links + footer).split("\n", 1)
+    first, links = article.rsplit("\n\n", 1)
     blocks = re.split(r"^\[(Figure|Table) (\d)\]$", first, flags=re.M)
     cells = []
     for index in range(0, len(blocks), 3):
@@ -228,7 +226,7 @@ def build_notebook():
             asset = list(FIGURES)[i]
             mime = "image/gif" if not i else "image/png"
             caption = f"Figure {number}. {CAPTIONS[i]}"
-            template = f'<figure style="margin:1em 0;overflow-x:auto"><img src="data:{mime};base64,ENCODED" alt="{FIGURES[asset]}" style="width:100%;min-width:780px;max-width:none;height:auto"><figcaption>{caption}</figcaption></figure>'
+            template = f'<figure style="margin:1em auto;max-width:54rem"><img src="data:{mime};base64,ENCODED" alt="{FIGURES[asset]}" style="width:100%;max-width:100%;height:auto"><figcaption>{caption}</figcaption></figure>'
             source = (
                 "import base64\n\nfrom IPython.display import HTML\n\n"
                 f"image = (asset_root / 'figures' / {asset!r}).read_bytes()\n"
@@ -256,7 +254,6 @@ display(HTML(links))
 """
     )
     cells.append(hidden_code(source, "downloads", links=rendered))
-    cells.append(nbf.v4.new_markdown_cell(footer.strip(), id="credits"))
     return nbf.v4.new_notebook(
         cells=cells,
         metadata={
@@ -292,6 +289,9 @@ def render_preview(notebook):
         if cell.cell_type == "markdown":
             rendered = markdown.render(cell.source)
             if cell.metadata.get("table"):
+                rendered = rendered.replace("Table 1 —", "Table 1.").replace(
+                    "— (0 opps)", "N/A (0 opps)"
+                )
                 rendered = f'<section class="table">{rendered}</section>'
             sections.append(rendered)
         elif cell.metadata.get("figure"):
@@ -314,14 +314,15 @@ def render_preview(notebook):
 @font-face {{font-family: Source Serif; src: url(data:font/ttf;base64,{font});}}
 :root {{background:#FAF9F6;color:#181B20;font: 19px/1.65 "Source Serif", Georgia, serif;}}
 body {{margin:0;}}
-main {{max-width:76rem;margin:auto;padding:clamp(1rem,5vw,5rem) 1.25rem;}}
-main > :is(p,ul,ol,blockquote,hr,h1,h2,h3,pre) {{max-width:42rem;margin-inline:auto;}}
-h1 {{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.04;margin-block:0 .5em;}}
+main {{max-width:54rem;margin-inline:auto;padding:clamp(1rem,5vw,5rem) 1.25rem;}}
+main > :is(p,ul,ol,blockquote,hr,h1,h2,h3,pre,figure,.table) {{max-width:54rem;margin-inline:auto;}}
+h1 {{font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.04;margin-block:0 .5em;}}
+h1 + p {{font:600 min(1rem,4.15vw)/1.4 system-ui;color:#1B4F72;}}
 h2 {{line-height:1.2;margin-top:2em;}}
 blockquote {{box-sizing:border-box;border-left:3px solid #90632c;padding-left:1rem;}}
-figure {{margin:2rem 0!important;overflow:auto}} figcaption {{font: .9rem/1.5 system-ui;color:#1B4F72;max-width:48rem;margin:1em auto}} a {{color:#1B4F72}} @media(max-width:680px){{figure img {{min-width:840px}} table{{min-width:750px}}}}
+figure {{margin:2rem auto!important}} figcaption {{font: .9rem/1.5 system-ui;color:#1B4F72;max-width:54rem;margin:1em auto}} a {{color:#1B4F72}} @media(max-width:680px){{h1 {{font-size:min(2rem,6.55vw)}}}}
 figure img {{display:block;width:100%;height:auto;}}
-.table {{overflow-x:auto;margin:2rem 0;font: .83rem/1.45 system-ui,sans-serif;}}
+.table {{overflow-x:auto;margin:2rem auto;font: .83rem/1.45 system-ui,sans-serif;}}
 .table h3 {{font-size:1.35rem;}}
 table {{border-collapse:collapse;width:100%;text-align:left;}}
 td,th {{padding:.5rem;border-bottom:1px solid #d6d2c9;vertical-align:top;}}

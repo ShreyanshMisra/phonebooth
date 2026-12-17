@@ -6,7 +6,7 @@ const path = require("node:path");
 (async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
-    for (const width of [320, 375, 390, 768, 1360]) {
+    for (const width of [320, 375, 390, 768, 1024, 1360, 1440]) {
       for (const kind of ["preview", "companion", "notebook"]) {
         const page = await browser.newPage({
           viewport: { width, height: 880 },
@@ -24,6 +24,12 @@ const path = require("node:path");
         await page.evaluate(() => document.fonts.ready);
         const measure = await page.evaluate(() => ({
           width: document.body.scrollWidth,
+          titleLines: Math.round(
+            document.querySelector("h1").offsetHeight /
+              parseFloat(
+                getComputedStyle(document.querySelector("h1")).lineHeight,
+              ),
+          ),
           words: (document.querySelector("main") || document.body).innerText
             .trim()
             .split(/\s+/).length,
@@ -38,6 +44,8 @@ const path = require("node:path");
         assert.ok(
           measure.width <= width && !measure.invalid && !measure.broken,
         );
+        if (kind !== "notebook" && width >= 390)
+          assert.equal(measure.titleLines, 1);
         if (kind !== "companion") {
           assert.equal(measure.figures, 6);
           assert.equal(measure.tables, 2);
@@ -79,6 +87,11 @@ const path = require("node:path");
                 ),
               });
             }
+          const lab = page.locator("#drill-lab");
+          assert.equal(await lab.locator("output").innerText(), "3.60 s");
+          await lab
+            .getByRole("button", { name: "Four-Bag Agility", exact: true })
+            .click();
           const slider = page.getByLabel("Replay time");
           const seek = (t) =>
             slider.evaluate((e, t) => {

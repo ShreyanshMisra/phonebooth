@@ -10,17 +10,15 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
   const series = [
     ["three", "Three-cone", rust, 40],
     ["shuttle", "Shuttle", slate, 69],
-    ["bc", "Body Control", "#966012", 177],
+    ["bc", "Body Control Drill", "#966012", 177],
     ["fb", "Four-Bag", cobalt, 205],
   ] as const;
   const y = (rate: number) => 200 - rate * 198;
   return (
     <section id="overview" className="hero grid lg:grid-cols-12 gap-8">
       <div className="hero-prose lg:col-span-6 min-w-0">
-        <div className="eyebrow">
-          NFL Big Data Bowl 2027 · Research Monograph · 2023–2025 Combine
-        </div>
         <h1>Pass Rush in a Phone Booth</h1>
+        <p className="authors">Shreyansh Misra and Benjamin Glaser</p>
         <p>
           Byron Murphy II and Darius Robinson both skipped the timed agility
           tests. Watch how Murphy carries speed around the bags while Robinson
@@ -44,9 +42,9 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
               fmt(s.interaction.hr, 3) + "× 5+ blitz",
             ],
             [
-              "EPA / Pressure",
+              "EPA per Pressure",
               fmt(d.gm.valuation.epa.adjusted_prevented, 3),
-              "prevented · adj.",
+              "Adjusted",
             ],
             ["2025 Timed Opt-Out", pct(last.three), pct(last.fb) + " Four-Bag"],
           ].map(([title, value, note]) => (
@@ -59,10 +57,7 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
         </dl>
       </div>
       <div className="lg:col-span-6 min-w-0">
-        <Figure
-          number={2}
-          title="Timed agility drills vanished; positional drills stayed intact"
-        >
+        <Figure title="Which drills did prospects miss?">
           <Tabs
             label="Combine population"
             options={[
@@ -82,14 +77,14 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
               <>
                 {[0, 0.25, 0.5, 0.75, 1].map((v) => (
                   <g key={v}>
-                    <path stroke={grid} d={"M46 " + y(v) + "H304"} />
+                    <path stroke={grid} d={"M46 " + y(v) + "H292"} />
                     <text x={40} y={y(v) + 6} textAnchor="end">
                       {pct(v, 0)}
                     </text>
                   </g>
                 ))}
                 {years.map((yr, i) => (
-                  <text key={yr} x={56 + i * 120} y={229} textAnchor="middle">
+                  <text key={yr} x={56 + i * 114} y={229} textAnchor="middle">
                     {yr}
                   </text>
                 ))}
@@ -101,28 +96,28 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
                       fill="none"
                       points={years
                         .map((yr, i) =>
-                          [56 + i * 120, y(d.agility[yr].rates[key])].join(","),
+                          [56 + i * 114, y(d.agility[yr].rates[key])].join(","),
                         )
                         .join(" ")}
                     />
                     {years.map((yr, i) => (
                       <circle
                         key={yr}
-                        cx={56 + i * 120}
+                        cx={56 + i * 114}
                         cy={y(d.agility[yr].rates[key])}
                         r={key === "bc" ? 6 : 4}
                       >
                         <title>
-                          {yr} · {title} {pct(d.agility[yr].rates[key])}
+                          {yr}, {title} {pct(d.agility[yr].rates[key])}
                         </title>
                       </circle>
                     ))}
                     <path
                       fill="none"
                       stroke={color}
-                      d={"M296 " + y(last[key]) + "L314 " + end}
+                      d={"M284 " + y(last[key]) + "L302 " + end}
                     />
-                    <text x={318} y={end + 5}>
+                    <text x={306} y={end + 5}>
                       {title}
                     </text>
                     <text x={474} y={end + 5} textAnchor="end">
@@ -134,13 +129,13 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
             ) : (
               <>
                 <text x={4} y={36}>
-                  Missing results · all {f.dl} linemen, 2023–25
+                  Missing results ({f.dl} linemen, 2023–25)
                 </text>
                 {(["fb", "bc"] as const).map((k, i) => {
                   const v = 1 - d.repeats[k].players / f.dl;
                   return (
                     <g key={k} transform={"translate(4 " + (85 + 85 * i) + ")"}>
-                      <text>{i ? "Body Control" : "Four-Bag"}</text>
+                      <text>{i ? "Body Control Drill" : "Four-Bag"}</text>
                       <text x={462} textAnchor="end">
                         {pct(v)}
                       </text>
@@ -152,11 +147,11 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
               </>
             )}
           </svg>
-          <p className="caption">
+          <figcaption className="caption">
             {group === "dt"
-              ? "Missing results by class. A blank time cannot distinguish a scratch from an opt-out."
-              : "All-DL timed and annual splits are unavailable. Bars show pooled missing shares on a 0–100% scale."}
-          </p>
+              ? "Figure 1. Share of prospects missing each Combine drill by draft class. A blank time cannot distinguish a scratch from an opt-out."
+              : "Figure 1. All-DL timed and annual splits are unavailable. Bars show pooled missing shares on a 0–100% scale."}
+          </figcaption>
         </Figure>
       </div>
     </section>

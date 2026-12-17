@@ -7,24 +7,19 @@ export const cobalt = "#1B4F72",
   rust = "#B93829",
   ochre = "#B7791F";
 export const fmt = (x: number | null | undefined, digits = 2) =>
-  x == null ? "—" : x.toFixed(digits);
+  x == null ? "N/A" : x.toFixed(digits);
 export const pct = (x: number | null | undefined, digits = 1) =>
-  x == null ? "—" : (x * 100).toFixed(digits) + "%";
+  x == null ? "N/A" : (x * 100).toFixed(digits) + "%";
 export function Figure({
-  number,
   title,
   children,
 }: {
-  number: number;
   title: string;
   children: ReactNode;
 }) {
   return (
     <figure className="panel">
-      <figcaption>
-        <span className="eyebrow">Figure {number}</span>
-        <h3>{title}</h3>
-      </figcaption>
+      <h3>{title}</h3>
       {children}
     </figure>
   );
@@ -55,17 +50,14 @@ export function Tabs<T extends string>({
   );
 }
 export function SectionHeading({
-  label,
   title,
   children,
 }: {
-  label: string;
   title: string;
   children: ReactNode;
 }) {
   return (
     <header className="section-heading">
-      <span className="eyebrow">{label}</span>
       <h2>{title}</h2>
       <p>{children}</p>
     </header>

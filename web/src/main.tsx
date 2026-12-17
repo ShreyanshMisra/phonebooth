@@ -105,18 +105,52 @@ function App() {
       {data && (
         <footer>
           <div className="page footer-content">
-            <span>Pass Rush in a Phone Booth</span>
-            <div>
-              Data ·{" "}
-              <a href="https://github.com/nflverse/nflverse-data">nflverse</a> ·{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-                FTN Charting CC BY-SA 4.0
-              </a>{" "}
-              ·{" "}
-              <a href="https://www.pro-football-reference.com/">
-                Pro Football Reference
+            <h2>Works Cited and Data</h2>
+            <ol>
+              <li>
+                <strong>NFL Big Data Bowl 2027 Dataset.</strong> NFL Combine
+                positional drill tracking, Combine measurables and
+                regular-season player-tracking frames.
+              </li>
+              <li>
+                <strong>
+                  <a href="https://github.com/nflverse/nflverse-data">
+                    nflverse
+                  </a>{" "}
+                  &amp; <a href="https://ftnfantasy.com/data">FTN Data</a>.
+                </strong>{" "}
+                Participation tables and FTN pass-rush and play charting adapted
+                under{" "}
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                  CC BY-SA 4.0
+                </a>
+                .
+              </li>
+              <li>
+                <strong>
+                  <a href="https://www.pro-football-reference.com/">
+                    Pro Football Reference
+                  </a>
+                  .
+                </strong>{" "}
+                External regular-season pressure tallies used to check agreement
+                outside the dataset.
+              </li>
+            </ol>
+            <nav aria-label="Project resources">
+              <a href="https://phoneboothnfl.vercel.app/submission/source.zip">
+                Source package
               </a>
-            </div>
+              <a href="https://phoneboothnfl.vercel.app/submission/companion.html">
+                Offline companion
+              </a>
+              <a href="https://phoneboothnfl.vercel.app/">
+                Interactive companion
+              </a>
+              <a href="https://github.com/ShreyanshMisra/phonebooth">
+                Project repository
+              </a>
+            </nav>
           </div>
         </footer>
       )}

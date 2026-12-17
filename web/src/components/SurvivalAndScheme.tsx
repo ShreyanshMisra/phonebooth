@@ -12,7 +12,7 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
   const x = (t: number) => 50 + t * 140,
     y = (v: number) => 260 - (240 * v) / ceiling;
   const rows = hazards(data);
-  const [focus, select] = useState("Strict · 4 s");
+  const [focus, select] = useState("Strict (4 s)");
   const [sd, setSd] = useState(1);
   const b = data.benchmarks[100],
     v = data.gm.valuation;
@@ -29,11 +29,8 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
   const project = (hr: number) => 258 + Math.log2(hr) * 98;
   return (
     <section id="survival" className="scroll-mt-14">
-      <SectionHeading
-        label="Figure 4 · Individual pressure"
-        title="How soon does pressure arrive?"
-      >
-        Aalen–Johansen cumulative incidence by PB group among 42 observed
+      <SectionHeading title="How soon does pressure arrive?">
+        Aalen-Johansen cumulative incidence by PB group among 42 observed
         tackles. Release and other recorded stops compete with pressure. Shading
         shows pointwise 95% player bootstrap intervals.
       </SectionHeading>
@@ -84,8 +81,11 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
             })}
             <path d={"M" + x(time) + " 20V260"} stroke="black" />
           </svg>
+          <p className="caption">
+            Figure 3. Cumulative probability of pressure by turning score group.
+          </p>
           <label>
-            Time after snap · {fmt(time, 1)} s
+            Time after snap ({fmt(time, 1)} s)
             <input
               type="range"
               min="0"
@@ -100,29 +100,29 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
             return (
               <p key={k} style={{ color: colors[i] }}>
                 <b>
-                  {["Upper quarter", "Middle half", "Lower quarter"][i]} ·{" "}
+                  {["Upper quarter", "Middle half", "Lower quarter"][i]},{" "}
                   {pct(a.value, 2)}
                 </b>{" "}
-                [{pct(a.low, 2)}, {pct(a.high, 2)}] · {c.players} players /{" "}
+                [{pct(a.low, 2)}, {pct(a.high, 2)}], {c.players} players /{" "}
                 {c.snaps} snaps
               </p>
             );
           })}
           <p>
             <b>
-              {c.team_abbr} vs {c.possession_team} · Q{c.quarter} {c.game_clock}
-            </b>{" "}
-            · {c.game_id} / {c.play_id}
+              {c.team_abbr} vs {c.possession_team}, Q{c.quarter} {c.game_clock}
+            </b>
+            , {c.game_id} / {c.play_id}
           </p>
           <p>
             {c.display_name} aligned inside among {c.number_of_pass_rushers}{" "}
             rushers and earned pressure at {fmt(c.ttp, 1)} s.{" "}
-            {c.play_description}
+            {c.play_description.replaceAll(";", ",")}
           </p>
         </div>
         <div className="min-w-0">
           <div className="panel">
-            <h3>Adjusted pressure hazards</h3>
+            <h3>Adjusted Cox hazard ratios</h3>
             <svg
               className="w-full"
               viewBox="0 0 520 296"
@@ -179,18 +179,18 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
               })}
             </svg>
             <p className="caption">
-              {focus} · 95% CI{" "}
+              Figure 4. {focus}, 95% CI{" "}
               {fits
                 .find(([k]) => k === focus)![1]
                 .ci95.map((x) => fmt(x, 3))
-                .join("–")}{" "}
-              · HR 1.00 means no change.
+                .join("–")}
+              . HR 1.00 means no change.
             </p>
           </div>
           <div className="panel mt-5">
             <h3>Front-Office EPA Impact Calculator</h3>
             <label className="block mt-4">
-              Turning score · +{fmt(sd, 1)} SD
+              Turning score (+{fmt(sd, 1)} SD)
               <input
                 type="range"
                 className="w-full"
@@ -215,6 +215,7 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
               ))}
             </dl>
             <p className="caption">
+              EPA per pressure (adjusted) {fmt(v.epa.adjusted_prevented, 3)}.
               Illustration from a {pct(base, 2)} baseline and a +{fmt(shift, 3)}{" "}
               posterior log-odds shift. Adjusted play associations are summed
               over extra pressures, not a causal forecast or a single-game win
@@ -230,7 +231,7 @@ function hazards({ survival: s }: WebBundle) {
   const h = s.strict;
   return {
     "Stop wins ties": s.sensitivity.reverse,
-    "Strict · 4 s": s.strict.all,
+    "Strict (4 s)": s.strict.all,
     "Rookie ≥ 40": h.rookie,
     "2023 rookies": s.rookie_years[2023].strict,
     "2024 rookies": s.rookie_years[2024].strict,
@@ -249,7 +250,7 @@ export function HazardAudit({ data }: { data: WebBundle }) {
   return (
     <>
       {" "}
-      <h3>Adjusted pressure hazards</h3>
+      <h3>Adjusted Cox hazard ratios</h3>
       <div className="table-scroll">
         <table>
           <thead>

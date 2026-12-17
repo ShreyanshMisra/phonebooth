@@ -41,9 +41,10 @@ h4 {
   line-height: 1.08;
 }
 h1 {
-  font-size: 48px;
-  margin: 0.24em 0 0.23em;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
   letter-spacing: -0.025em;
+  max-width: none;
+  margin: 0.24em 0 0.23em;
   line-height: 1.08;
 }
 h2 {
@@ -134,7 +135,7 @@ table td,
 }
 .eyebrow {
   font-size: 0.69rem;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.1em;
   color: var(--cobalt);
   font-weight: 600;
@@ -211,6 +212,14 @@ section {
 
   align-items: center;
 }
+.hero-prose {
+  container-type: inline-size;
+}
+@media (min-width: 1024px) {
+  .hero-prose h1 {
+    font-size: min(7.7cqi, clamp(2rem, 3.6vw, 2.75rem));
+  }
+}
 .hero-prose p {
   max-width: 62ch;
   margin-top: 10px;
@@ -270,10 +279,10 @@ section {
   background: var(--white);
   padding: 20px;
 }
-figcaption {
+figure.panel > h3 {
   margin-bottom: 14px;
 }
-figcaption h3,
+
 .dossier h3 {
   margin-top: 5px;
 }
@@ -394,7 +403,7 @@ figcaption h3,
 .viewports canvas {
   display: block;
   width: 100%;
-  height: clamp(240px, 29vw, 390px);
+  height: clamp(350px, 29vw, 390px);
   margin-top: 9px;
   border: 1px solid var(--line);
 }
@@ -673,13 +682,28 @@ footer {
   background: var(--warm);
   color: var(--slate);
 }
+.hero-prose .authors {
+  font-weight: 600;
+  color: var(--cobalt);
+  margin-bottom: 1.2rem;
+}
 .footer-content {
+  padding-block: 2rem;
+  font-size: 0.94rem;
+}
+.footer-content ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  line-height: 1.6;
+}
+.footer-content li {
+  margin-block: 0.6rem;
+}
+.footer-content nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 9px 20px;
-  padding: 18px 0;
-  font-size: 0.81rem;
+  gap: 0.6rem 1.4rem;
+  margin-top: 1.3rem;
 }
 footer a {
   text-decoration: underline;
@@ -1080,7 +1104,7 @@ summary {
 }
 @media (max-width: 640px) {
   h1 {
-    font-size: 38px;
+    font-size: min(2rem, 6.8vw);
   }
   .nav-layout nav {
     display: grid;

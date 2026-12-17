@@ -23,10 +23,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
       <summary>Technical &amp; Reproducibility Appendix</summary>
       <ModelAudit data={d} />
       <HazardAudit data={d} />
-      <SectionHeading
-        label="Technical appendix"
-        title="What changes a selection?"
-      >
+      <SectionHeading title="What changes a selection?">
         Compare fixed lists before filtering on playing time. Round each class
         quarter up before pooling (11 of 35 missing agility). Only the final two
         rows use prior seasons.
@@ -138,7 +135,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
             ))}
           </svg>
           <label>
-            Game clock from snap · {fmt(c.ms[frame] / 1000, 1)} s
+            Game clock from snap, {fmt(c.ms[frame] / 1000, 1)} s
             <input
               aria-label="Game time"
               type="range"
@@ -149,7 +146,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
             />
           </label>
           <p>
-            Displacement (x, y) in meters ·{" "}
+            Displacement (x, y) in meters,{" "}
             {c.relative_m[frame].map((x) => fmt(x)).join(", ")}. The tracking
             point gives no direct measure of contact or footwork.
           </p>
@@ -167,10 +164,10 @@ export function Evidence({ data: d }: { data: WebBundle }) {
             return (
               <p key={ms}>
                 <b>
-                  {+ms / 1000} s · {r.players} tackles · {r.windows} windows
+                  {+ms / 1000} s, {r.players} tackles, {r.windows} windows
                 </b>
                 <br />ρ {fmt(r.pb_p95_an_dtz.rho)} [
-                {r.pb_p95_an_dtz.ci95.map((x) => fmt(x)).join(", ")}] · adjusted
+                {r.pb_p95_an_dtz.ci95.map((x) => fmt(x)).join(", ")}], adjusted
                 for speed, weight and year {fmt(r.speed_adjusted.rho)}
               </p>
             );
@@ -178,7 +175,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
         </div>
       </div>
       <details>
-        <summary>Draft 4 · Movement and transfer checks</summary>
+        <summary>Movement and transfer checks</summary>
         <h4>At peak Four-Bag turning acceleration</h4>
         {d.movement.events
           .filter(
@@ -187,8 +184,8 @@ export function Evidence({ data: d }: { data: WebBundle }) {
           )
           .map((r) => (
             <p key={r.nfl_id}>
-              <strong>{names([r.nfl_id])}</strong> · {fmt(r.peak_speed)} m/s ·{" "}
-              {fmt(r.omega)} rad/s · curvature {fmt(r.curvature)} m⁻¹.{" "}
+              <strong>{names([r.nfl_id])}</strong>, {fmt(r.peak_speed)} m/s,{" "}
+              {fmt(r.omega)} rad/s, curvature {fmt(r.curvature)} m⁻¹.{" "}
               {r.upper_frames} frames reached p95. Clock starts{" "}
               {fmt(r.offset, 1)} s into the clip.
             </p>
@@ -199,18 +196,18 @@ export function Evidence({ data: d }: { data: WebBundle }) {
             .map((n) => fmt(n, 3))
             .join(" / ")}
           . Across 500 coordinate simulations at 0.02 yd SD the mean was{" "}
-          {fmt(d.movement.noise.mean, 3)} (5th–95th{" "}
+          {fmt(d.movement.noise.mean, 3)} (5th to 95th{" "}
           {d.movement.noise.band90.map((v) => fmt(v, 3)).join(" to ")}).
         </p>
         {([1000, 1500, 2000] as const).map((ms) => (
           <div key={ms}>
-            <h4>{ms / 1000} seconds · categorical year, weight and speed</h4>
+            <h4>{ms / 1000} seconds, categorical year, weight and speed</h4>
             {(["original", "common", "min5"] as const).map((k, i) => {
               const r = d.transfer[ms].robustness[k];
               return (
                 <p key={k}>
-                  {["Original", "Common plays", "Five frames or more"][i]} ·{" "}
-                  {r.windows} windows · ρ {fmt(r.categorical.rho)} [
+                  {["Original", "Common plays", "Five frames or more"][i]},{" "}
+                  {r.windows} windows, ρ {fmt(r.categorical.rho)} [
                   {r.categorical.ci95.map((v) => fmt(v)).join(", ")}]
                 </p>
               );
@@ -219,7 +216,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
         ))}
       </details>
       <details>
-        <summary>Draft 4 · Prior-season forecast calibration</summary>
+        <summary>Prior-season forecast calibration</summary>
         <p>
           Expected rookie pressures condition on realized interior opportunities
           across all observed tackles.
@@ -228,7 +225,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
           const r = d.rookie.years[y][1].chronological_pb_500_calibration;
           return (
             <p key={y}>
-              {y} · {fmt(r.expected, 1)} expected and {r.observed} recorded.
+              {y}, {fmt(r.expected, 1)} expected and {r.observed} recorded.
             </p>
           );
         })}
@@ -275,7 +272,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
       </div>
       {Object.entries(z.pairs.folds).map(([y, v]) => (
         <p key={y}>
-          {y} held out ·{" "}
+          {y} held out,{" "}
           {v.selected.join(" + ").toLowerCase().replaceAll("_", " ")}
         </p>
       ))}
@@ -286,9 +283,7 @@ export function Evidence({ data: d }: { data: WebBundle }) {
         forecasts fixed and {fmt(z.refit.bayes, 3)} after refitting.
       </p>
       <details>
-        <summary>
-          Draft 4 · Core paired comparisons · 10,000 draws within class
-        </summary>
+        <summary>Core paired comparisons, 10,000 draws within class</summary>
         <p>
           First minus second. Positive R² changes and negative loss changes
           favor the first model. Intervals hold predictions fixed.

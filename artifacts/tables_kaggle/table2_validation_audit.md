@@ -1,4 +1,4 @@
-### Table 2 — Validation and limits
+### Table 2. Validation and limits
 
 | Check | Metric | Result | Scope |
 |---|---|---|---|
