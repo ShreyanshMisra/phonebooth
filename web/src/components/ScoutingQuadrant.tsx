@@ -330,14 +330,14 @@ export function ScoutingQuadrant({
             ))}
           </svg>
           <figcaption className="caption">
-            Figure 2. Point radius scales with clean interior NFL pass-rush
+            Figure 3. Point radius scales with clean interior NFL pass-rush
             snaps. Ochre rings mark players who skipped the 3-cone or short
             shuttle. Hollow dots have zero opportunities. Showing{" "}
             {visible.length} prospects.
           </figcaption>
         </Figure>
         <aside className="panel dossier">
-          <span className="eyebrow">Prospect Dossier, {selected.nfl_id}</span>
+          <span className="eyebrow">Prospect Dossier</span>
           <h3>{selected.display_name}</h3>
           <p className="caption">
             {selected.college_name},{" "}

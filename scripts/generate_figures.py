@@ -35,14 +35,27 @@ W = 10.5
 REPORT = {}
 
 
-def label(fig, x, y, s, size=12, c=INK, bold=False, mono=False, ha="left", serif=False):
+def label(
+    fig,
+    x,
+    y,
+    s,
+    size=12,
+    c=INK,
+    bold=False,
+    mono=False,
+    ha="left",
+    serif=False,
+    *,
+    fontsize=None,
+):
     return fig.text(
         x,
         y,
         s,
         ha=ha,
         va="center",
-        fontsize=size * 0.8,
+        fontsize=size * 0.8 if fontsize is None else fontsize,
         color=c,
         fontweight="bold" if bold else "normal",
         **(
@@ -296,7 +309,6 @@ def hero(b, people):
         r.scatter(at, an, c=c, s=6, alpha=0.4)
         (md,) = r.plot([], [], "o", ms=9, c=c, mec="white")
         readout = label(f, 0.76, y + 0.238, "", 10, c, mono=True, ha="right")
-        readout.set_bbox({"fc": "white", "ec": GRID, "pad": 2})
         states.append(
             (t, x, z, at, an, line, dot, pointer, tip, md, readout, stop, vector)
         )
@@ -324,25 +336,37 @@ def hero(b, people):
             vector,
         ) in states:
             k = t.searchsorted(tm, side="right") - 1
+            retained = abs(t[k] - tm) < 0.01
+            readout.set_color(line.get_color() if retained else "#555E6B")
             readout.set_text(
                 f"Live {abs(an[k]):.2f} m/s²"
-                if abs(t[k] - tm) < 0.01
+                if retained
                 else "End"
                 if tm > t[-1]
                 else "Gap"
             )
             end = min(k + 1, stop)
             line.set_data(*split_line(x[:end], z[:end], t[:end]))
-            live = k < stop and abs(t[k] - tm) < 0.01
+            live = k < stop and retained
             left = k - 1 if k and t[k] - t[k - 1] < 0.11 else k
             right = k + 1 if k + 1 < len(t) and t[k + 1] - t[k] < 0.11 else k
             dx, dz = x[right] - x[left], z[right] - z[left]
             length = np.hypot(dx, dz)
             vector.set_visible(live and length > 0)
             if live and length:
-                scale = np.sign(an[k]) * 1.32 / length
-                vector.set_position((x[k], z[k]))
-                vector.xy = (x[k] - dz * scale, z[k] + dx * scale)
+                # Shorten the arrow along its normal at the padded plot edges.
+                direction = np.sign(an[k]) * np.array([-dz, dx]) / length
+                origin = np.array([x[k], z[k]])
+                reach = 1.65
+                bounds = (vector.axes.get_xlim(), vector.axes.get_ylim())
+                for pos, component, (lo, hi) in zip(
+                    origin, direction, bounds, strict=True
+                ):
+                    if component:
+                        edge = hi - 0.25 if component > 0 else lo + 0.25
+                        reach = min(reach, (edge - pos) / component)
+                vector.set_position(origin)
+                vector.xy = origin + direction * max(0, reach)
             dot.set_data([x[k]], [z[k]])
             dot.set_visible(live)
             pointer.set_xdata([tm, tm])
@@ -497,7 +521,7 @@ def models(b):
         "RUN_THE_HOOP_DRILL": "Run the Hoop",
     }
     assert set(lookup) == set(high["drills"])
-    a = axes(f, [0.216, 0.24, 0.175, 0.39], [-0.08, 0.72], [-0.55, 5.55])
+    a = axes(f, [0.226, 0.24, 0.165, 0.39], [-0.08, 0.72], [-0.55, 5.55])
     a.set_xticks([0, 0.2, 0.4, 0.6])
     chosen = [v["selected"] for v in high["nested"]["folds"].values()]
     ranking = sorted(lookup, key=lambda x: -high["drills"][x]["rate"]["rho"])
@@ -517,7 +541,7 @@ def models(b):
             ha="right",
             va="center",
             color=c,
-            fontsize=9,
+            fontsize=10.5,
             fontweight="bold" if c == BLUE else "normal",
         )
         a.text(
@@ -526,11 +550,11 @@ def models(b):
             f"{v:+.2f}  {w:+.2f}",
             va="center",
             fontfamily=MONO,
-            fontsize=8,
+            fontsize=10.5,
             color=c,
         )
     a.plot(
-        [-0.888, -0.898, -0.898, -0.888],
+        [-0.99, -1, -1, -0.99],
         [5.2, 5.2, 3.8, 3.8],
         clip_on=False,
         lw=2,
@@ -575,7 +599,7 @@ def models(b):
         ("Bayesian + PB", None, m["bayes"]["r2"], m["bayes_dl"]["r2"]),
         ("PB alone¹", None, m["pb"]["r2"], m["dl_pb"]["r2"]),
     ]
-    q = axes(f, [0.675, 0.215, 0.127, 0.42], [-0.72, 0.70], [-0.5, 5.5])
+    q = axes(f, [0.665, 0.215, 0.138, 0.42], [-0.72, 0.70], [-0.5, 5.5])
     q.set_xticks([-0.6, 0, 0.6])
     q.axvline(0, c=GRAY, lw=1)
     q.axvline(m["mean"]["r2"], c=GOLD, lw=1.5, ls="--")
@@ -586,7 +610,7 @@ def models(b):
     for i, (title, base, t, dl) in enumerate(rows):
         y = 5 - i
         h = 0.215 + 0.42 * (y + 0.5) / 6
-        label(f, 0.535, h, title, 10, INK)
+        label(f, 0.535, h, title, fontsize=10.5)
         values = [v for v in (base, t, dl) if v is not None]
         q.plot([min(values), max(values)], [y, y], lw=1, color=GRAY)
         q.vlines([t, dl], [y, y - 0.12], [y + 0.12, y], lw=1, color=GRAY)
@@ -597,7 +621,7 @@ def models(b):
                 # Keep close estimates distinct without shifting their R² coordinates.
                 offset = {GRAY: 0, BLUE: 0.12, RUST: -0.12}[c]
                 q.plot(v, y + offset, marker, ms=6, c=c)
-                label(f, x, h, f"{v:+.3f}", 10, c, mono=True, ha="right")
+                label(f, x, h, f"{v:+.3f}", c=c, fontsize=10.5, mono=True, ha="right")
     label(
         f,
         0.535,
@@ -869,14 +893,13 @@ def quadrant(b, people):
             bbox={"boxstyle": "circle,pad=.28", "fc": c, "ec": "white"},
             arrowprops={"arrowstyle": "-", "color": c, "lw": 1.1},
         )
-        label(f, 0.686, y, f"{i + 1}   {name}", 12, c, True)
+        label(f, 0.686, y, f"{i + 1}   {name}", fontsize=11.5, c=c, bold=True)
         label(
             f,
-            0.709,
+            0.692,
             y - 0.032,
-            f"{p['weight']:.0f} lb   /   {p['pb_force_an_N']:.0f} N   /   {outcome(p)}",
-            10,
-            INK,
+            f"{p['weight']:.0f} lb / {p['pb_force_an_N']:.0f} N / {outcome(p)}",
+            fontsize=11,
             mono=True,
         )
     p = people["Joshua Farmer"]

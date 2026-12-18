@@ -105,7 +105,7 @@ function App() {
       {data && (
         <footer>
           <div className="page footer-content">
-            <h2>Works Cited and Data</h2>
+            <h2>Data and Sources</h2>
             <ol>
               <li>
                 <strong>NFL Big Data Bowl 2027 Dataset.</strong> NFL Combine

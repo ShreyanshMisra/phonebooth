@@ -15,8 +15,8 @@
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig3_drills_and_benchmark.svg": "bd3fa49a61154fb92fa9431ca229e4265f68facdcb67173deacf08fa01c06b0e",
-      "fig3_drills_and_benchmark.png": "656ccaa311550edd4e1bff5a3f57068b1e363ab32eef900688263b71aac201a5"
+      "fig3_drills_and_benchmark.svg": "c7760ed08f2d5251a4d263d47b4475f1071fbfe40f17161113c0bfec6afe7b22",
+      "fig3_drills_and_benchmark.png": "488e5d021a50c429741b5c1bd9ae01347c004f53ff6b7b44aac0bbadf7240f6f"
     }
   },
   "4": {
@@ -35,8 +35,8 @@
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig5_scouting_quadrant.svg": "9e8231f3aa00235a2e3ca4c83fc5e3a3737a4ee6968ca34899e514887bb97ff4",
-      "fig5_scouting_quadrant.png": "b4aba9ef839c66135397d83a37da2285be53942112176cfeea0a1619253859d6"
+      "fig5_scouting_quadrant.svg": "511ff6bb6dcac1723d3abd73396a70c9e8959b2545ee168026c6ff9797262224",
+      "fig5_scouting_quadrant.png": "b4793e869302020f8abd2ca07ace9cd44e6261d60582848971bae507a4c778c4"
     }
   },
   "6": {
@@ -55,7 +55,7 @@
     "outside": 0,
     "border": 0,
     "sha256": {
-      "fig1_hero_phonebooth.gif": "d3e29023b6d071c66a88e406046b99d1a855db76a34b6cc03a629fbf7fd52d06"
+      "fig1_hero_phonebooth.gif": "66cd713c3a1e20cf12c2d4e75e0d2eb7a72ac23564b3da169cb5c162dd3c7ae7"
     }
   }
 }

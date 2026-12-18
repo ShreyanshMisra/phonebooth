@@ -128,7 +128,7 @@ export function ModelsAndBoard({
             ))}
         </div>
         <p className="caption">
-          Figure 5. Held-out R² for {benchmark.players} tackles across{" "}
+          Figure 6. Held-out R² for {benchmark.players} tackles across{" "}
           {benchmark.snaps.toLocaleString()} snaps. DT and DL suffixes identify
           the peer group.
         </p>

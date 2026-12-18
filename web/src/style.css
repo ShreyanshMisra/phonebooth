@@ -400,6 +400,14 @@ figure.panel > h3 {
 .telemetry > div + div {
   border-left: 1px solid var(--line);
 }
+.replay-figure {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.replay-figure figcaption {
+  margin: 0;
+  padding: 0 18px 16px;
+}
 .viewports canvas {
   display: block;
   width: 100%;
@@ -1107,11 +1115,20 @@ summary {
     font-size: min(2rem, 6.8vw);
   }
   .nav-layout nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    gap: 14px;
+    white-space: nowrap;
+    scrollbar-width: none;
   }
-  .nav-layout nav a {
-    justify-content: center;
+  main section,
+  #evidence {
+    scroll-margin-top: 92px;
+  }
+  .replay-figure figcaption {
+    padding: 0 10px 12px;
   }
   .wordmark {
     font-size: 14px;

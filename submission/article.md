@@ -92,7 +92,7 @@ Use PB to prioritize film. For high scorers missing agility tests, review four-m
 
 The notebook checks precomputed summaries. The source package documents regeneration.
 
-## Works Cited and Data
+## Data and Sources
 
 1. **NFL Big Data Bowl 2027 Dataset.** NFL Combine positional drill tracking, Combine measurables and regular-season player-tracking frames.
 2. **[nflverse](https://github.com/nflverse/nflverse-data) & [FTN Data](https://ftnfantasy.com/data).** Participation tables and FTN pass-rush and play charting adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -82,7 +82,7 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
             <path d={"M" + x(time) + " 20V260"} stroke="black" />
           </svg>
           <p className="caption">
-            Figure 3. Cumulative probability of pressure by turning score group.
+            Figure 4. Cumulative probability of pressure by turning score group.
           </p>
           <label>
             Time after snap ({fmt(time, 1)} s)
@@ -179,7 +179,7 @@ export function SurvivalAndScheme({ data }: { data: WebBundle }) {
               })}
             </svg>
             <p className="caption">
-              Figure 4. {focus}, 95% CI{" "}
+              Figure 5. {focus}, 95% CI{" "}
               {fits
                 .find(([k]) => k === focus)![1]
                 .ci95.map((x) => fmt(x, 3))

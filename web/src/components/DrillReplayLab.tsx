@@ -219,28 +219,32 @@ export function DrillReplayLab({
             {fmt(time)} s
           </output>
         </div>
-        <div className="viewports">
-          <div>
-            <h3>Overhead drill path</h3>
-            <p className="caption mono">Travel and turning acceleration (aₙ)</p>
-            <canvas
-              ref={field}
-              role="img"
-              aria-label="Overhead drill paths and live normal acceleration arrows"
-            />
+        <figure className="replay-figure">
+          <div className="viewports">
+            <div>
+              <h3>Overhead drill path</h3>
+              <canvas
+                ref={field}
+                role="img"
+                aria-label="Overhead drill paths and live normal acceleration arrows"
+              />
+            </div>
+            <div>
+              <h3>2D Friction Circle (aₜ vs. aₙ)</h3>
+              <canvas
+                ref={circle}
+                role="img"
+                aria-label="Tangential and normal acceleration with reference rings and covariance ellipses"
+              />
+            </div>
           </div>
-          <div>
-            <h3>2D Friction Circle (aₜ vs. aₙ)</h3>
-            <p className="caption mono">
-              Ellipses show one standard deviation.
-            </p>
-            <canvas
-              ref={circle}
-              role="img"
-              aria-label="Tangential and normal acceleration with reference rings and covariance ellipses"
-            />
-          </div>
-        </div>
+          <figcaption className="caption">
+            Figure 2. The paths and friction circles share a 10 Hz clock.
+            White-centered markers show live samples. Arrows perpendicular to
+            each path show turning acceleration (aₙ). Dashed lines bridge
+            excluded Four-Bag frames. Ellipses show one standard deviation.
+          </figcaption>
+        </figure>
         <div className="telemetry">
           {pair.map((id, i) => {
             const player = data.players.find((p) => p.nfl_id === id);

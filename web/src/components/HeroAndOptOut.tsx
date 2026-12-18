@@ -68,7 +68,7 @@ export function HeroAndOptOut({ data: d }: { data: WebBundle }) {
             onChange={set}
           />
           <svg
-            viewBox="-4 -10 484 249"
+            viewBox="-4 -10 484 264"
             className="w-full mt-3"
             role="img"
             aria-label="Share missing a drill result"
