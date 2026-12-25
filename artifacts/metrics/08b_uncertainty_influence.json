@@ -1,0 +1,2298 @@
+{
+  "20": {
+    "n": 37,
+    "bootstrap": {
+      "mean": {
+        "delta": 1.5001669392922374,
+        "ci": [
+          0.1946557527574696,
+          2.807912277706335
+        ],
+        "positive": 0.986,
+        "reps": 2000
+      },
+      "base": {
+        "delta": 3.2102820381400003,
+        "ci": [
+          1.2852335417549412,
+          5.16184243881579
+        ],
+        "positive": 1.0,
+        "reps": 2000
+      },
+      "nested_controls": {
+        "delta": 1.8838059908159732,
+        "ci": [
+          0.4835026076003628,
+          3.566007375492398
+        ],
+        "positive": 0.996,
+        "reps": 2000
+      },
+      "nested_pb": {
+        "delta": -1.0914856676551192,
+        "ci": [
+          -2.004733032211764,
+          -0.29551178246529414
+        ],
+        "positive": 0.0015,
+        "reps": 2000
+      },
+      "tight": {
+        "delta": 1.6191575746335445,
+        "ci": [
+          0.09750963701319733,
+          2.892663356172142
+        ],
+        "positive": 0.981,
+        "reps": 2000
+      }
+    },
+    "glm": {
+      "beta": 0.22399695769730635,
+      "delta_mean": 2.59165260694727,
+      "delta_controls": 2.9752916584710465,
+      "r2": 0.3095902680221946
+    },
+    "beta": {
+      "mean": 0.3678990410662886,
+      "q05": 0.12317794318899776,
+      "q95": 0.6296289727742284,
+      "positive": 0.991
+    },
+    "diagnostics": {
+      "rhat": 1.0059853755890589,
+      "bulk": 2240.747847018832,
+      "tail": 2057.5271290746055,
+      "div": 0,
+      "draws": 1000,
+      "accept": 0.965
+    },
+    "folds": {
+      "base": {
+        "2023": {
+          "rhat": 1.0062831590529593,
+          "bulk": 860.1925049094843,
+          "tail": 658.2550814450335,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.0026521906232313,
+          "bulk": 1153.5298236403546,
+          "tail": 998.7078575079152,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.003358271501953,
+          "bulk": 1861.6109408795637,
+          "tail": 1743.6687731172467,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "latent": {
+        "2023": {
+          "rhat": 1.0096503830518486,
+          "bulk": 2252.6109552547105,
+          "tail": 1747.8187318278779,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.004456025254567,
+          "bulk": 2042.5212243214626,
+          "tail": 1750.9415737147465,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.0056455152353592,
+          "bulk": 2351.7030484606553,
+          "tail": 1774.8098786334954,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "tight": {
+        "2023": {
+          "rhat": 1.0021939292884983,
+          "bulk": 1619.1611916102856,
+          "tail": 1178.8617617692244,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.004698540755416,
+          "bulk": 1384.166048111702,
+          "tail": 1089.548278188067,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.0039985327065206,
+          "bulk": 1865.0979143568995,
+          "tail": 1034.9278162144894,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      }
+    },
+    "influence": [
+      {
+        "cut": 20,
+        "id": 55914,
+        "name": "Keeanu Benton",
+        "beta_without": 0.3744204455649378,
+        "beta_change": 0.006521404498649186,
+        "glm_beta_without": 0.2232436905562259,
+        "glm_delta_without": 3.1222288289046163,
+        "glm_delta_change": 0.5305762219573462,
+        "glm_controls_without": 3.3265497763568797,
+        "fixed_oof_without": 1.746030284415483,
+        "fixed_oof_change": 0.24586334512324548,
+        "rhat": 1.0064377368827144,
+        "ess": 1913.7453912827661,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 55918,
+        "name": "Gervon Dexter",
+        "beta_without": 0.34942809077449477,
+        "beta_change": -0.018470950291793853,
+        "glm_beta_without": 0.20524020008397587,
+        "glm_delta_without": 1.3129150787981325,
+        "glm_delta_change": -1.2787375281491375,
+        "glm_controls_without": 1.3941268933127804,
+        "fixed_oof_without": 1.5565563611691882,
+        "fixed_oof_change": 0.05638942187695073,
+        "rhat": 1.0060208368874723,
+        "ess": 1513.7589448612837,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 55929,
+        "name": "Zacch Pickens",
+        "beta_without": 0.38275056552385944,
+        "beta_change": 0.01485152445757082,
+        "glm_beta_without": 0.23245618417761552,
+        "glm_delta_without": 3.0739571160560697,
+        "glm_delta_change": 0.48230450910879963,
+        "glm_controls_without": 3.4043236685616374,
+        "fixed_oof_without": 1.735707716934997,
+        "fixed_oof_change": 0.2355407776427596,
+        "rhat": 1.0046869976871886,
+        "ess": 1410.5800004812327,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 55963,
+        "name": "Siaki Ika",
+        "beta_without": 0.37637550774585476,
+        "beta_change": 0.008476466679566141,
+        "glm_beta_without": 0.23234284392740012,
+        "glm_delta_without": 2.69254229482474,
+        "glm_delta_change": 0.1008896878774701,
+        "glm_controls_without": 3.242728045107557,
+        "fixed_oof_without": 1.491591021732463,
+        "fixed_oof_change": -0.008575917559774382,
+        "rhat": 1.005065395892854,
+        "ess": 1073.0452307801304,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 55975,
+        "name": "Adetomiwa Adebawore",
+        "beta_without": 0.3798974885432025,
+        "beta_change": 0.011998447476913865,
+        "glm_beta_without": 0.2333329099674551,
+        "glm_delta_without": 2.1647066340316767,
+        "glm_delta_change": -0.42694597291559333,
+        "glm_controls_without": 2.1288809774007156,
+        "fixed_oof_without": 1.2935698457757299,
+        "fixed_oof_change": -0.20659709351650757,
+        "rhat": 1.00522063181754,
+        "ess": 1457.1083830963557,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 55988,
+        "name": "Cameron Young",
+        "beta_without": 0.36377972191459457,
+        "beta_change": -0.004119319151694056,
+        "glm_beta_without": 0.22618539915746597,
+        "glm_delta_without": 2.6779313294510443,
+        "glm_delta_change": 0.08627872250377422,
+        "glm_controls_without": 2.9788289854777994,
+        "fixed_oof_without": 1.5386851539887305,
+        "fixed_oof_change": 0.03851821469649308,
+        "rhat": 1.0062458137204515,
+        "ess": 2175.5962416932193,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 56059,
+        "name": "Keondre Coburn",
+        "beta_without": 0.37264324083042283,
+        "beta_change": 0.004744199764134205,
+        "glm_beta_without": 0.22725436623482853,
+        "glm_delta_without": 2.521713421626659,
+        "glm_delta_change": -0.06993918532061105,
+        "glm_controls_without": 3.2178279171984348,
+        "fixed_oof_without": 1.514408920498728,
+        "fixed_oof_change": 0.014241981206490673,
+        "rhat": 1.0058266501899276,
+        "ess": 1846.566261566761,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 56096,
+        "name": "Nesta Jade Silvera",
+        "beta_without": 0.3621186787759922,
+        "beta_change": -0.005780362290296437,
+        "glm_beta_without": 0.2273931901274569,
+        "glm_delta_without": 2.500564529030691,
+        "glm_delta_change": -0.09108807791657902,
+        "glm_controls_without": 2.95030039495342,
+        "fixed_oof_without": 1.4163287171443997,
+        "fixed_oof_change": -0.08383822214783776,
+        "rhat": 1.006991310189321,
+        "ess": 1510.9313905257093,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 56514,
+        "name": "P.J. Mustipher",
+        "beta_without": 0.39693582922200926,
+        "beta_change": 0.02903678815572064,
+        "glm_beta_without": 0.2216828829609556,
+        "glm_delta_without": 2.786564506500111,
+        "glm_delta_change": 0.19491189955284094,
+        "glm_controls_without": 3.1138244407307725,
+        "fixed_oof_without": 1.5297432985963029,
+        "fixed_oof_change": 0.029576359304065436,
+        "rhat": 1.0068766920112011,
+        "ess": 1288.875472018732,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57137,
+        "name": "Byron Murphy",
+        "beta_without": 0.3688123219037435,
+        "beta_change": 0.0009132808374548995,
+        "glm_beta_without": 0.2186866749764895,
+        "glm_delta_without": 1.9987870508292316,
+        "glm_delta_change": -0.5928655561180385,
+        "glm_controls_without": 3.44724109469835,
+        "fixed_oof_without": 1.3053302961674058,
+        "fixed_oof_change": -0.19483664312483162,
+        "rhat": 1.0061215740524985,
+        "ess": 1374.2037153081803,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57148,
+        "name": "Darius Robinson",
+        "beta_without": 0.27064229777683013,
+        "beta_change": -0.09725674328945849,
+        "glm_beta_without": 0.18447094894767602,
+        "glm_delta_without": 2.33071542929264,
+        "glm_delta_change": -0.26093717765462987,
+        "glm_controls_without": 1.5742983885940198,
+        "fixed_oof_without": 1.2584238732614201,
+        "fixed_oof_change": -0.2417430660308173,
+        "rhat": 1.0063544945922056,
+        "ess": 1645.3299070091812,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57156,
+        "name": "Ruke Orhorhoro",
+        "beta_without": 0.3752483403526387,
+        "beta_change": 0.007349299286350086,
+        "glm_beta_without": 0.21769578938382617,
+        "glm_delta_without": 2.8781217049739793,
+        "glm_delta_change": 0.2864690980267093,
+        "glm_controls_without": 3.35669750034695,
+        "fixed_oof_without": 1.4868828797402491,
+        "fixed_oof_change": -0.013284059551988303,
+        "rhat": 1.0056759636414268,
+        "ess": 1675.7436529171543,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57159,
+        "name": "T'Vondre Sweat",
+        "beta_without": 0.37262607950882415,
+        "beta_change": 0.004727038442535525,
+        "glm_beta_without": 0.22170542354056613,
+        "glm_delta_without": 2.5907169787690587,
+        "glm_delta_change": -0.0009356281782113562,
+        "glm_controls_without": 2.178156715051671,
+        "fixed_oof_without": 1.4708532496991056,
+        "fixed_oof_change": -0.029313689593131853,
+        "rhat": 1.0062083384119123,
+        "ess": 1484.9831944942507,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57169,
+        "name": "Maason Smith",
+        "beta_without": 0.3546830180982633,
+        "beta_change": -0.01321602296802532,
+        "glm_beta_without": 0.21507716657042586,
+        "glm_delta_without": 2.971226234751989,
+        "glm_delta_change": 0.37957362780471904,
+        "glm_controls_without": 2.6782751293333296,
+        "fixed_oof_without": 1.484564809164413,
+        "fixed_oof_change": -0.01560213012782441,
+        "rhat": 1.0070518386033616,
+        "ess": 1258.583730083954,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57216,
+        "name": "DeWayne Carter",
+        "beta_without": 0.35996766874578345,
+        "beta_change": -0.00793137232050517,
+        "glm_beta_without": 0.21705748638976408,
+        "glm_delta_without": 2.640389670788834,
+        "glm_delta_change": 0.048737063841564066,
+        "glm_controls_without": 2.8375123799805335,
+        "fixed_oof_without": 1.4230734647576508,
+        "fixed_oof_change": -0.07709347453458659,
+        "rhat": 1.006677564628194,
+        "ess": 1791.7169991001795,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57218,
+        "name": "McKinnley Jackson",
+        "beta_without": 0.35762427868511004,
+        "beta_change": -0.010274762381178582,
+        "glm_beta_without": 0.2269277988327042,
+        "glm_delta_without": 2.5080390439873312,
+        "glm_delta_change": -0.08361356295993883,
+        "glm_controls_without": 2.89711300192258,
+        "fixed_oof_without": 1.5110940587637776,
+        "fixed_oof_change": 0.010927119471540125,
+        "rhat": 1.0050459795210882,
+        "ess": 1485.7580016626277,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57230,
+        "name": "Brandon Dorlus",
+        "beta_without": 0.3688628313305092,
+        "beta_change": 0.0009637902642205542,
+        "glm_beta_without": 0.23201148451225045,
+        "glm_delta_without": 1.631329068807419,
+        "glm_delta_change": -0.9603235381398512,
+        "glm_controls_without": 4.592849907877006,
+        "fixed_oof_without": 1.6588440482232907,
+        "fixed_oof_change": 0.15867710893105325,
+        "rhat": 1.0076688356804164,
+        "ess": 1121.6720863163132,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57309,
+        "name": "Mekhi Wingo",
+        "beta_without": 0.3703629372130085,
+        "beta_change": 0.0024638961467198794,
+        "glm_beta_without": 0.22418295430067622,
+        "glm_delta_without": 2.6865832440189363,
+        "glm_delta_change": 0.09493063707166627,
+        "glm_controls_without": 2.6946255840507027,
+        "fixed_oof_without": 1.5407913448702197,
+        "fixed_oof_change": 0.0406244055779823,
+        "rhat": 1.0056660758235645,
+        "ess": 1466.6237187190295,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57317,
+        "name": "Zion Logue",
+        "beta_without": 0.37861026347101534,
+        "beta_change": 0.010711222404726717,
+        "glm_beta_without": 0.23303808557913658,
+        "glm_delta_without": 2.5486766927814153,
+        "glm_delta_change": -0.04297591416585478,
+        "glm_controls_without": 3.1858616959582475,
+        "fixed_oof_without": 1.4530625893168043,
+        "fixed_oof_change": -0.04710434997543311,
+        "rhat": 1.0066662355813334,
+        "ess": 1474.6726289251692,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 57434,
+        "name": "Leonard Taylor",
+        "beta_without": 0.36372175865295686,
+        "beta_change": -0.004177282413331762,
+        "glm_beta_without": 0.2236073061812978,
+        "glm_delta_without": 2.5753700964459836,
+        "glm_delta_change": -0.016282510501286485,
+        "glm_controls_without": 3.3518461752783946,
+        "fixed_oof_without": 1.6000172668957795,
+        "fixed_oof_change": 0.09985032760354207,
+        "rhat": 1.0059173264150656,
+        "ess": 1512.1165337106208,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58230,
+        "name": "Tyleik Williams",
+        "beta_without": 0.3733154479239521,
+        "beta_change": 0.0054164068576634805,
+        "glm_beta_without": 0.22198167093604562,
+        "glm_delta_without": 2.590070326018601,
+        "glm_delta_change": -0.0015822809286691886,
+        "glm_controls_without": 2.654615675545313,
+        "fixed_oof_without": 1.6974206427007141,
+        "fixed_oof_change": 0.1972537034084767,
+        "rhat": 1.0080742407944425,
+        "ess": 1711.198427865415,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58248,
+        "name": "Alfred Collins",
+        "beta_without": 0.33474558365714485,
+        "beta_change": -0.03315345740914377,
+        "glm_beta_without": 0.20168955840717023,
+        "glm_delta_without": 1.7410904917817271,
+        "glm_delta_change": -0.8505621151655429,
+        "glm_controls_without": 2.2071055236882464,
+        "fixed_oof_without": 1.2128199967013775,
+        "fixed_oof_change": -0.2873469425908599,
+        "rhat": 1.0095627631703181,
+        "ess": 1609.3580840556085,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58270,
+        "name": "Darius Alexander",
+        "beta_without": 0.37806797460954356,
+        "beta_change": 0.010168933543254932,
+        "glm_beta_without": 0.2249533226239874,
+        "glm_delta_without": 2.80443024721988,
+        "glm_delta_change": 0.21277764027261004,
+        "glm_controls_without": 3.1294772289087724,
+        "fixed_oof_without": 1.5615198891880264,
+        "fixed_oof_change": 0.06135294989578899,
+        "rhat": 1.0061715890892282,
+        "ess": 1957.3263043025518,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58314,
+        "name": "Deone Walker",
+        "beta_without": 0.3835813142722492,
+        "beta_change": 0.01568227320596055,
+        "glm_beta_without": 0.23174279834964015,
+        "glm_delta_without": 2.4398122871605032,
+        "glm_delta_change": -0.15184031978676682,
+        "glm_controls_without": 2.876653157611986,
+        "fixed_oof_without": 1.5704985699182796,
+        "fixed_oof_change": 0.0703316306260422,
+        "rhat": 1.0059558233218506,
+        "ess": 1727.9880300435573,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58316,
+        "name": "Ty Robinson",
+        "beta_without": 0.3579851046241068,
+        "beta_change": -0.009913936442181803,
+        "glm_beta_without": 0.2202359875859842,
+        "glm_delta_without": 2.825608999849849,
+        "glm_delta_change": 0.23395639290257897,
+        "glm_controls_without": 3.054439022285471,
+        "fixed_oof_without": 1.5169631467196172,
+        "fixed_oof_change": 0.01679620742737975,
+        "rhat": 1.0064263102102675,
+        "ess": 2176.650827968572,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58318,
+        "name": "C.J. West",
+        "beta_without": 0.3934209733091549,
+        "beta_change": 0.025521932242866252,
+        "glm_beta_without": 0.23322953135538005,
+        "glm_delta_without": 2.880354820051223,
+        "glm_delta_change": 0.28870221310395294,
+        "glm_controls_without": 2.8021094248536493,
+        "fixed_oof_without": 1.5193593160465197,
+        "fixed_oof_change": 0.019192376754282314,
+        "rhat": 1.0076421516866896,
+        "ess": 1196.9476865644929,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58340,
+        "name": "Tonka Hemingway",
+        "beta_without": 0.3697793900105734,
+        "beta_change": 0.0018803489442847932,
+        "glm_beta_without": 0.22611749620298377,
+        "glm_delta_without": 2.532644192588973,
+        "glm_delta_change": -0.05900841435829696,
+        "glm_controls_without": 2.999202998238082,
+        "fixed_oof_without": 1.4695100732489943,
+        "fixed_oof_change": -0.030656866043243136,
+        "rhat": 1.0054212770789372,
+        "ess": 1537.5305692473596,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58342,
+        "name": "Joshua Farmer",
+        "beta_without": 0.39786433602925664,
+        "beta_change": 0.029965294962968014,
+        "glm_beta_without": 0.23957286370782555,
+        "glm_delta_without": 2.5312403820947904,
+        "glm_delta_change": -0.06041222485247966,
+        "glm_controls_without": 3.2297183059616374,
+        "fixed_oof_without": 1.4221109727319552,
+        "fixed_oof_change": -0.07805596656028224,
+        "rhat": 1.006728297918198,
+        "ess": 1594.2345885006262,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58348,
+        "name": "Jordan Phillips",
+        "beta_without": 0.3512517532453293,
+        "beta_change": -0.01664728782095931,
+        "glm_beta_without": 0.2122364211735985,
+        "glm_delta_without": 2.628490041119147,
+        "glm_delta_change": 0.036837434171876904,
+        "glm_controls_without": 2.8040670995007067,
+        "fixed_oof_without": 1.4169536917126084,
+        "fixed_oof_change": -0.083213247579629,
+        "rhat": 1.0058841956936138,
+        "ess": 1714.2880261085688,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58353,
+        "name": "Ty Hamilton",
+        "beta_without": 0.36404288997366435,
+        "beta_change": -0.0038561510926242715,
+        "glm_beta_without": 0.21976137598750625,
+        "glm_delta_without": 2.247503738860346,
+        "glm_delta_change": -0.34414886808692424,
+        "glm_controls_without": 2.613599956077739,
+        "fixed_oof_without": 1.4391502058097587,
+        "fixed_oof_change": -0.06101673348247871,
+        "rhat": 1.0088029112999641,
+        "ess": 1440.9565398476338,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58369,
+        "name": "Yahya Black",
+        "beta_without": 0.3486814843905277,
+        "beta_change": -0.019217556675760916,
+        "glm_beta_without": 0.22096757539851183,
+        "glm_delta_without": 2.534635128383478,
+        "glm_delta_change": -0.057017478563792245,
+        "glm_controls_without": 2.8856220564063007,
+        "fixed_oof_without": 1.5701860946196202,
+        "fixed_oof_change": 0.07001915532738279,
+        "rhat": 1.0076646979964679,
+        "ess": 1214.7842361877933,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58403,
+        "name": "Warren Brinson",
+        "beta_without": 0.38368974728278066,
+        "beta_change": 0.015790706216492034,
+        "glm_beta_without": 0.2537728564290325,
+        "glm_delta_without": 2.561474072106662,
+        "glm_delta_change": -0.030178534840608062,
+        "glm_controls_without": 3.2302551428526893,
+        "fixed_oof_without": 1.6494060290272885,
+        "fixed_oof_change": 0.14923908973505107,
+        "rhat": 1.0062571905270203,
+        "ess": 1561.649818096718,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58415,
+        "name": "Aeneas Peebles",
+        "beta_without": 0.37914039599232763,
+        "beta_change": 0.011241354926039004,
+        "glm_beta_without": 0.22559689140556433,
+        "glm_delta_without": 2.893125087956916,
+        "glm_delta_change": 0.30147248100964585,
+        "glm_controls_without": 3.2109308607711218,
+        "fixed_oof_without": 1.5014401922954936,
+        "fixed_oof_change": 0.0012732530032562028,
+        "rhat": 1.0047919075130878,
+        "ess": 1861.0077302714164,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58458,
+        "name": "Zeek Biggers",
+        "beta_without": 0.37464309202262175,
+        "beta_change": 0.006744050956333125,
+        "glm_beta_without": 0.22820723422864242,
+        "glm_delta_without": 2.2781067750875517,
+        "glm_delta_change": -0.3135458318597184,
+        "glm_controls_without": 2.805620982330781,
+        "fixed_oof_without": 1.471403614590832,
+        "fixed_oof_change": -0.028763324701405413,
+        "rhat": 1.0051200602845631,
+        "ess": 2129.748380826038,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58486,
+        "name": "Nazir Stackhouse",
+        "beta_without": 0.369744728911412,
+        "beta_change": 0.0018456878451234005,
+        "glm_beta_without": 0.22392282465522373,
+        "glm_delta_without": 2.5360273304888548,
+        "glm_delta_change": -0.05562527645841531,
+        "glm_controls_without": 2.9780007724317104,
+        "fixed_oof_without": 1.4717756536636664,
+        "fixed_oof_change": -0.028391285628571072,
+        "rhat": 1.006092529084929,
+        "ess": 1669.174637218374,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58810,
+        "name": "Eric Gregory",
+        "beta_without": 0.3747095367045304,
+        "beta_change": 0.006810495638241765,
+        "glm_beta_without": 0.22459675190603498,
+        "glm_delta_without": 2.4635120241632835,
+        "glm_delta_change": -0.12814058278398655,
+        "glm_controls_without": 2.939904589580433,
+        "fixed_oof_without": 1.478158015833066,
+        "fixed_oof_change": -0.02200892345917138,
+        "rhat": 1.0076387642147522,
+        "ess": 1496.7576938753714,
+        "div": 0
+      },
+      {
+        "cut": 20,
+        "id": 58825,
+        "name": "Elijah Simmons",
+        "beta_without": 0.3638855731388919,
+        "beta_change": -0.004013467927396708,
+        "glm_beta_without": 0.2268501663405408,
+        "glm_delta_without": 2.5663310607069723,
+        "glm_delta_change": -0.02532154624029781,
+        "glm_controls_without": 3.037414770125091,
+        "fixed_oof_without": 1.533377186584092,
+        "fixed_oof_change": 0.03321024729185451,
+        "rhat": 1.006041487408111,
+        "ess": 1317.8262916991391,
+        "div": 0
+      }
+    ],
+    "top3": {
+      "beta_change": [
+        {
+          "cut": 20,
+          "id": 57148,
+          "name": "Darius Robinson",
+          "beta_without": 0.27064229777683013,
+          "beta_change": -0.09725674328945849,
+          "glm_beta_without": 0.18447094894767602,
+          "glm_delta_without": 2.33071542929264,
+          "glm_delta_change": -0.26093717765462987,
+          "glm_controls_without": 1.5742983885940198,
+          "fixed_oof_without": 1.2584238732614201,
+          "fixed_oof_change": -0.2417430660308173,
+          "rhat": 1.0063544945922056,
+          "ess": 1645.3299070091812,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 58248,
+          "name": "Alfred Collins",
+          "beta_without": 0.33474558365714485,
+          "beta_change": -0.03315345740914377,
+          "glm_beta_without": 0.20168955840717023,
+          "glm_delta_without": 1.7410904917817271,
+          "glm_delta_change": -0.8505621151655429,
+          "glm_controls_without": 2.2071055236882464,
+          "fixed_oof_without": 1.2128199967013775,
+          "fixed_oof_change": -0.2873469425908599,
+          "rhat": 1.0095627631703181,
+          "ess": 1609.3580840556085,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 58342,
+          "name": "Joshua Farmer",
+          "beta_without": 0.39786433602925664,
+          "beta_change": 0.029965294962968014,
+          "glm_beta_without": 0.23957286370782555,
+          "glm_delta_without": 2.5312403820947904,
+          "glm_delta_change": -0.06041222485247966,
+          "glm_controls_without": 3.2297183059616374,
+          "fixed_oof_without": 1.4221109727319552,
+          "fixed_oof_change": -0.07805596656028224,
+          "rhat": 1.006728297918198,
+          "ess": 1594.2345885006262,
+          "div": 0
+        }
+      ],
+      "glm_delta_change": [
+        {
+          "cut": 20,
+          "id": 55918,
+          "name": "Gervon Dexter",
+          "beta_without": 0.34942809077449477,
+          "beta_change": -0.018470950291793853,
+          "glm_beta_without": 0.20524020008397587,
+          "glm_delta_without": 1.3129150787981325,
+          "glm_delta_change": -1.2787375281491375,
+          "glm_controls_without": 1.3941268933127804,
+          "fixed_oof_without": 1.5565563611691882,
+          "fixed_oof_change": 0.05638942187695073,
+          "rhat": 1.0060208368874723,
+          "ess": 1513.7589448612837,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 57230,
+          "name": "Brandon Dorlus",
+          "beta_without": 0.3688628313305092,
+          "beta_change": 0.0009637902642205542,
+          "glm_beta_without": 0.23201148451225045,
+          "glm_delta_without": 1.631329068807419,
+          "glm_delta_change": -0.9603235381398512,
+          "glm_controls_without": 4.592849907877006,
+          "fixed_oof_without": 1.6588440482232907,
+          "fixed_oof_change": 0.15867710893105325,
+          "rhat": 1.0076688356804164,
+          "ess": 1121.6720863163132,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 58248,
+          "name": "Alfred Collins",
+          "beta_without": 0.33474558365714485,
+          "beta_change": -0.03315345740914377,
+          "glm_beta_without": 0.20168955840717023,
+          "glm_delta_without": 1.7410904917817271,
+          "glm_delta_change": -0.8505621151655429,
+          "glm_controls_without": 2.2071055236882464,
+          "fixed_oof_without": 1.2128199967013775,
+          "fixed_oof_change": -0.2873469425908599,
+          "rhat": 1.0095627631703181,
+          "ess": 1609.3580840556085,
+          "div": 0
+        }
+      ],
+      "fixed_oof_change": [
+        {
+          "cut": 20,
+          "id": 58248,
+          "name": "Alfred Collins",
+          "beta_without": 0.33474558365714485,
+          "beta_change": -0.03315345740914377,
+          "glm_beta_without": 0.20168955840717023,
+          "glm_delta_without": 1.7410904917817271,
+          "glm_delta_change": -0.8505621151655429,
+          "glm_controls_without": 2.2071055236882464,
+          "fixed_oof_without": 1.2128199967013775,
+          "fixed_oof_change": -0.2873469425908599,
+          "rhat": 1.0095627631703181,
+          "ess": 1609.3580840556085,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 55914,
+          "name": "Keeanu Benton",
+          "beta_without": 0.3744204455649378,
+          "beta_change": 0.006521404498649186,
+          "glm_beta_without": 0.2232436905562259,
+          "glm_delta_without": 3.1222288289046163,
+          "glm_delta_change": 0.5305762219573462,
+          "glm_controls_without": 3.3265497763568797,
+          "fixed_oof_without": 1.746030284415483,
+          "fixed_oof_change": 0.24586334512324548,
+          "rhat": 1.0064377368827144,
+          "ess": 1913.7453912827661,
+          "div": 0
+        },
+        {
+          "cut": 20,
+          "id": 57148,
+          "name": "Darius Robinson",
+          "beta_without": 0.27064229777683013,
+          "beta_change": -0.09725674328945849,
+          "glm_beta_without": 0.18447094894767602,
+          "glm_delta_without": 2.33071542929264,
+          "glm_delta_change": -0.26093717765462987,
+          "glm_controls_without": 1.5742983885940198,
+          "fixed_oof_without": 1.2584238732614201,
+          "fixed_oof_change": -0.2417430660308173,
+          "rhat": 1.0063544945922056,
+          "ess": 1645.3299070091812,
+          "div": 0
+        }
+      ]
+    },
+    "stress": {
+      "beta_change": {
+        "omitted": [
+          "Darius Robinson",
+          "Alfred Collins"
+        ],
+        "beta": {
+          "mean": 0.17929442964880243,
+          "q05": -0.15408959261579713,
+          "q95": 0.5088518729695417,
+          "positive": 0.837
+        },
+        "glm": {
+          "beta": 0.13494101361811198,
+          "delta_mean": 1.6035940361018852,
+          "delta_controls": 0.8396740016698989,
+          "r2": 0.184024272559706
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 0.47239036354949676,
+            "ci": [
+              -0.9148377344015445,
+              2.0236773156544867
+            ],
+            "positive": 0.754,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 0.6052097080067247,
+            "ci": [
+              0.15069256785443713,
+              1.0699824192040361
+            ],
+            "positive": 0.998,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": -0.29152967088253334,
+            "ci": [
+              -1.3487049834390348,
+              0.9824969069380974
+            ],
+            "positive": 0.3465,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": -1.1312036725523962,
+            "ci": [
+              -2.3416628592650106,
+              0.07755529431547808
+            ],
+            "positive": 0.0375,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.0045972420171931,
+          "bulk": 2014.0802763402075,
+          "tail": 1920.011390675568,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.0027545739420516,
+              "bulk": 1228.9831272456179,
+              "tail": 1182.913107234526,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0029133735105233,
+              "bulk": 1013.654778617634,
+              "tail": 754.8846812570099,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0041369736314774,
+              "bulk": 1350.2142947287732,
+              "tail": 971.6901942570719,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0056921913975418,
+              "bulk": 1977.1072843593565,
+              "tail": 1678.423829947984,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0050240312677332,
+              "bulk": 1869.418553123081,
+              "tail": 1519.8628773554992,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.006479835534734,
+              "bulk": 2696.8498100621637,
+              "tail": 1795.7080467648293,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      },
+      "glm_delta_change": {
+        "omitted": [
+          "Gervon Dexter",
+          "Brandon Dorlus"
+        ],
+        "beta": {
+          "mean": 0.3266801639577737,
+          "q05": 0.07089557109239229,
+          "q95": 0.6064941397791993,
+          "positive": 0.9765
+        },
+        "glm": {
+          "beta": 0.20660502541576928,
+          "delta_mean": 1.0106805075621172,
+          "delta_controls": 2.0997874177600684,
+          "r2": 0.08267987724161519
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 0.4750631664736428,
+            "ci": [
+              -0.8584396821256111,
+              1.7805350167169796
+            ],
+            "positive": 0.749,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 2.085466969577421,
+            "ci": [
+              0.7909735167903724,
+              3.7163260916931695
+            ],
+            "positive": 1.0,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": 1.5641700766715418,
+            "ci": [
+              0.21065804896819107,
+              3.2193891737373224
+            ],
+            "positive": 0.9875,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": -0.5356173410885195,
+            "ci": [
+              -1.4502649406744885,
+              0.5277812053742337
+            ],
+            "positive": 0.1525,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.0062243082131561,
+          "bulk": 1906.5248683193854,
+          "tail": 1733.956659131588,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.003920519676431,
+              "bulk": 1327.328722063059,
+              "tail": 862.423129775701,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0028446131476643,
+              "bulk": 1144.4569485803622,
+              "tail": 779.8489408478749,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0044337705628525,
+              "bulk": 1566.6493503850083,
+              "tail": 1165.9842116104865,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0055522633048726,
+              "bulk": 1985.2030456337093,
+              "tail": 1372.742650255963,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0022546637997132,
+              "bulk": 2517.7424055841875,
+              "tail": 2050.3918691737185,
+              "div": 0,
+              "draws": 1800,
+              "accept": 0.99
+            },
+            "2025": {
+              "rhat": 1.0050684069771996,
+              "bulk": 2505.1541698044034,
+              "tail": 1706.6488359540338,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      },
+      "fixed_oof_change": {
+        "omitted": [
+          "Alfred Collins",
+          "Keeanu Benton"
+        ],
+        "beta": {
+          "mean": 0.3431110945954388,
+          "q05": 0.04496807908643881,
+          "q95": 0.6425123932725314,
+          "positive": 0.97025
+        },
+        "glm": {
+          "beta": 0.20211941889106383,
+          "delta_mean": 2.00192871252175,
+          "delta_controls": 2.3543215310171117,
+          "r2": 0.19843474901848646
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 0.5562913788831557,
+            "ci": [
+              -0.7373316274264502,
+              1.9185827060162084
+            ],
+            "positive": 0.802,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 2.1675663275752224,
+            "ci": [
+              0.5939959354049994,
+              3.8012409551917
+            ],
+            "positive": 1.0,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": 0.9086841973784817,
+            "ci": [
+              -0.42230159721395555,
+              2.5145128120318896
+            ],
+            "positive": 0.8995,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": -1.4456373336386512,
+            "ci": [
+              -2.619331357967834,
+              -0.31174471301593715
+            ],
+            "positive": 0.002,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.0047388478411976,
+          "bulk": 1875.0445484139307,
+          "tail": 1456.3213147529875,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.006982678636793,
+              "bulk": 1494.3487535735612,
+              "tail": 912.9308768147009,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.004819228497213,
+              "bulk": 1376.2434639971536,
+              "tail": 1228.3035275510997,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0039263656847182,
+              "bulk": 1170.5428652917533,
+              "tail": 794.7608770111932,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0051123027039481,
+              "bulk": 2119.422663515879,
+              "tail": 1705.5456032786128,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0052948394193426,
+              "bulk": 1914.3308170139826,
+              "tail": 1728.5477291242923,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0075571483903423,
+              "bulk": 2275.8096437781373,
+              "tail": 1682.4727246851373,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      }
+    }
+  },
+  "100": {
+    "n": 24,
+    "bootstrap": {
+      "mean": {
+        "delta": 1.7752067554934328,
+        "ci": [
+          0.2226721936906933,
+          3.316187606778275
+        ],
+        "positive": 0.9875,
+        "reps": 2000
+      },
+      "base": {
+        "delta": 4.319031024048896,
+        "ci": [
+          2.1822872546259746,
+          6.813637320758778
+        ],
+        "positive": 1.0,
+        "reps": 2000
+      },
+      "nested_controls": {
+        "delta": 2.8780734937702293,
+        "ci": [
+          1.4296370364831432,
+          4.770369595324755
+        ],
+        "positive": 1.0,
+        "reps": 2000
+      },
+      "nested_pb": {
+        "delta": -0.40274038023867087,
+        "ci": [
+          -1.096139971703724,
+          0.25119796846774095
+        ],
+        "positive": 0.1065,
+        "reps": 2000
+      },
+      "tight": {
+        "delta": 2.069968338929797,
+        "ci": [
+          0.5989499117973057,
+          3.461952684292844
+        ],
+        "positive": 0.9975,
+        "reps": 2000
+      }
+    },
+    "glm": {
+      "beta": 0.3119054626788235,
+      "delta_mean": 2.1779471357321056,
+      "delta_controls": 3.2808138740089143,
+      "r2": 0.323533276299815
+    },
+    "beta": {
+      "mean": 0.3894878951382649,
+      "q05": 0.1716000198440249,
+      "q95": 0.633618346692272,
+      "positive": 0.996
+    },
+    "diagnostics": {
+      "rhat": 1.0053820273167977,
+      "bulk": 2355.444191402129,
+      "tail": 1847.9615580462153,
+      "div": 0,
+      "draws": 1000,
+      "accept": 0.965
+    },
+    "folds": {
+      "base": {
+        "2023": {
+          "rhat": 1.0038179900759228,
+          "bulk": 1255.9144907398465,
+          "tail": 1195.8754275392641,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.0030495612963601,
+          "bulk": 1297.8201609837317,
+          "tail": 1254.5214763525526,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.0027566536141548,
+          "bulk": 1460.2472664191034,
+          "tail": 1256.05662718547,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "latent": {
+        "2023": {
+          "rhat": 1.004241165868912,
+          "bulk": 2515.8145447760535,
+          "tail": 2063.8943677864077,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.0059307497931391,
+          "bulk": 2051.6510696423043,
+          "tail": 1697.8386342566644,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.0067821050209402,
+          "bulk": 2191.716515663418,
+          "tail": 1625.292423137352,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "tight": {
+        "2023": {
+          "rhat": 1.0022095494878767,
+          "bulk": 1888.6128952658466,
+          "tail": 1319.5806878026399,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2024": {
+          "rhat": 1.001681115094181,
+          "bulk": 1341.3056449864862,
+          "tail": 861.6184440153214,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "2025": {
+          "rhat": 1.0028760987470915,
+          "bulk": 1780.5186330374124,
+          "tail": 1431.98126158966,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      }
+    },
+    "influence": [
+      {
+        "cut": 100,
+        "id": 55914,
+        "name": "Keeanu Benton",
+        "beta_without": 0.3955562967754483,
+        "beta_change": 0.006068401637183418,
+        "glm_beta_without": 0.31743023147294946,
+        "glm_delta_without": 2.5409427192959466,
+        "glm_delta_change": 0.362995583563841,
+        "glm_controls_without": 3.7160991706443047,
+        "fixed_oof_without": 2.053975741372137,
+        "fixed_oof_change": 0.27876898587870413,
+        "rhat": 1.0061025372039554,
+        "ess": 1515.0359211884665,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 55918,
+        "name": "Gervon Dexter",
+        "beta_without": 0.38013065192211126,
+        "beta_change": -0.00935724321615361,
+        "glm_beta_without": 0.26324182305516725,
+        "glm_delta_without": 0.8159558971532754,
+        "glm_delta_change": -1.3619912385788302,
+        "glm_controls_without": 1.6187167867396934,
+        "fixed_oof_without": 1.5701968161453328,
+        "fixed_oof_change": -0.20500993934809997,
+        "rhat": 1.0064591663856863,
+        "ess": 1323.6423865528802,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 55929,
+        "name": "Zacch Pickens",
+        "beta_without": 0.3956873424974751,
+        "beta_change": 0.006199447359210242,
+        "glm_beta_without": 0.32307505949781823,
+        "glm_delta_without": 2.3127828417585095,
+        "glm_delta_change": 0.13483570602640382,
+        "glm_controls_without": 3.031603467648414,
+        "fixed_oof_without": 1.987195988351036,
+        "fixed_oof_change": 0.21198923285760318,
+        "rhat": 1.0085508738175935,
+        "ess": 1708.8670016642197,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 55975,
+        "name": "Adetomiwa Adebawore",
+        "beta_without": 0.3931883103918897,
+        "beta_change": 0.0037004152536248003,
+        "glm_beta_without": 0.2726285417696166,
+        "glm_delta_without": 1.83680381898782,
+        "glm_delta_change": -0.34114331674428566,
+        "glm_controls_without": 2.4646536275637065,
+        "fixed_oof_without": 1.4623585415843057,
+        "fixed_oof_change": -0.3128482139091271,
+        "rhat": 1.0055430340224074,
+        "ess": 1546.2843619635,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 56514,
+        "name": "P.J. Mustipher",
+        "beta_without": 0.4128149776179424,
+        "beta_change": 0.02332708247967752,
+        "glm_beta_without": 0.27707597055324645,
+        "glm_delta_without": 1.9677808440760058,
+        "glm_delta_change": -0.2101662916560998,
+        "glm_controls_without": 2.7681883529240836,
+        "fixed_oof_without": 1.773167752867989,
+        "fixed_oof_change": -0.0020390026254437643,
+        "rhat": 1.0065140609677168,
+        "ess": 1604.1394128269214,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57137,
+        "name": "Byron Murphy",
+        "beta_without": 0.40219383620176963,
+        "beta_change": 0.012705941063504755,
+        "glm_beta_without": 0.30289541299578965,
+        "glm_delta_without": 2.231314187318645,
+        "glm_delta_change": 0.053367051586539205,
+        "glm_controls_without": 4.146435979944907,
+        "fixed_oof_without": 1.6223175537060723,
+        "fixed_oof_change": -0.15288920178736043,
+        "rhat": 1.0061017369899687,
+        "ess": 1440.3136349111762,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57148,
+        "name": "Darius Robinson",
+        "beta_without": 0.30670581436614064,
+        "beta_change": -0.08278208077212423,
+        "glm_beta_without": 0.2532661255302031,
+        "glm_delta_without": 1.5291053642506047,
+        "glm_delta_change": -0.6488417714815009,
+        "glm_controls_without": 1.6181051552910386,
+        "fixed_oof_without": 1.5365735649580812,
+        "fixed_oof_change": -0.2386331905353516,
+        "rhat": 1.0079314145311975,
+        "ess": 1544.3173802211907,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57156,
+        "name": "Ruke Orhorhoro",
+        "beta_without": 0.3918546029796211,
+        "beta_change": 0.0023667078413562304,
+        "glm_beta_without": 0.3023714753662527,
+        "glm_delta_without": 2.430517431073975,
+        "glm_delta_change": 0.2525702953418696,
+        "glm_controls_without": 3.7059405148327507,
+        "fixed_oof_without": 1.8168588177986047,
+        "fixed_oof_change": 0.04165206230517193,
+        "rhat": 1.0051329111073788,
+        "ess": 1540.9565700365706,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57159,
+        "name": "T'Vondre Sweat",
+        "beta_without": 0.3877164476798429,
+        "beta_change": -0.0017714474584219486,
+        "glm_beta_without": 0.27640074336344933,
+        "glm_delta_without": -0.7053663982412584,
+        "glm_delta_change": -2.883313533973364,
+        "glm_controls_without": -0.5773271738749863,
+        "fixed_oof_without": 1.991784545638374,
+        "fixed_oof_change": 0.21657779014494127,
+        "rhat": 1.004471383799241,
+        "ess": 1513.0313612762718,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57169,
+        "name": "Maason Smith",
+        "beta_without": 0.39112380168813893,
+        "beta_change": 0.0016359065498740555,
+        "glm_beta_without": 0.3090680428345412,
+        "glm_delta_without": 2.1761433061669444,
+        "glm_delta_change": -0.0018038295651612302,
+        "glm_controls_without": 2.790404539954605,
+        "fixed_oof_without": 1.614518474095899,
+        "fixed_oof_change": -0.16068828139753366,
+        "rhat": 1.0027509265273025,
+        "ess": 1387.9541319433288,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57216,
+        "name": "DeWayne Carter",
+        "beta_without": 0.3909564589312489,
+        "beta_change": 0.0014685637929840456,
+        "glm_beta_without": 0.3049490076390528,
+        "glm_delta_without": 1.9040511603568566,
+        "glm_delta_change": -0.273895975375249,
+        "glm_controls_without": 2.624044452456231,
+        "fixed_oof_without": 1.6752101955749974,
+        "fixed_oof_change": -0.09999655991843537,
+        "rhat": 1.005083689065122,
+        "ess": 2071.5028642536363,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57218,
+        "name": "McKinnley Jackson",
+        "beta_without": 0.3907193660949661,
+        "beta_change": 0.0012314709567012305,
+        "glm_beta_without": 0.32172595930655046,
+        "glm_delta_without": 2.0944398164035594,
+        "glm_delta_change": -0.08350731932854627,
+        "glm_controls_without": 2.9224380795097593,
+        "fixed_oof_without": 1.7696184340377767,
+        "fixed_oof_change": -0.00558832145565602,
+        "rhat": 1.004698044054195,
+        "ess": 1782.7765284893412,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57230,
+        "name": "Brandon Dorlus",
+        "beta_without": 0.3846578168039018,
+        "beta_change": -0.004830078334363053,
+        "glm_beta_without": 0.3171226364779108,
+        "glm_delta_without": 1.3470291128498957,
+        "glm_delta_change": -0.83091802288221,
+        "glm_controls_without": 5.586058220084233,
+        "fixed_oof_without": 1.8225179866381305,
+        "fixed_oof_change": 0.04731123114469771,
+        "rhat": 1.0062341737890064,
+        "ess": 1234.5695227582266,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57309,
+        "name": "Mekhi Wingo",
+        "beta_without": 0.393217151285257,
+        "beta_change": 0.003729256146992155,
+        "glm_beta_without": 0.2805407398019177,
+        "glm_delta_without": 1.640804946008656,
+        "glm_delta_change": -0.5371421897234496,
+        "glm_controls_without": 3.562421919109049,
+        "fixed_oof_without": 1.8169216320430532,
+        "fixed_oof_change": 0.04171487654962047,
+        "rhat": 1.004897532269118,
+        "ess": 1703.2126948850546,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 57434,
+        "name": "Leonard Taylor",
+        "beta_without": 0.3830234172998883,
+        "beta_change": -0.006464477838376559,
+        "glm_beta_without": 0.31585226783480447,
+        "glm_delta_without": 2.145458023357194,
+        "glm_delta_change": -0.03248911237491159,
+        "glm_controls_without": 3.3463889119151324,
+        "fixed_oof_without": 1.8211845837045249,
+        "fixed_oof_change": 0.04597782821109209,
+        "rhat": 1.0054354439184605,
+        "ess": 1759.3484732596642,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58230,
+        "name": "Tyleik Williams",
+        "beta_without": 0.39472522668569004,
+        "beta_change": 0.0052373315474251725,
+        "glm_beta_without": 0.3065304148911627,
+        "glm_delta_without": 2.1600361934834833,
+        "glm_delta_change": -0.01791094224862233,
+        "glm_controls_without": 2.8916482128500953,
+        "fixed_oof_without": 2.010797532263955,
+        "fixed_oof_change": 0.2355907767705221,
+        "rhat": 1.0066977261296595,
+        "ess": 1654.2522182615915,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58248,
+        "name": "Alfred Collins",
+        "beta_without": 0.3840356131428371,
+        "beta_change": -0.005452281995427799,
+        "glm_beta_without": 0.2624674756020214,
+        "glm_delta_without": 1.108705535839638,
+        "glm_delta_change": -1.0692415998924676,
+        "glm_controls_without": 2.27267370243861,
+        "fixed_oof_without": 1.3954000005224487,
+        "fixed_oof_change": -0.37980675497098404,
+        "rhat": 1.0056616752368603,
+        "ess": 1578.9352834171445,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58270,
+        "name": "Darius Alexander",
+        "beta_without": 0.39878444375770394,
+        "beta_change": 0.009296548619439071,
+        "glm_beta_without": 0.31259518455184454,
+        "glm_delta_without": 2.0358042787440023,
+        "glm_delta_change": -0.14214285698810336,
+        "glm_controls_without": 3.1317881418003735,
+        "fixed_oof_without": 1.8406800948793374,
+        "fixed_oof_change": 0.0654733393859046,
+        "rhat": 1.005865485322323,
+        "ess": 1964.3396128225486,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58314,
+        "name": "Deone Walker",
+        "beta_without": 0.40989165029808033,
+        "beta_change": 0.020403755159815462,
+        "glm_beta_without": 0.28853477771068053,
+        "glm_delta_without": 1.8999973032746698,
+        "glm_delta_change": -0.2779498324574359,
+        "glm_controls_without": 3.111480604202521,
+        "fixed_oof_without": 1.8018474587946987,
+        "fixed_oof_change": 0.02664070330126589,
+        "rhat": 1.0040200038800413,
+        "ess": 1229.1696764074984,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58318,
+        "name": "C.J. West",
+        "beta_without": 0.40798603793616833,
+        "beta_change": 0.01849814279790346,
+        "glm_beta_without": 0.3322517362861167,
+        "glm_delta_without": 2.0993279697914535,
+        "glm_delta_change": -0.0786191659406521,
+        "glm_controls_without": 2.5971225241105955,
+        "fixed_oof_without": 1.8248710768110628,
+        "fixed_oof_change": 0.04966432131762999,
+        "rhat": 1.0066715496246639,
+        "ess": 1467.2205646855539,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58348,
+        "name": "Jordan Phillips",
+        "beta_without": 0.35532911925017185,
+        "beta_change": -0.03415877588809302,
+        "glm_beta_without": 0.2566699948364203,
+        "glm_delta_without": 1.9634881161124107,
+        "glm_delta_change": -0.21445901961969493,
+        "glm_controls_without": 2.447518711777674,
+        "fixed_oof_without": 1.9555083798337887,
+        "fixed_oof_change": 0.1803016243403559,
+        "rhat": 1.0035247154951268,
+        "ess": 1978.6650508066987,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58369,
+        "name": "Yahya Black",
+        "beta_without": 0.39490410163243783,
+        "beta_change": 0.005416206494172959,
+        "glm_beta_without": 0.32172393263914745,
+        "glm_delta_without": 1.8120364510565423,
+        "glm_delta_change": -0.3659106846755633,
+        "glm_controls_without": 3.013589991897103,
+        "fixed_oof_without": 1.7773050229187597,
+        "fixed_oof_change": 0.0020982674253269273,
+        "rhat": 1.007263484946812,
+        "ess": 1735.3640694208664,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58403,
+        "name": "Warren Brinson",
+        "beta_without": 0.4031110626456952,
+        "beta_change": 0.013623167507430312,
+        "glm_beta_without": 0.33454353145938404,
+        "glm_delta_without": 2.8774208407086332,
+        "glm_delta_change": 0.6994737049765276,
+        "glm_controls_without": 4.021059772221558,
+        "fixed_oof_without": 1.8318675684836825,
+        "fixed_oof_change": 0.05666081299024972,
+        "rhat": 1.0078165682017939,
+        "ess": 2003.5416185798229,
+        "div": 0
+      },
+      {
+        "cut": 100,
+        "id": 58458,
+        "name": "Zeek Biggers",
+        "beta_without": 0.41421257971529607,
+        "beta_change": 0.024724684577031197,
+        "glm_beta_without": 0.3311473347899209,
+        "glm_delta_without": 2.1571002181366428,
+        "glm_delta_change": -0.020846917595462866,
+        "glm_controls_without": 3.3897036257933832,
+        "fixed_oof_without": 1.8219338130890985,
+        "fixed_oof_change": 0.046727057595665755,
+        "rhat": 1.0057911215624502,
+        "ess": 1377.2548957150157,
+        "div": 0
+      }
+    ],
+    "top3": {
+      "beta_change": [
+        {
+          "cut": 100,
+          "id": 57148,
+          "name": "Darius Robinson",
+          "beta_without": 0.30670581436614064,
+          "beta_change": -0.08278208077212423,
+          "glm_beta_without": 0.2532661255302031,
+          "glm_delta_without": 1.5291053642506047,
+          "glm_delta_change": -0.6488417714815009,
+          "glm_controls_without": 1.6181051552910386,
+          "fixed_oof_without": 1.5365735649580812,
+          "fixed_oof_change": -0.2386331905353516,
+          "rhat": 1.0079314145311975,
+          "ess": 1544.3173802211907,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 58348,
+          "name": "Jordan Phillips",
+          "beta_without": 0.35532911925017185,
+          "beta_change": -0.03415877588809302,
+          "glm_beta_without": 0.2566699948364203,
+          "glm_delta_without": 1.9634881161124107,
+          "glm_delta_change": -0.21445901961969493,
+          "glm_controls_without": 2.447518711777674,
+          "fixed_oof_without": 1.9555083798337887,
+          "fixed_oof_change": 0.1803016243403559,
+          "rhat": 1.0035247154951268,
+          "ess": 1978.6650508066987,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 58458,
+          "name": "Zeek Biggers",
+          "beta_without": 0.41421257971529607,
+          "beta_change": 0.024724684577031197,
+          "glm_beta_without": 0.3311473347899209,
+          "glm_delta_without": 2.1571002181366428,
+          "glm_delta_change": -0.020846917595462866,
+          "glm_controls_without": 3.3897036257933832,
+          "fixed_oof_without": 1.8219338130890985,
+          "fixed_oof_change": 0.046727057595665755,
+          "rhat": 1.0057911215624502,
+          "ess": 1377.2548957150157,
+          "div": 0
+        }
+      ],
+      "glm_delta_change": [
+        {
+          "cut": 100,
+          "id": 57159,
+          "name": "T'Vondre Sweat",
+          "beta_without": 0.3877164476798429,
+          "beta_change": -0.0017714474584219486,
+          "glm_beta_without": 0.27640074336344933,
+          "glm_delta_without": -0.7053663982412584,
+          "glm_delta_change": -2.883313533973364,
+          "glm_controls_without": -0.5773271738749863,
+          "fixed_oof_without": 1.991784545638374,
+          "fixed_oof_change": 0.21657779014494127,
+          "rhat": 1.004471383799241,
+          "ess": 1513.0313612762718,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 55918,
+          "name": "Gervon Dexter",
+          "beta_without": 0.38013065192211126,
+          "beta_change": -0.00935724321615361,
+          "glm_beta_without": 0.26324182305516725,
+          "glm_delta_without": 0.8159558971532754,
+          "glm_delta_change": -1.3619912385788302,
+          "glm_controls_without": 1.6187167867396934,
+          "fixed_oof_without": 1.5701968161453328,
+          "fixed_oof_change": -0.20500993934809997,
+          "rhat": 1.0064591663856863,
+          "ess": 1323.6423865528802,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 58248,
+          "name": "Alfred Collins",
+          "beta_without": 0.3840356131428371,
+          "beta_change": -0.005452281995427799,
+          "glm_beta_without": 0.2624674756020214,
+          "glm_delta_without": 1.108705535839638,
+          "glm_delta_change": -1.0692415998924676,
+          "glm_controls_without": 2.27267370243861,
+          "fixed_oof_without": 1.3954000005224487,
+          "fixed_oof_change": -0.37980675497098404,
+          "rhat": 1.0056616752368603,
+          "ess": 1578.9352834171445,
+          "div": 0
+        }
+      ],
+      "fixed_oof_change": [
+        {
+          "cut": 100,
+          "id": 58248,
+          "name": "Alfred Collins",
+          "beta_without": 0.3840356131428371,
+          "beta_change": -0.005452281995427799,
+          "glm_beta_without": 0.2624674756020214,
+          "glm_delta_without": 1.108705535839638,
+          "glm_delta_change": -1.0692415998924676,
+          "glm_controls_without": 2.27267370243861,
+          "fixed_oof_without": 1.3954000005224487,
+          "fixed_oof_change": -0.37980675497098404,
+          "rhat": 1.0056616752368603,
+          "ess": 1578.9352834171445,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 55975,
+          "name": "Adetomiwa Adebawore",
+          "beta_without": 0.3931883103918897,
+          "beta_change": 0.0037004152536248003,
+          "glm_beta_without": 0.2726285417696166,
+          "glm_delta_without": 1.83680381898782,
+          "glm_delta_change": -0.34114331674428566,
+          "glm_controls_without": 2.4646536275637065,
+          "fixed_oof_without": 1.4623585415843057,
+          "fixed_oof_change": -0.3128482139091271,
+          "rhat": 1.0055430340224074,
+          "ess": 1546.2843619635,
+          "div": 0
+        },
+        {
+          "cut": 100,
+          "id": 55914,
+          "name": "Keeanu Benton",
+          "beta_without": 0.3955562967754483,
+          "beta_change": 0.006068401637183418,
+          "glm_beta_without": 0.31743023147294946,
+          "glm_delta_without": 2.5409427192959466,
+          "glm_delta_change": 0.362995583563841,
+          "glm_controls_without": 3.7160991706443047,
+          "fixed_oof_without": 2.053975741372137,
+          "fixed_oof_change": 0.27876898587870413,
+          "rhat": 1.0061025372039554,
+          "ess": 1515.0359211884665,
+          "div": 0
+        }
+      ]
+    },
+    "stress": {
+      "beta_change": {
+        "omitted": [
+          "Darius Robinson",
+          "Jordan Phillips"
+        ],
+        "beta": {
+          "mean": 0.2761063596013473,
+          "q05": 0.06647849432657488,
+          "q95": 0.513283854093241,
+          "positive": 0.9785
+        },
+        "glm": {
+          "beta": 0.2288752972819927,
+          "delta_mean": 1.2432800396993682,
+          "delta_controls": 1.1368820596055484,
+          "r2": 0.23764279435197921
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 1.1376351805427574,
+            "ci": [
+              -0.25286299603203316,
+              2.5527732295762697
+            ],
+            "positive": 0.937,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 2.2967204510543513,
+            "ci": [
+              1.0621634279659748,
+              3.7371918466961707
+            ],
+            "positive": 1.0,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": 1.031237200448963,
+            "ci": [
+              0.30896860878794774,
+              1.8729651691569211
+            ],
+            "positive": 0.9975,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": -0.10564485915657447,
+            "ci": [
+              -0.9313403736612766,
+              0.9204398908238958
+            ],
+            "positive": 0.4015,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.0046060692513774,
+          "bulk": 2449.242465686161,
+          "tail": 2156.964519303229,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.0035734425715206,
+              "bulk": 1283.629963728437,
+              "tail": 1133.1337520355055,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.005411740784173,
+              "bulk": 1180.7078511372522,
+              "tail": 859.3107620581897,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0028136141169497,
+              "bulk": 1341.6680754192491,
+              "tail": 1309.0511859764265,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0065756188501742,
+              "bulk": 2497.7069769242153,
+              "tail": 1925.9317875683494,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.004854091790318,
+              "bulk": 2611.0930016510474,
+              "tail": 2022.3150926869248,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0048185319586365,
+              "bulk": 2226.8721594865037,
+              "tail": 1909.2432928249589,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      },
+      "glm_delta_change": {
+        "omitted": [
+          "T'Vondre Sweat",
+          "Gervon Dexter"
+        ],
+        "beta": {
+          "mean": 0.36180969591622464,
+          "q05": 0.11968006118790417,
+          "q95": 0.6233800315936959,
+          "positive": 0.98975
+        },
+        "glm": {
+          "beta": 0.20118623125526766,
+          "delta_mean": -0.4229108685233629,
+          "delta_controls": -0.6287414486814691,
+          "r2": 0.09775584382583435
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 1.5560579375418702,
+            "ci": [
+              -0.14722212395947668,
+              3.2253502716570863
+            ],
+            "positive": 0.9605,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 2.6181725682691614,
+            "ci": [
+              1.0165312980487404,
+              4.530192432705584
+            ],
+            "positive": 1.0,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": 1.3502273573838404,
+            "ci": [
+              0.2032515230992714,
+              2.4897930718421617
+            ],
+            "positive": 0.993,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": 1.9789688060652526,
+            "ci": [
+              -0.3960648143082867,
+              5.0392551641708545
+            ],
+            "positive": 0.953,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.0053927289408178,
+          "bulk": 2344.0933224721753,
+          "tail": 2216.669905343333,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.00261723188744,
+              "bulk": 1632.1888096383082,
+              "tail": 1336.3560774326781,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0029070405767873,
+              "bulk": 1700.8241478877117,
+              "tail": 1437.4299848474589,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0032434049413246,
+              "bulk": 1746.1025119946153,
+              "tail": 1491.9953596949583,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0055517931103524,
+              "bulk": 2466.8967879971196,
+              "tail": 1942.6267309704408,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0056794713800206,
+              "bulk": 1814.743401428222,
+              "tail": 1172.7063417593818,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0046492810660306,
+              "bulk": 2491.0604564220134,
+              "tail": 1939.7183527703357,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      },
+      "fixed_oof_change": {
+        "omitted": [
+          "Alfred Collins",
+          "Adetomiwa Adebawore"
+        ],
+        "beta": {
+          "mean": 0.3772383446500708,
+          "q05": 0.12192398797368172,
+          "q95": 0.6602795483841816,
+          "positive": 0.98625
+        },
+        "glm": {
+          "beta": 0.2544502912419326,
+          "delta_mean": 0.7951707850156198,
+          "delta_controls": 1.4729357331747517,
+          "r2": 0.11793572836588351
+        },
+        "bootstrap": {
+          "mean": {
+            "delta": 0.5042908003450329,
+            "ci": [
+              -0.49298813440057876,
+              1.3491424960584255
+            ],
+            "positive": 0.845,
+            "reps": 2000
+          },
+          "base": {
+            "delta": 2.706399633546771,
+            "ci": [
+              0.7917814108376959,
+              4.9153777562170635
+            ],
+            "positive": 0.9995,
+            "reps": 2000
+          },
+          "nested_controls": {
+            "delta": 1.182055748504151,
+            "ci": [
+              0.2952026069828426,
+              2.213643483972033
+            ],
+            "positive": 0.997,
+            "reps": 2000
+          },
+          "nested_pb": {
+            "delta": -0.29087998467056336,
+            "ci": [
+              -0.9751248389780636,
+              0.3662870015358195
+            ],
+            "positive": 0.211,
+            "reps": 2000
+          }
+        },
+        "diagnostics": {
+          "rhat": 1.006013175877773,
+          "bulk": 1911.7722628364556,
+          "tail": 1733.1435878367001,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "folds": {
+          "base": {
+            "2023": {
+              "rhat": 1.0032686338147891,
+              "bulk": 1283.240009158041,
+              "tail": 955.6293364589452,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0051447431827027,
+              "bulk": 1306.931532576176,
+              "tail": 724.3942581136812,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0034772342153166,
+              "bulk": 1551.8164634211157,
+              "tail": 1059.824026402789,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          },
+          "latent": {
+            "2023": {
+              "rhat": 1.0053728040956038,
+              "bulk": 2430.281023552635,
+              "tail": 1670.1366641334484,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2024": {
+              "rhat": 1.0044734692625692,
+              "bulk": 1795.2147834032505,
+              "tail": 1372.7541620230177,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            },
+            "2025": {
+              "rhat": 1.0087199427241513,
+              "bulk": 2289.503302309619,
+              "tail": 1472.5479383797788,
+              "div": 0,
+              "draws": 1000,
+              "accept": 0.965
+            }
+          }
+        }
+      }
+    }
+  }
+}

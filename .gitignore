@@ -1,0 +1,37 @@
+data/
+.venv/
+.env*
+*.parquet
+*.tar
+*.zip
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+dist/
+*.egg-info/
+build/
+
+# Ship only the companion's generated data bundle.
+!web/public/data/
+web/public/data/*
+!web/public/data/web_bundle.json
+/submission_v*_archive/
+/.local_archive/
+/artifacts/metrics/.lock
+.vercel/
+
+# Secrets, logs and local agent files
+!.env.example
+*.pem
+*.key
+*.p8
+*.log
+node_modules/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.codex/
+.playwright-mcp/
+AGENTS.md
+CLAUDE.md

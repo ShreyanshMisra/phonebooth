@@ -1,0 +1,18 @@
+{
+  "framework": "vite",
+  "installCommand": "npm --prefix web ci",
+  "buildCommand": "npm --prefix web run build",
+  "outputDirectory": "web/dist",
+  "redirects": [
+    {
+      "source": "/submission",
+      "destination": "https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/phonebooth",
+      "permanent": true
+    },
+    {
+      "source": "/submission/:path*",
+      "destination": "https://kaggle.com/competitions/nfl-big-data-bowl-2027/writeups/phonebooth",
+      "permanent": true
+    }
+  ]
+}

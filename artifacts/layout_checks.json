@@ -1,0 +1,101 @@
+{
+  "2": {
+    "labels_checked": 31,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig2_opt_out_cliff.png": "913e7bea64448edb210ae3ebc2f500b60f389bdf62454b20a4be590d1d6daef0"
+    }
+  },
+  "5": {
+    "labels_checked": 58,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig5_drills_and_benchmark.png": "191c103d48300008a5cc5a445f562f87af239526e0bf2c0970d31d07756ca116"
+    }
+  },
+  "6": {
+    "labels_checked": 50,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig6_survival_race.png": "5564cc24a47f9745abd21f39d3f3f2e16c44497b92831c091b68e58d44a6a2d8"
+    }
+  },
+  "A1": {
+    "labels_checked": 42,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "figA1_cox_sensitivity.png": "9d479c779d8331d28c19a6e82d736d1bd40b2b62bd383b712e4a56b05289cc18"
+    }
+  },
+  "3": {
+    "labels_checked": 71,
+    "frames_checked": 9,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig3_nfl_trench_duel.gif": "778c64ca92c0834295c91fc78e7ae28db6bfe146b237e51cb9c702cdbe37301b"
+    }
+  },
+  "4": {
+    "labels_checked": 51,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig4_transfer_and_pocket_depth.png": "b3771ad1c391805cfb8ded71489ecc82d6de19c33308c8ef24eae9e79abd6128"
+    }
+  },
+  "7": {
+    "labels_checked": 44,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig7_scouting_quadrant.png": "45ed8728401199c91b1c77763ada8749fc95c92c0b07946548f9aa028a07b363"
+    }
+  },
+  "1": {
+    "labels_checked": 74,
+    "frames_checked": 9,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "fig1_hero_phonebooth.gif": "bcb7517862b4123009b6882b6d0400d3af224df31b2a9739c242ee6d48536524"
+    }
+  },
+  "cover": {
+    "labels_checked": 15,
+    "frames_checked": 1,
+    "overlaps": 0,
+    "marker_overlaps": 0,
+    "outside": 0,
+    "border": 0,
+    "sha256": {
+      "cover_card.png": "b39155b25735bd584506abffe6246a20451f503fbe761396068de1ac4c83faf4"
+    }
+  }
+}

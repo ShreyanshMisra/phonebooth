@@ -1,0 +1,1977 @@
+{
+  "value": {
+    "plays": 6514,
+    "pressured": 519,
+    "epa": {
+      "without": 0.04112764866562891,
+      "with": -0.490769167373669,
+      "raw_prevented": 0.531896816039298,
+      "adjusted_prevented": 0.5204890650703368,
+      "ci95": [
+        0.3679152022432066,
+        0.6730629278974669
+      ]
+    },
+    "wpa": {
+      "without": 0.002134447096648776,
+      "with": -0.010068693676460348,
+      "raw_prevented": 0.012203140773109123,
+      "adjusted_prevented": 0.01179466610017109,
+      "ci95": [
+        0.007434763127961375,
+        0.016154569072380807
+      ]
+    }
+  },
+  "folds": {
+    "2023": {
+      "train_players": 28,
+      "value": {
+        "plays": 4130,
+        "pressured": 302,
+        "epa": {
+          "without": 0.050961827901607706,
+          "with": -0.44122033453329074,
+          "raw_prevented": 0.49218216243489843,
+          "adjusted_prevented": 0.4809453095117308,
+          "ci95": [
+            0.28871499308045756,
+            0.6731756259430041
+          ]
+        },
+        "wpa": {
+          "without": 0.00247935426679403,
+          "with": -0.009665934859018083,
+          "raw_prevented": 0.012145289125812114,
+          "adjusted_prevented": 0.011716786319606792,
+          "ci95": [
+            0.00589598996292423,
+            0.017537582676289354
+          ]
+        }
+      },
+      "diagnostics": {
+        "pre": {
+          "rhat": 1.004666579381309,
+          "bulk": 2021.3188292523112,
+          "tail": 1275.5540314994557,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "prebase": {
+          "rhat": 1.0024170963535337,
+          "bulk": 1212.3264102123355,
+          "tail": 1079.8095565242768,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "slot": {
+          "rhat": 1.0065220829590156,
+          "bulk": 1754.8120630305139,
+          "tail": 1261.3867266909801,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "base": {
+          "rhat": 1.0062831590529593,
+          "bulk": 860.1925049094843,
+          "tail": 658.2550814450335,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      }
+    },
+    "2024": {
+      "train_players": 26,
+      "value": {
+        "plays": 3983,
+        "pressured": 313,
+        "epa": {
+          "without": 0.043186958671492866,
+          "with": -0.5262606919399269,
+          "raw_prevented": 0.5694476506114198,
+          "adjusted_prevented": 0.5657779285098861,
+          "ci95": [
+            0.3596802306583162,
+            0.7718756263614559
+          ]
+        },
+        "wpa": {
+          "without": 0.0021181229788320146,
+          "with": -0.012017385202437177,
+          "raw_prevented": 0.014135508181269192,
+          "adjusted_prevented": 0.013935708285883646,
+          "ci95": [
+            0.007937952246889018,
+            0.019933464324878275
+          ]
+        }
+      },
+      "diagnostics": {
+        "pre": {
+          "rhat": 1.0042956002558767,
+          "bulk": 1741.1612961991736,
+          "tail": 1328.6858070598237,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "prebase": {
+          "rhat": 1.0064410694513282,
+          "bulk": 1442.9621512547944,
+          "tail": 1140.1263510627064,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "slot": {
+          "rhat": 1.0025352556730838,
+          "bulk": 1175.198574952069,
+          "tail": 1114.8924528302896,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "base": {
+          "rhat": 1.0026521906232313,
+          "bulk": 1153.5298236403546,
+          "tail": 998.7078575079152,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      }
+    },
+    "2025": {
+      "train_players": 20,
+      "value": {
+        "plays": 4822,
+        "pressured": 411,
+        "epa": {
+          "without": 0.02423873697812787,
+          "with": -0.5019308307895427,
+          "raw_prevented": 0.5261695677676705,
+          "adjusted_prevented": 0.5111569542926775,
+          "ci95": [
+            0.33896406171160576,
+            0.6833498468737492
+          ]
+        },
+        "wpa": {
+          "without": 0.0015847887786675358,
+          "with": -0.008749730244003898,
+          "raw_prevented": 0.010334519022671433,
+          "adjusted_prevented": 0.009893568404323816,
+          "ci95": [
+            0.005192260237291833,
+            0.0145948765713558
+          ]
+        }
+      },
+      "diagnostics": {
+        "pre": {
+          "rhat": 1.0069771596249313,
+          "bulk": 1933.2210479184764,
+          "tail": 1546.0834611699222,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "prebase": {
+          "rhat": 1.0032547832471894,
+          "bulk": 1492.5720876952128,
+          "tail": 1048.2956811204906,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "slot": {
+          "rhat": 1.0030086771693332,
+          "bulk": 1905.6492964293636,
+          "tail": 1227.6381291940631,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "base": {
+          "rhat": 1.003358271501953,
+          "bulk": 1861.6109408795637,
+          "tail": 1743.6687731172467,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      }
+    }
+  },
+  "chronological": {
+    "2024": {
+      "training_n": 7,
+      "last_season": 2023,
+      "value": {
+        "plays": 686,
+        "pressured": 62,
+        "epa": {
+          "without": -0.027072187652848793,
+          "with": -0.7440899869008367,
+          "raw_prevented": 0.7170177992479879,
+          "adjusted_prevented": 0.7017978491021302,
+          "ci95": [
+            0.17204384250471516,
+            1.231551855699545
+          ]
+        },
+        "wpa": {
+          "without": -0.000687682853218856,
+          "with": -0.013458349672897198,
+          "raw_prevented": 0.012770666819678343,
+          "adjusted_prevented": 0.01259848288057491,
+          "ci95": [
+            -0.0008081158850347832,
+            0.0260050816461846
+          ]
+        }
+      },
+      "diagnostics": {
+        "pre": {
+          "rhat": 1.0052022294032257,
+          "bulk": 2629.2539494560856,
+          "tail": 1871.7292826583202,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "prebase": {
+          "rhat": 1.0019176305311255,
+          "bulk": 2510.9165878691806,
+          "tail": 1676.9432939031396,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "slot": {
+          "rhat": 1.0043298672481502,
+          "bulk": 2284.9778447112926,
+          "tail": 1523.5056787978938,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "base": {
+          "rhat": 1.0019196157774153,
+          "bulk": 2618.383267305299,
+          "tail": 1838.87237824581,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "rankings": {
+        "pb_500": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.6098901098901099,
+          "ndcg": 0.9415322093329144,
+          "ndcg_at_q": 0.8011487222114327,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "Mekhi Wingo",
+              "T'Vondre Sweat",
+              "Darius Robinson"
+            ],
+            "observed": 5,
+            "n": 1761,
+            "k": 145,
+            "rate": 0.08233957978421351,
+            "epa_equivalent_500": 28.89286999426714
+          },
+          "bottom": {
+            "picks": [
+              "Keith Randolph",
+              "McKinnley Jackson",
+              "Myles Murphy",
+              "Zion Logue",
+              "Justin Rogers"
+            ],
+            "observed": 2,
+            "n": 212,
+            "k": 11,
+            "rate": 0.05188679245283019,
+            "epa_equivalent_500": 18.207019670102433
+          }
+        },
+        "baseline_500": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.5879120879120878,
+          "ndcg": 0.9399525623201402,
+          "ndcg_at_q": 0.8011487222114327,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "Mekhi Wingo",
+              "T'Vondre Sweat",
+              "Darius Robinson"
+            ],
+            "observed": 5,
+            "n": 1761,
+            "k": 145,
+            "rate": 0.08233957978421351,
+            "epa_equivalent_500": 28.89286999426714
+          },
+          "bottom": {
+            "picks": [
+              "Keith Randolph",
+              "McKinnley Jackson",
+              "Myles Murphy",
+              "Zion Logue",
+              "Justin Rogers"
+            ],
+            "observed": 2,
+            "n": 212,
+            "k": 11,
+            "rate": 0.05188679245283019,
+            "epa_equivalent_500": 18.207019670102433
+          }
+        },
+        "combine_only_500": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.5879120879120878,
+          "ndcg": 0.9399525623201402,
+          "ndcg_at_q": 0.8011487222114327,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "Mekhi Wingo",
+              "T'Vondre Sweat",
+              "Darius Robinson"
+            ],
+            "observed": 5,
+            "n": 1761,
+            "k": 145,
+            "rate": 0.08233957978421351,
+            "epa_equivalent_500": 28.89286999426714
+          },
+          "bottom": {
+            "picks": [
+              "Keith Randolph",
+              "McKinnley Jackson",
+              "Myles Murphy",
+              "Zion Logue",
+              "Justin Rogers"
+            ],
+            "observed": 2,
+            "n": 212,
+            "k": 11,
+            "rate": 0.05188679245283019,
+            "epa_equivalent_500": 18.207019670102433
+          }
+        }
+      }
+    },
+    "2025": {
+      "training_n": 17,
+      "last_season": 2024,
+      "value": {
+        "plays": 2526,
+        "pressured": 205,
+        "epa": {
+          "without": 0.008206582087042287,
+          "with": -0.5063893677462349,
+          "raw_prevented": 0.5145959498332772,
+          "adjusted_prevented": 0.4814932824550079,
+          "ci95": [
+            0.21378130337069,
+            0.7492052615393258
+          ]
+        },
+        "wpa": {
+          "without": 0.0005642660317203592,
+          "with": -0.009057064463813241,
+          "raw_prevented": 0.009621330495533601,
+          "adjusted_prevented": 0.00869639845195205,
+          "ci95": [
+            0.0019146287089521295,
+            0.01547816819495197
+          ]
+        }
+      },
+      "diagnostics": {
+        "pre": {
+          "rhat": 1.0046499943459655,
+          "bulk": 1993.1908266712244,
+          "tail": 1329.5926885128176,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "prebase": {
+          "rhat": 1.002526433793501,
+          "bulk": 1400.8175762191286,
+          "tail": 1306.4395642127733,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        },
+        "slot": {
+          "rhat": 1.0026992259410201,
+          "bulk": 2915.3525703880214,
+          "tail": 2319.610235040448,
+          "div": 0,
+          "draws": 1800,
+          "accept": 0.99
+        },
+        "base": {
+          "rhat": 1.0024639683128043,
+          "bulk": 1445.3401907755192,
+          "tail": 1092.6754509546117,
+          "div": 0,
+          "draws": 1000,
+          "accept": 0.965
+        }
+      },
+      "rankings": {
+        "pb_500": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.16547575446264157,
+          "ndcg": 0.7460373111659115,
+          "ndcg_at_q": 0.5214560294815413,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "Darius Alexander",
+              "C.J. West",
+              "Ty Robinson",
+              "Warren Brinson",
+              "Junior Tafuna"
+            ],
+            "observed": 5,
+            "n": 681,
+            "k": 46,
+            "rate": 0.06754772393538913,
+            "epa_equivalent_500": 16.26188766000761
+          },
+          "bottom": {
+            "picks": [
+              "Cam Jackson",
+              "Eric Gregory",
+              "Yahya Black",
+              "Tommy Akingbesote",
+              "Deone Walker",
+              "Tim Smith"
+            ],
+            "observed": 4,
+            "n": 390,
+            "k": 27,
+            "rate": 0.06923076923076923,
+            "epa_equivalent_500": 16.66707516190412
+          }
+        },
+        "baseline_500": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.24445281909253871,
+          "ndcg": 0.7366871515201094,
+          "ndcg_at_q": 0.5019830748616729,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Alfred Collins",
+              "Darius Alexander",
+              "Warren Brinson",
+              "Ty Robinson"
+            ],
+            "observed": 6,
+            "n": 900,
+            "k": 54,
+            "rate": 0.06,
+            "epa_equivalent_500": 14.444798473650238
+          },
+          "bottom": {
+            "picks": [
+              "Deone Walker",
+              "Joshua Farmer",
+              "Tommy Akingbesote",
+              "Yahya Black",
+              "Cam Jackson",
+              "Tim Smith"
+            ],
+            "observed": 4,
+            "n": 436,
+            "k": 28,
+            "rate": 0.06422018348623854,
+            "epa_equivalent_500": 15.460793473325941
+          }
+        },
+        "combine_only_500": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.2873260827487686,
+          "ndcg": 0.7305431257644035,
+          "ndcg_at_q": 0.49441869507504355,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Alfred Collins",
+              "Darius Alexander",
+              "Ty Robinson",
+              "Warren Brinson"
+            ],
+            "observed": 6,
+            "n": 900,
+            "k": 54,
+            "rate": 0.06,
+            "epa_equivalent_500": 14.444798473650238
+          },
+          "bottom": {
+            "picks": [
+              "Payton Page",
+              "Joshua Farmer",
+              "Tommy Akingbesote",
+              "Yahya Black",
+              "Cam Jackson",
+              "Tim Smith"
+            ],
+            "observed": 4,
+            "n": 268,
+            "k": 17,
+            "rate": 0.06343283582089553,
+            "epa_equivalent_500": 15.271242167416293
+          }
+        }
+      }
+    }
+  },
+  "rankings": {
+    "baseline_500": {
+      "all": {
+        "2023": {
+          "prospects": 11,
+          "observed": 9,
+          "rho": 0.18333333333333335,
+          "ndcg": 0.8581846241016807,
+          "ndcg_at_q": 0.5653076871098395,
+          "top": {
+            "picks": [
+              "Keondre Coburn",
+              "Keeanu Benton",
+              "Jerrod Clark"
+            ],
+            "observed": 2,
+            "n": 953,
+            "k": 68,
+            "rate": 0.07135362014690451,
+            "epa_equivalent_500": 17.15859446316773
+          },
+          "bottom": {
+            "picks": [
+              "Nesta Jade Silvera",
+              "D.J. Dale",
+              "Cameron Young"
+            ],
+            "observed": 2,
+            "n": 113,
+            "k": 5,
+            "rate": 0.04424778761061947,
+            "epa_equivalent_500": 10.640382953799355
+          }
+        },
+        "2024": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.19230769230769232,
+          "ndcg": 0.913644343977782,
+          "ndcg_at_q": 0.7546863371009138,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "T'Vondre Sweat",
+              "Darius Robinson",
+              "Maason Smith"
+            ],
+            "observed": 5,
+            "n": 2009,
+            "k": 152,
+            "rate": 0.07565953210552513,
+            "epa_equivalent_500": 21.403246673345617
+          },
+          "bottom": {
+            "picks": [
+              "McKinnley Jackson",
+              "Logan Lee",
+              "Marcus Harris",
+              "Myles Murphy",
+              "Keith Randolph"
+            ],
+            "observed": 2,
+            "n": 184,
+            "k": 12,
+            "rate": 0.06521739130434782,
+            "epa_equivalent_500": 18.449280277496285
+          }
+        },
+        "2025": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.3617901722569573,
+          "ndcg": 0.7145307882345852,
+          "ndcg_at_q": 0.40524909194488895,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Ty Robinson",
+              "Darius Alexander",
+              "Jordan Phillips",
+              "Ty Hamilton"
+            ],
+            "observed": 6,
+            "n": 753,
+            "k": 39,
+            "rate": 0.05179282868525897,
+            "epa_equivalent_500": 13.237132282479696
+          },
+          "bottom": {
+            "picks": [
+              "Deone Walker",
+              "Tommy Akingbesote",
+              "Joshua Farmer",
+              "Cam Jackson",
+              "Tim Smith",
+              "Yahya Black"
+            ],
+            "observed": 4,
+            "n": 436,
+            "k": 28,
+            "rate": 0.06422018348623854,
+            "epa_equivalent_500": 16.413296697471296
+          }
+        },
+        "pooled_top": {
+          "players": 14,
+          "observed": 13,
+          "n": 3715,
+          "k": 259,
+          "rate": 0.06971736204576043,
+          "epa_equivalent_500": 18.65917192432232,
+          "non_screen_epa_equivalent_500": 19.577795413073268
+        },
+        "pooled_bottom": {
+          "players": 14,
+          "observed": 8,
+          "n": 733,
+          "k": 45,
+          "rate": 0.061391541609822645,
+          "epa_equivalent_500": 16.03441774206839,
+          "non_screen_epa_equivalent_500": 16.385992828288103
+        }
+      },
+      "opt_out": {
+        "2023": {
+          "prospects": 5,
+          "observed": 5,
+          "rho": 0.19999999999999998,
+          "ndcg": 0.8890830392296869,
+          "ndcg_at_q": 0.7411707734864665,
+          "top": {
+            "picks": [
+              "Keondre Coburn",
+              "Gervon Dexter"
+            ],
+            "observed": 2,
+            "n": 907,
+            "k": 90,
+            "rate": 0.09922822491730982,
+            "epa_equivalent_500": 23.861674672577603
+          },
+          "bottom": {
+            "picks": [
+              "Nesta Jade Silvera",
+              "Cameron Young"
+            ],
+            "observed": 2,
+            "n": 113,
+            "k": 5,
+            "rate": 0.04424778761061947,
+            "epa_equivalent_500": 10.640382953799355
+          }
+        },
+        "2024": {
+          "prospects": 13,
+          "observed": 8,
+          "rho": 0.7142857142857144,
+          "ndcg": 0.9784016894561741,
+          "ndcg_at_q": 0.8809849543809086,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "T'Vondre Sweat",
+              "Darius Robinson"
+            ],
+            "observed": 4,
+            "n": 1654,
+            "k": 137,
+            "rate": 0.08282950423216445,
+            "epa_equivalent_500": 23.43155266198742
+          },
+          "bottom": {
+            "picks": [
+              "McKinnley Jackson",
+              "Marcus Harris",
+              "Myles Murphy",
+              "Keith Randolph"
+            ],
+            "observed": 1,
+            "n": 167,
+            "k": 10,
+            "rate": 0.059880239520958084,
+            "epa_equivalent_500": 16.93945893742174
+          }
+        },
+        "2025": {
+          "prospects": 17,
+          "observed": 14,
+          "rho": -0.3450549450549451,
+          "ndcg": 0.7118310822544412,
+          "ndcg_at_q": 0.37865100647400735,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Ty Hamilton",
+              "Alfred Collins",
+              "Cam Horsley"
+            ],
+            "observed": 5,
+            "n": 590,
+            "k": 30,
+            "rate": 0.05084745762711865,
+            "epa_equivalent_500": 12.995515787101969
+          },
+          "bottom": {
+            "picks": [
+              "Deone Walker",
+              "Tommy Akingbesote",
+              "Joshua Farmer",
+              "Cam Jackson",
+              "Tim Smith"
+            ],
+            "observed": 3,
+            "n": 283,
+            "k": 18,
+            "rate": 0.0636042402826855,
+            "epa_equivalent_500": 16.255874871498577
+          }
+        },
+        "pooled_top": {
+          "players": 11,
+          "observed": 11,
+          "n": 3151,
+          "k": 257,
+          "rate": 0.08156140907648365,
+          "epa_equivalent_500": 21.60129525399722,
+          "non_screen_epa_equivalent_500": 22.4914945098967
+        },
+        "pooled_bottom": {
+          "players": 11,
+          "observed": 6,
+          "n": 563,
+          "k": 33,
+          "rate": 0.0586145648312611,
+          "epa_equivalent_500": 15.331555070981981,
+          "non_screen_epa_equivalent_500": 15.496408329639335
+        }
+      }
+    },
+    "combine_only_500": {
+      "all": {
+        "2023": {
+          "prospects": 11,
+          "observed": 9,
+          "rho": 0.18333333333333335,
+          "ndcg": 0.8581846241016807,
+          "ndcg_at_q": 0.5653076871098395,
+          "top": {
+            "picks": [
+              "Keondre Coburn",
+              "Keeanu Benton",
+              "Jerrod Clark"
+            ],
+            "observed": 2,
+            "n": 953,
+            "k": 68,
+            "rate": 0.07135362014690451,
+            "epa_equivalent_500": 17.15859446316773
+          },
+          "bottom": {
+            "picks": [
+              "Nesta Jade Silvera",
+              "D.J. Dale",
+              "Cameron Young"
+            ],
+            "observed": 2,
+            "n": 113,
+            "k": 5,
+            "rate": 0.04424778761061947,
+            "epa_equivalent_500": 10.640382953799355
+          }
+        },
+        "2024": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.2087912087912088,
+          "ndcg": 0.9144423300973692,
+          "ndcg_at_q": 0.7546863371009138,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "T'Vondre Sweat",
+              "Darius Robinson",
+              "Maason Smith"
+            ],
+            "observed": 5,
+            "n": 2009,
+            "k": 152,
+            "rate": 0.07565953210552513,
+            "epa_equivalent_500": 21.403246673345617
+          },
+          "bottom": {
+            "picks": [
+              "Zion Logue",
+              "Logan Lee",
+              "Myles Murphy",
+              "Marcus Harris",
+              "Keith Randolph"
+            ],
+            "observed": 2,
+            "n": 62,
+            "k": 3,
+            "rate": 0.04838709677419355,
+            "epa_equivalent_500": 13.688175689755308
+          }
+        },
+        "2025": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.3557728720946794,
+          "ndcg": 0.7146146404726732,
+          "ndcg_at_q": 0.40524909194488895,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Ty Robinson",
+              "Darius Alexander",
+              "Jordan Phillips",
+              "Ty Hamilton"
+            ],
+            "observed": 6,
+            "n": 753,
+            "k": 39,
+            "rate": 0.05179282868525897,
+            "epa_equivalent_500": 13.237132282479696
+          },
+          "bottom": {
+            "picks": [
+              "Zeek Biggers",
+              "Tommy Akingbesote",
+              "Joshua Farmer",
+              "Cam Jackson",
+              "Tim Smith",
+              "Yahya Black"
+            ],
+            "observed": 4,
+            "n": 360,
+            "k": 22,
+            "rate": 0.06111111111111111,
+            "epa_equivalent_500": 15.61868471449848
+          }
+        },
+        "pooled_top": {
+          "players": 14,
+          "observed": 13,
+          "n": 3715,
+          "k": 259,
+          "rate": 0.06971736204576043,
+          "epa_equivalent_500": 18.65917192432232,
+          "non_screen_epa_equivalent_500": 19.577795413073268
+        },
+        "pooled_bottom": {
+          "players": 14,
+          "observed": 8,
+          "n": 535,
+          "k": 30,
+          "rate": 0.056074766355140186,
+          "epa_equivalent_500": 14.343470399558147,
+          "non_screen_epa_equivalent_500": 14.575066684328908
+        }
+      },
+      "opt_out": {
+        "2023": {
+          "prospects": 5,
+          "observed": 5,
+          "rho": 0.19999999999999998,
+          "ndcg": 0.8890830392296869,
+          "ndcg_at_q": 0.7411707734864665,
+          "top": {
+            "picks": [
+              "Keondre Coburn",
+              "Gervon Dexter"
+            ],
+            "observed": 2,
+            "n": 907,
+            "k": 90,
+            "rate": 0.09922822491730982,
+            "epa_equivalent_500": 23.861674672577603
+          },
+          "bottom": {
+            "picks": [
+              "Nesta Jade Silvera",
+              "Cameron Young"
+            ],
+            "observed": 2,
+            "n": 113,
+            "k": 5,
+            "rate": 0.04424778761061947,
+            "epa_equivalent_500": 10.640382953799355
+          }
+        },
+        "2024": {
+          "prospects": 13,
+          "observed": 8,
+          "rho": 0.7380952380952381,
+          "ndcg": 0.9806255602932382,
+          "ndcg_at_q": 0.8809849543809086,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "Ruke Orhorhoro",
+              "T'Vondre Sweat",
+              "Darius Robinson"
+            ],
+            "observed": 4,
+            "n": 1654,
+            "k": 137,
+            "rate": 0.08282950423216445,
+            "epa_equivalent_500": 23.43155266198742
+          },
+          "bottom": {
+            "picks": [
+              "Zion Logue",
+              "Myles Murphy",
+              "Marcus Harris",
+              "Keith Randolph"
+            ],
+            "observed": 1,
+            "n": 45,
+            "k": 1,
+            "rate": 0.022222222222222223,
+            "epa_equivalent_500": 6.286421427887622
+          }
+        },
+        "2025": {
+          "prospects": 17,
+          "observed": 14,
+          "rho": -0.3362637362637363,
+          "ndcg": 0.7120039731705867,
+          "ndcg_at_q": 0.37865100647400735,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Ty Hamilton",
+              "Alfred Collins",
+              "Cam Horsley"
+            ],
+            "observed": 5,
+            "n": 590,
+            "k": 30,
+            "rate": 0.05084745762711865,
+            "epa_equivalent_500": 12.995515787101969
+          },
+          "bottom": {
+            "picks": [
+              "Zeek Biggers",
+              "Tommy Akingbesote",
+              "Joshua Farmer",
+              "Cam Jackson",
+              "Tim Smith"
+            ],
+            "observed": 3,
+            "n": 207,
+            "k": 12,
+            "rate": 0.057971014492753624,
+            "epa_equivalent_500": 14.816143602686305
+          }
+        },
+        "pooled_top": {
+          "players": 11,
+          "observed": 11,
+          "n": 3151,
+          "k": 257,
+          "rate": 0.08156140907648365,
+          "epa_equivalent_500": 21.60129525399722,
+          "non_screen_epa_equivalent_500": 22.4914945098967
+        },
+        "pooled_bottom": {
+          "players": 11,
+          "observed": 6,
+          "n": 365,
+          "k": 18,
+          "rate": 0.049315068493150684,
+          "epa_equivalent_500": 12.471764284357082,
+          "non_screen_epa_equivalent_500": 12.390003761593302
+        }
+      }
+    },
+    "pb_500": {
+      "all": {
+        "2023": {
+          "prospects": 11,
+          "observed": 9,
+          "rho": 0.5499999999999999,
+          "ndcg": 0.9738383821751553,
+          "ndcg_at_q": 0.9967161409938926,
+          "top": {
+            "picks": [
+              "Adetomiwa Adebawore",
+              "Gervon Dexter",
+              "Keeanu Benton"
+            ],
+            "observed": 3,
+            "n": 2100,
+            "k": 190,
+            "rate": 0.09047619047619047,
+            "epa_equivalent_500": 21.757049716006872
+          },
+          "bottom": {
+            "picks": [
+              "Zacch Pickens",
+              "D.J. Dale",
+              "P.J. Mustipher"
+            ],
+            "observed": 2,
+            "n": 333,
+            "k": 22,
+            "rate": 0.06606606606606606,
+            "epa_equivalent_500": 15.887082296183303
+          }
+        },
+        "2024": {
+          "prospects": 18,
+          "observed": 13,
+          "rho": 0.39010989010989006,
+          "ndcg": 0.9343198343366984,
+          "ndcg_at_q": 0.83309216260411,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "T'Vondre Sweat",
+              "Ruke Orhorhoro",
+              "Fabien Lovett",
+              "Mekhi Wingo"
+            ],
+            "observed": 4,
+            "n": 1511,
+            "k": 140,
+            "rate": 0.09265387160820648,
+            "epa_equivalent_500": 26.21075777345601
+          },
+          "bottom": {
+            "picks": [
+              "DeWayne Carter",
+              "Keith Randolph",
+              "Myles Murphy",
+              "Marcus Harris",
+              "Logan Lee"
+            ],
+            "observed": 2,
+            "n": 139,
+            "k": 7,
+            "rate": 0.050359712230215826,
+            "epa_equivalent_500": 14.246206832982743
+          }
+        },
+        "2025": {
+          "prospects": 23,
+          "observed": 20,
+          "rho": -0.28883040778933805,
+          "ndcg": 0.7245477877473631,
+          "ndcg_at_q": 0.47298733540097593,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Ty Robinson",
+              "Darius Alexander",
+              "Junior Tafuna",
+              "Aeneas Peebles"
+            ],
+            "observed": 5,
+            "n": 601,
+            "k": 36,
+            "rate": 0.059900166389351084,
+            "epa_equivalent_500": 15.30919330660265
+          },
+          "bottom": {
+            "picks": [
+              "Elijah Simmons",
+              "Cam Jackson",
+              "Tommy Akingbesote",
+              "Deone Walker",
+              "Tim Smith",
+              "Yahya Black"
+            ],
+            "observed": 4,
+            "n": 381,
+            "k": 28,
+            "rate": 0.07349081364829396,
+            "epa_equivalent_500": 18.78267023647634
+          }
+        },
+        "pooled_top": {
+          "players": 14,
+          "observed": 12,
+          "n": 4212,
+          "k": 366,
+          "rate": 0.0868945868945869,
+          "epa_equivalent_500": 22.434730431285526,
+          "non_screen_epa_equivalent_500": 23.32521645817562
+        },
+        "pooled_bottom": {
+          "players": 14,
+          "observed": 8,
+          "n": 853,
+          "k": 57,
+          "rate": 0.0668229777256741,
+          "epa_equivalent_500": 16.913034600833676,
+          "non_screen_epa_equivalent_500": 17.551659907503918
+        }
+      },
+      "opt_out": {
+        "2023": {
+          "prospects": 5,
+          "observed": 5,
+          "rho": 0.7999999999999999,
+          "ndcg": 0.9975319312916824,
+          "ndcg_at_q": 0.9992551785615725,
+          "top": {
+            "picks": [
+              "Adetomiwa Adebawore",
+              "Gervon Dexter"
+            ],
+            "observed": 2,
+            "n": 1231,
+            "k": 127,
+            "rate": 0.10316815597075549,
+            "epa_equivalent_500": 24.809120352554757
+          },
+          "bottom": {
+            "picks": [
+              "Cameron Young",
+              "Nesta Jade Silvera"
+            ],
+            "observed": 2,
+            "n": 113,
+            "k": 5,
+            "rate": 0.04424778761061947,
+            "epa_equivalent_500": 10.640382953799355
+          }
+        },
+        "2024": {
+          "prospects": 13,
+          "observed": 8,
+          "rho": 0.8571428571428572,
+          "ndcg": 0.992848805736154,
+          "ndcg_at_q": 0.9796293795289739,
+          "top": {
+            "picks": [
+              "Byron Murphy",
+              "T'Vondre Sweat",
+              "Ruke Orhorhoro",
+              "Fabien Lovett"
+            ],
+            "observed": 3,
+            "n": 1404,
+            "k": 132,
+            "rate": 0.09401709401709402,
+            "epa_equivalent_500": 26.596398348755333
+          },
+          "bottom": {
+            "picks": [
+              "McKinnley Jackson",
+              "Keith Randolph",
+              "Myles Murphy",
+              "Marcus Harris"
+            ],
+            "observed": 1,
+            "n": 167,
+            "k": 10,
+            "rate": 0.059880239520958084,
+            "epa_equivalent_500": 16.93945893742174
+          }
+        },
+        "2025": {
+          "prospects": 17,
+          "observed": 14,
+          "rho": -0.24395604395604395,
+          "ndcg": 0.7293344067919986,
+          "ndcg_at_q": 0.47595574493710413,
+          "top": {
+            "picks": [
+              "Tyleik Williams",
+              "C.J. West",
+              "Junior Tafuna",
+              "Aeneas Peebles",
+              "Payton Page"
+            ],
+            "observed": 4,
+            "n": 380,
+            "k": 24,
+            "rate": 0.06315789473684211,
+            "epa_equivalent_500": 16.14179855661087
+          },
+          "bottom": {
+            "picks": [
+              "Elijah Simmons",
+              "Cam Jackson",
+              "Tommy Akingbesote",
+              "Deone Walker",
+              "Tim Smith"
+            ],
+            "observed": 3,
+            "n": 228,
+            "k": 18,
+            "rate": 0.07894736842105263,
+            "epa_equivalent_500": 20.177248195763585
+          }
+        },
+        "pooled_top": {
+          "players": 11,
+          "observed": 9,
+          "n": 3015,
+          "k": 283,
+          "rate": 0.09386401326699834,
+          "epa_equivalent_500": 24.54900626439785,
+          "non_screen_epa_equivalent_500": 25.48372892308813
+        },
+        "pooled_bottom": {
+          "players": 11,
+          "observed": 6,
+          "n": 508,
+          "k": 33,
+          "rate": 0.06496062992125984,
+          "epa_equivalent_500": 16.99146752945444,
+          "non_screen_epa_equivalent_500": 17.236471129365786
+        }
+      }
+    }
+  },
+  "scores": {
+    "20": {
+      "reference": {
+        "players": 37,
+        "events": 534.0,
+        "exposure": 7373,
+        "mean": {
+          "nll": 0.26085494739824877,
+          "brier": 0.06731287114754916,
+          "r2": -0.1917978304693897,
+          "calibration_intercept": -8.749952826500223,
+          "calibration_slope": -2.408969654613439,
+          "delta_vs_mean": 0.0,
+          "skill_vs_train_rate": 0.0,
+          "delta_vs_controls": 0.3836390515237764
+        },
+        "controls": {
+          "nll": 0.26123858644977255,
+          "brier": 0.06739043608758856,
+          "r2": -0.3044693164780805,
+          "calibration_intercept": -2.616403137370964,
+          "calibration_slope": -0.0256455463569569,
+          "delta_vs_mean": -0.3836390515237764,
+          "folds": {
+            "2023": {
+              "l2": 500,
+              "inner_grid": [
+                0.24787892251234367,
+                0.24752588583268897,
+                0.24721332077000518,
+                0.24665030858477258,
+                0.24616093151560364,
+                0.2456721189408636,
+                0.24511643258031454,
+                0.24482307408777285
+              ],
+              "coefficients": [
+                -2.6866929272003652,
+                -0.019404541059336203,
+                -0.004162708269116685,
+                0.023048813033470752,
+                -0.025822955724305527,
+                0.029396794284569275,
+                0.05905759098373451
+              ],
+              "n_test": 9,
+              "training_rate": 0.06622657580919933,
+              "test_rate": 0.08330220395965633,
+              "test_exposure": 2677,
+              "delta_vs_mean": 0.4203643904452488
+            },
+            "2024": {
+              "l2": 500,
+              "inner_grid": [
+                0.25918677590103434,
+                0.2588487286165665,
+                0.25857976280195477,
+                0.25815528901555296,
+                0.257841475823376,
+                0.2575759950565311,
+                0.25736223305372175,
+                0.2573535614547428
+              ],
+              "coefficients": [
+                -2.636878249362981,
+                -0.04012519891217322,
+                -0.07712709141952026,
+                -0.01886697786945817,
+                -0.0071219181464712315,
+                0.003196728108750066,
+                0.013321557685408941
+              ],
+              "n_test": 11,
+              "training_rate": 0.07133450395083407,
+              "test_rate": 0.07419240326588569,
+              "test_exposure": 2817,
+              "delta_vs_mean": 0.31834596261904446
+            },
+            "2025": {
+              "l2": 50,
+              "inner_grid": [
+                0.27555884868760533,
+                0.2749296682354771,
+                0.27458651390689437,
+                0.274297729108031,
+                0.2742385938373174,
+                0.2742467500723428,
+                0.2743345553402474,
+                0.27454446520171116
+              ],
+              "coefficients": [
+                -2.6194087267850232,
+                -0.06012269044858296,
+                -0.1700906671526979,
+                0.1314060874970264,
+                -0.1270464134505454,
+                0.11976883235160224,
+                0.006457269719066737
+              ],
+              "n_test": 17,
+              "training_rate": 0.07863123407353478,
+              "test_rate": 0.054284193720063864,
+              "test_exposure": 1879,
+              "delta_vs_mean": -2.581515048858071
+            }
+          },
+          "skill_vs_train_rate": -0.0945390930643959,
+          "delta_vs_controls": 0.0
+        },
+        "an": {
+          "nll": 0.2582632947913015,
+          "brier": 0.06696770717418181,
+          "r2": 0.3095902680221946,
+          "calibration_intercept": 0.3671227838482137,
+          "calibration_slope": 1.1329150266091752,
+          "delta_vs_mean": 2.59165260694727,
+          "folds": {
+            "2023": {
+              "l2": 100,
+              "inner_grid": [
+                0.24326970387177207,
+                0.24312263262306613,
+                0.24299456455980217,
+                0.242783276289693,
+                0.24265146663498216,
+                0.24261929298674642,
+                0.24281465356287915,
+                0.24313283734098562
+              ],
+              "coefficients": [
+                -2.7415348352336717,
+                -0.0034812460836262387,
+                -0.02028126394769638,
+                0.055899816754428705,
+                -0.02196208055570021,
+                -0.019207347963391002,
+                0.07437066428563598,
+                0.18651111583696012
+              ],
+              "n_test": 9,
+              "training_rate": 0.06622657580919933,
+              "test_rate": 0.08330220395965633,
+              "test_exposure": 2677,
+              "delta_vs_mean": 2.642425593983153
+            },
+            "2024": {
+              "l2": 100,
+              "inner_grid": [
+                0.25696892387536463,
+                0.2567482135018253,
+                0.2566171921333245,
+                0.25649209407675577,
+                0.256456027294289,
+                0.25645439112079227,
+                0.2565229471851889,
+                0.25668957088874017
+              ],
+              "coefficients": [
+                -2.722600628500383,
+                -0.07319872962233674,
+                -0.13109129135440784,
+                0.030629351836307883,
+                -0.0038806331927859995,
+                -0.039196212776845506,
+                -0.0012038684141701158,
+                0.12833207097984103
+              ],
+              "n_test": 11,
+              "training_rate": 0.07133450395083407,
+              "test_rate": 0.07419240326588569,
+              "test_exposure": 2817,
+              "delta_vs_mean": 2.7882803904932754
+            },
+            "2025": {
+              "l2": 100,
+              "inner_grid": [
+                0.2759113620536847,
+                0.2748575914502132,
+                0.27423032452334073,
+                0.27358715001204215,
+                0.27335937623131723,
+                0.27331112582296974,
+                0.2734228130461912,
+                0.27367449210339967
+              ],
+              "coefficients": [
+                -2.615649403489257,
+                -0.029407895888908724,
+                -0.08664230358471708,
+                0.059974673751597374,
+                -0.07287252434013664,
+                0.027692201259945853,
+                0.0016425688425343139,
+                0.18187608307624506
+              ],
+              "n_test": 17,
+              "training_rate": 0.07863123407353478,
+              "test_rate": 0.054284193720063864,
+              "test_exposure": 1879,
+              "delta_vs_mean": 2.224531929702148
+            }
+          },
+          "skill_vs_train_rate": 0.4206989521822778,
+          "delta_vs_controls": 2.9752916584710465
+        },
+        "force": {
+          "nll": 0.25852787397430704,
+          "brier": 0.06699953357108554,
+          "r2": 0.2633589754868957,
+          "calibration_intercept": 0.004745458829125665,
+          "calibration_slope": 0.9931274675401904,
+          "delta_vs_mean": 2.327073423941728,
+          "folds": {
+            "2023": {
+              "l2": 100,
+              "inner_grid": [
+                0.2433339533186941,
+                0.24314618718914172,
+                0.24298553159674183,
+                0.2427317739752117,
+                0.24258563042812162,
+                0.2425562587611628,
+                0.24275963014213223,
+                0.24308421834716445
+              ],
+              "coefficients": [
+                -2.749475970411406,
+                0.010579793712089489,
+                -0.04943016934054515,
+                -0.005778609943128929,
+                -0.020052618456527015,
+                -0.0008275861228930019,
+                0.07302288107999304,
+                0.19346941778545135
+              ],
+              "n_test": 9,
+              "training_rate": 0.06622657580919933,
+              "test_rate": 0.08330220395965633,
+              "test_exposure": 2677,
+              "delta_vs_mean": 2.3007644435824623
+            },
+            "2024": {
+              "l2": 50,
+              "inner_grid": [
+                0.2567271650234708,
+                0.2565192123215329,
+                0.256394605777903,
+                0.2562838733910555,
+                0.2562820249118327,
+                0.2563544773486438,
+                0.25656803751397605,
+                0.25682742856618046
+              ],
+              "coefficients": [
+                -2.750205989739833,
+                -0.07816284124855484,
+                -0.1902980940978139,
+                0.010126448201491126,
+                0.014412930995060313,
+                -0.04135223697552538,
+                -0.024768609968287655,
+                0.1461776280316193
+              ],
+              "n_test": 11,
+              "training_rate": 0.07133450395083407,
+              "test_rate": 0.07419240326588569,
+              "test_exposure": 2817,
+              "delta_vs_mean": 2.623521682480283
+            },
+            "2025": {
+              "l2": 100,
+              "inner_grid": [
+                0.27649280386085295,
+                0.27509799808786084,
+                0.2743431352502533,
+                0.27365691106610646,
+                0.2734545249919499,
+                0.27343261290449977,
+                0.2735733127392007,
+                0.2738568553009922
+              ],
+              "coefficients": [
+                -2.6160286988085875,
+                -0.023971401753622258,
+                -0.12337208713087829,
+                0.015214393422831029,
+                -0.0729741836290086,
+                0.06288135191148893,
+                0.00194801234645051,
+                0.1606371272486187
+              ],
+              "n_test": 17,
+              "training_rate": 0.07863123407353478,
+              "test_rate": 0.054284193720063864,
+              "test_exposure": 1879,
+              "delta_vs_mean": 1.9201199359795615
+            }
+          },
+          "skill_vs_train_rate": 0.3819077315965761,
+          "delta_vs_controls": 2.7107124754655043
+        }
+      },
+      "baseline_500": {
+        "nll": 0.2621097256404111,
+        "brier": 0.06747773843854055,
+        "r2": -0.43128544769429844,
+        "calibration_intercept": -3.3177146504052226,
+        "calibration_slope": -0.28839906290310746,
+        "delta_vs_mean": -1.2547782421623022,
+        "delta_vs_controls": -0.8711391906385257
+      },
+      "combine_only_500": {
+        "nll": 0.2621340090524373,
+        "brier": 0.0674903877923719,
+        "r2": -0.44966000574209475,
+        "calibration_intercept": -3.2847842768783404,
+        "calibration_slope": -0.27750725832508705,
+        "delta_vs_mean": -1.279061654188507,
+        "delta_vs_controls": -0.8954226026647305
+      },
+      "pb_500": {
+        "nll": 0.2598688156835651,
+        "brier": 0.06718048063932097,
+        "r2": 0.0005137382360301812,
+        "calibration_intercept": -1.0895826478206443,
+        "calibration_slope": 0.5568849321577328,
+        "delta_vs_mean": 0.9861317146836468,
+        "delta_vs_controls": 1.3697707662074232
+      },
+      "slot_500": {
+        "nll": 0.2607417389981067,
+        "brier": 0.06728978079255285,
+        "r2": -0.1582565860800922,
+        "calibration_intercept": -4.263298585767129,
+        "calibration_slope": -0.6405774365248427,
+        "delta_vs_mean": 0.1132084001420619,
+        "delta_vs_controls": 0.4968474516658383
+      }
+    },
+    "100": {
+      "reference": {
+        "players": 24,
+        "events": 506.0,
+        "exposure": 6665,
+        "mean": {
+          "nll": 0.26947848110841394,
+          "brier": 0.07026446336585034,
+          "r2": -0.18888767898748027,
+          "calibration_intercept": -8.143549015783892,
+          "calibration_slope": -2.2400790616533244,
+          "delta_vs_mean": 0.0,
+          "skill_vs_train_rate": 0.0,
+          "delta_vs_controls": 1.1028667382768087
+        },
+        "controls": {
+          "nll": 0.27058134784669075,
+          "brier": 0.07046229114157729,
+          "r2": -0.5311564490353073,
+          "calibration_intercept": -3.2563301733708756,
+          "calibration_slope": -0.3001800545644715,
+          "delta_vs_mean": -1.1028667382768087,
+          "folds": {
+            "2023": {
+              "l2": 500,
+              "inner_grid": [
+                0.2583209745388419,
+                0.25761357893491976,
+                0.2570378301995722,
+                0.2561124415447312,
+                0.2553971678181115,
+                0.2547251109733048,
+                0.25397440420672057,
+                0.25357291942596716
+              ],
+              "coefficients": [
+                -2.6156835357202826,
+                -0.004361786160454369,
+                0.0053855950437110755,
+                0.011326104577488911,
+                -0.035551346186327305,
+                0.03168710777076668,
+                0.04961017801681003
+              ],
+              "n_test": 5,
+              "training_rate": 0.06947069943289226,
+              "test_rate": 0.08713522400328812,
+              "test_exposure": 2433,
+              "delta_vs_mean": 0.05319902194573233
+            },
+            "2024": {
+              "l2": 500,
+              "inner_grid": [
+                0.27408274513465636,
+                0.27350847465017303,
+                0.2731395192446569,
+                0.2725432919440634,
+                0.2720190023335603,
+                0.27149881300752565,
+                0.27099771362247244,
+                0.27085389739048954
+              ],
+              "coefficients": [
+                -2.527724708172069,
+                -0.012805158430767762,
+                -0.0502756263306886,
+                -0.042527142958279085,
+                -0.02083631681399554,
+                0.002697664572896975,
+                0.004622816903930476
+              ],
+              "n_test": 10,
+              "training_rate": 0.07654764962753659,
+              "test_rate": 0.07503607503607504,
+              "test_exposure": 2772,
+              "delta_vs_mean": -0.25228191278641443
+            },
+            "2025": {
+              "l2": 100,
+              "inner_grid": [
+                0.2807425457203664,
+                0.2802872814703733,
+                0.280013487105461,
+                0.2797187217299007,
+                0.2795687626834977,
+                0.2794643596937699,
+                0.2794697687401761,
+                0.27967250325346854
+              ],
+              "coefficients": [
+                -2.506624000446246,
+                0.013693276680917936,
+                -0.0994693972303529,
+                0.09323172979047961,
+                -0.1317958548216174,
+                0.09074699088819285,
+                0.024855812802334336
+              ],
+              "n_test": 9,
+              "training_rate": 0.08069164265129683,
+              "test_rate": 0.0589041095890411,
+              "test_exposure": 1460,
+              "delta_vs_mean": -4.644325047099153
+            }
+          },
+          "skill_vs_train_rate": -0.28788991264449915,
+          "delta_vs_controls": 0.0
+        },
+        "an": {
+          "nll": 0.26730053397268183,
+          "brier": 0.06996828940348095,
+          "r2": 0.323533276299815,
+          "calibration_intercept": 0.056016119503179494,
+          "calibration_slope": 1.013014893315703,
+          "delta_vs_mean": 2.1779471357321056,
+          "folds": {
+            "2023": {
+              "l2": 100,
+              "inner_grid": [
+                0.2523623811908055,
+                0.25199363468096814,
+                0.25171081384558003,
+                0.25131272062233523,
+                0.25110636895032695,
+                0.2510650879419105,
+                0.25130734087352474,
+                0.25166681829136484
+              ],
+              "coefficients": [
+                -2.6675558331056908,
+                0.02663084747344305,
+                0.0007680132584171591,
+                0.027997483637509774,
+                -0.04098267369833684,
+                -0.0174094955919558,
+                0.053924333181574066,
+                0.20816720585146786
+              ],
+              "n_test": 5,
+              "training_rate": 0.06947069943289226,
+              "test_rate": 0.08713522400328812,
+              "test_exposure": 2433,
+              "delta_vs_mean": 2.418628710786127
+            },
+            "2024": {
+              "l2": 100,
+              "inner_grid": [
+                0.27049712890030975,
+                0.2702739932035611,
+                0.2701698755800214,
+                0.270054667177313,
+                0.2699830517945045,
+                0.2699365395701694,
+                0.2699700758680513,
+                0.2701238141324458
+              ],
+              "coefficients": [
+                -2.601135577586518,
+                -0.020713548421701644,
+                -0.07303835637103817,
+                -0.043995175474494524,
+                -0.03418743774537442,
+                -0.0476385194131944,
+                -0.0031564090631230673,
+                0.1488920042094025
+              ],
+              "n_test": 10,
+              "training_rate": 0.07654764962753659,
+              "test_rate": 0.07503607503607504,
+              "test_exposure": 2772,
+              "delta_vs_mean": 2.0728167991337436
+            },
+            "2025": {
+              "l2": 50,
+              "inner_grid": [
+                0.2824051700369332,
+                0.2805245954035634,
+                0.2794242972254019,
+                0.27842365280116665,
+                0.2782063978503179,
+                0.27827898833894954,
+                0.2785537974279098,
+                0.27889590930441305
+              ],
+              "coefficients": [
+                -2.5641998749990376,
+                0.02053383241113972,
+                -0.0631270055973469,
+                0.06554608692071848,
+                -0.08546813709728394,
+                0.011332306144179339,
+                -0.04101764522403533,
+                0.2560771893902062
+              ],
+              "n_test": 9,
+              "training_rate": 0.08069164265129683,
+              "test_rate": 0.0589041095890411,
+              "test_exposure": 1460,
+              "delta_vs_mean": 1.9764697528171522
+            }
+          },
+          "skill_vs_train_rate": 0.43100871877459446,
+          "delta_vs_controls": 3.2808138740089143
+        },
+        "force": {
+          "nll": 0.26794102305486545,
+          "brier": 0.07005696590454584,
+          "r2": 0.17011095306895896,
+          "calibration_intercept": -0.5637518847238575,
+          "calibration_slope": 0.7702970622212995,
+          "delta_vs_mean": 1.5374580535484905,
+          "folds": {
+            "2023": {
+              "l2": 100,
+              "inner_grid": [
+                0.25266391102332497,
+                0.2522469754703416,
+                0.2519311193197223,
+                0.25150970747429396,
+                0.25132027287787084,
+                0.25131073057823133,
+                0.251561418212355,
+                0.25188769115711723
+              ],
+              "coefficients": [
+                -2.6629982865512125,
+                0.03538661374901088,
+                -0.02633066757554363,
+                -0.030933495410744527,
+                -0.03758859357564381,
+                0.004747094138213745,
+                0.05770094732604499,
+                0.20386147241798253
+              ],
+              "n_test": 5,
+              "training_rate": 0.06947069943289226,
+              "test_rate": 0.08713522400328812,
+              "test_exposure": 2433,
+              "delta_vs_mean": 1.8437059695875957
+            },
+            "2024": {
+              "l2": 50,
+              "inner_grid": [
+                0.27029977950318795,
+                0.27009813417537015,
+                0.2700137504308515,
+                0.26994322955979394,
+                0.2699289620820173,
+                0.2699668259036402,
+                0.2701277127488842,
+                0.270337637008097
+              ],
+              "coefficients": [
+                -2.6177312997968802,
+                -0.018699660210000992,
+                -0.11199543726934173,
+                -0.09659631374298619,
+                -0.023312244922250713,
+                -0.06558942977113313,
+                -0.010918274294612512,
+                0.1679089912225614
+              ],
+              "n_test": 10,
+              "training_rate": 0.07654764962753659,
+              "test_rate": 0.07503607503607504,
+              "test_exposure": 2772,
+              "delta_vs_mean": 1.8262663096908023
+            },
+            "2025": {
+              "l2": 100,
+              "inner_grid": [
+                0.28410556263713893,
+                0.28146421866738874,
+                0.28005047237815495,
+                0.2788523298568102,
+                0.27856055152383224,
+                0.27854991596535,
+                0.2787282103749397,
+                0.27903542320231184
+              ],
+              "coefficients": [
+                -2.5424526685349482,
+                0.02492930669143819,
+                -0.09258129497828875,
+                0.014400919546764422,
+                -0.09066123056306792,
+                0.05796940382166422,
+                -0.012790622713056705,
+                0.16766097892207296
+              ],
+              "n_test": 9,
+              "training_rate": 0.08069164265129683,
+              "test_rate": 0.0589041095890411,
+              "test_exposure": 1460,
+              "delta_vs_mean": 0.4787747208432604
+            }
+          },
+          "skill_vs_train_rate": 0.30196177351436726,
+          "delta_vs_controls": 2.6403247918252992
+        }
+      },
+      "baseline_500": {
+        "nll": 0.2714667837953681,
+        "brier": 0.07051829484054087,
+        "r2": -0.6280504119379158,
+        "calibration_intercept": -3.3720528960159846,
+        "calibration_slope": -0.32835731978678845,
+        "delta_vs_mean": -1.9883026869541576,
+        "delta_vs_controls": -0.8854359486773489
+      },
+      "combine_only_500": {
+        "nll": 0.2714342708283838,
+        "brier": 0.07052342594487054,
+        "r2": -0.6369279154201746,
+        "calibration_intercept": -3.339768706374943,
+        "calibration_slope": -0.3179214357635764,
+        "delta_vs_mean": -1.955789719969847,
+        "delta_vs_controls": -0.8529229816930384
+      },
+      "pb_500": {
+        "nll": 0.2689899241286026,
+        "brier": 0.07019118753173383,
+        "r2": -0.062110589546250816,
+        "calibration_intercept": -1.0846684238303,
+        "calibration_slope": 0.5404952072058787,
+        "delta_vs_mean": 0.4885569798113165,
+        "delta_vs_controls": 1.5914237180881252
+      },
+      "slot_500": {
+        "nll": 0.27012811115523316,
+        "brier": 0.07033662529560643,
+        "r2": -0.31373756344446524,
+        "calibration_intercept": -4.698003638920876,
+        "calibration_slope": -0.8225554720931527,
+        "delta_vs_mean": -0.6496300468192273,
+        "delta_vs_controls": 0.4532366914575814
+      }
+    }
+  },
+  "opt_out_counts": {
+    "2023": {
+      "opt_out": 5,
+      "skipped_both": 4
+    },
+    "2024": {
+      "opt_out": 13,
+      "skipped_both": 9
+    },
+    "2025": {
+      "opt_out": 17,
+      "skipped_both": 16
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[project]
+name = "bdb"
+version = "0.1.0"
+description = "Pass Rush in a Phone Booth"
+requires-python = ">=3.11"
+dependencies = [
+    "aeon>=1.7.0",
+    "arviz<1",
+    "boto3>=1.45.0",
+    "duckdb>=2.0.1",
+    "lifelines>=0.30.0",
+    "lightgbm>=4.7.0",
+    "numpy>=2.4.6",
+    "nutpie>=0.16.8",
+    "pandas>=3.1.2",
+    "pot>=0.9.7.post1",
+    "pyarrow>=26.0.1",
+    "pymc>=5.28.5",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "ruff>=0.17.7",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "statsmodels>=0.15.0",
+    "tabpfn>=2,<3",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["phonebooth", "phonebooth.models"]
+package-dir = {phonebooth = "src/bdb"}
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+# Preserve the existing uploader byte-for-byte.
+"scripts/upload_bdb_r2.py" = ["I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["distribution: source release with documented research inputs", "private_data: additional unpublished intermediate required", "dev: local checkout only"]
+[tool.ruff]
+extend-exclude = ["submission_v3_archive"]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "markdown-it-py>=4.3.0",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+]
